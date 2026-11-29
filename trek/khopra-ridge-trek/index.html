@@ -94,22 +94,62 @@
         <img src="../../images/logo.png" alt="Nepal Unique Treks Logo">
       </a>
 
-      <!-- Hamburger Menu Button -->
-      <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-      </button>
+      <!-- Mobile Header Quick Actions & Hamburger -->
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-header-book-btn open-inquiry-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary" aria-label="Book Your Trek">
+          <span>Book</span>
+        </button>
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
 
       <!-- Navigation Links -->
       <nav>
         <ul class="nav-menu">
           <!-- Mega Menu Dropdown for All Treks -->
           <li class="nav-item-dropdown mega-nav-item">
-            <a href="../../nepal-trekking-packages/" class="nav-link active">All Treks ▾</a>
+            <div class="nav-link-row">
+              <a href="../../nepal-trekking-packages/" class="nav-link active">All Treks <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle All Treks submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <!-- Mobile Accordion Menu for All Treks -->
+            <div class="mobile-accordion-menu">
+              <a href="../../nepal-trekking-packages/" class="mobile-accordion-overview-link">Explore All 34+ Trek Packages
+                →</a>
+              <div class="mobile-accordion-group-title">Popular Himalayan Treks</div>
+              <a href="../../trek/mera-peak-climbing/" class="nav-dropdown-link"><span>Mera Peak Climbing</span> <span
+                  class="days-badge">18 DAYS</span></a>
+              <a href="../../trek/everest-base-camp-trek/" class="nav-dropdown-link"><span>Everest Base Camp Trek</span> <span
+                  class="days-badge">14 DAYS</span></a>
+              <a href="../../trek/everest-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Everest Base Camp Luxury
+                  Trek</span> <span class="days-badge">12 DAYS</span></a>
+              <a href="../../trek/annapurna-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Annapurna Base Camp Luxury
+                  Trek</span> <span class="days-badge">15 DAYS</span></a>
+              <a href="../../trek/everest-base-camp-with-cho-la-pass-trek/" class="nav-dropdown-link"><span>EBC with Cho La
+                  Pass Trek</span> <span class="days-badge">18 DAYS</span></a>
+              <a href="../../trek/annapurna-circuit-trek/" class="nav-dropdown-link"><span>Annapurna Circuit Trek</span> <span
+                  class="days-badge">13 DAYS</span></a>
+              <a href="../../trek/manaslu-circuit-trek/" class="nav-dropdown-link"><span>Manaslu Circuit Trek</span> <span
+                  class="days-badge">13 DAYS</span></a>
+              <a href="../../trek/annapurna-base-camp-trek/" class="nav-dropdown-link"><span>Annapurna Base Camp Trek</span>
+                <span class="days-badge">12 DAYS</span></a>
+              <a href="../../trek/langtang-valley-trek/" class="nav-dropdown-link"><span>Langtang Valley Trek</span> <span
+                  class="days-badge">8 DAYS</span></a>
+              <a href="../../trek/ghorepani-poon-hill-trek/" class="nav-dropdown-link"><span>Ghorepani Poon Hill Trek</span>
+                <span class="days-badge">4 DAYS</span></a>
+              <a href="../../trek/mardi-himal-trek/" class="nav-dropdown-link"><span>Mardi Base Camp Trek</span> <span
+                  class="days-badge">6 DAYS</span></a>
+              <a href="../../trek/everest-three-passes-trek/" class="nav-dropdown-link"><span>Everest Three Passes Trek</span>
+                <span class="days-badge">19 DAYS</span></a>
+              <a href="../../trek/kanchenjunga-base-camp-trek/" class="nav-dropdown-link"><span>Kanchenjunga Circuit
+                  Trek</span> <span class="days-badge">18 DAYS</span></a>
+            </div>
             <div class="mega-menu-dropdown">
               <div class="mega-menu-container">
-                
+
                 <!-- Left Sidebar Navigation -->
                 <div class="mega-menu-sidebar">
                   <div class="mega-sidebar-item active" data-target="tab-popular">Popular Treks in Nepal</div>
@@ -128,7 +168,11 @@
                 <!-- Right Content Area -->
                 <div class="mega-menu-content-wrap">
                   <div class="mega-top-bar">
-                    <button class="mega-talk-pill open-inquiry-btn">Confused? Let's Talk ↗</button>
+                    <span class="mega-top-badge"><span class="mega-pulse-dot"></span> 34+ Handcrafted Packages</span>
+                    <div class="mega-top-actions">
+                      <a href="../../nepal-trekking-packages/" class="mega-view-all-link">View All Treks →</a>
+                      <button class="mega-talk-pill open-inquiry-btn">Confused? Let's Talk ↗</button>
+                    </div>
                   </div>
 
                   <!-- Tab 1: Popular Treks in Nepal (Default 4-Column Grid) -->
@@ -136,32 +180,46 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Two weeks Trek</div>
-                        <a href="../../trek/everest-base-camp-trek/" class="mega-trek-link"><span>Everest Base Camp Trek</span> <span class="days-badge">14 DAYS</span></a>
-                        <a href="../../trek/manaslu-circuit-trek/" class="mega-trek-link"><span>Manaslu Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
-                        <a href="../../trek/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
-                        <a href="../../trek/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
+                        <a href="../../trek/everest-base-camp-trek/" class="mega-trek-link"><span>Everest Base Camp
+                            Trek</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="../../trek/manaslu-circuit-trek/" class="mega-trek-link"><span>Manaslu Circuit Trek</span>
+                          <span class="days-badge">13 DAYS</span></a>
+                        <a href="../../trek/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit
+                            Trek</span> <span class="days-badge">13 DAYS</span></a>
+                        <a href="../../trek/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp
+                            Trek</span> <span class="days-badge">12 DAYS</span></a>
                       </div>
 
                       <div class="mega-col">
                         <div class="mega-col-title">One week Treks</div>
-                        <a href="../../trek/langtang-valley-trek/" class="mega-trek-link"><span>Langtang Valley Trek</span> <span class="days-badge">8 DAYS</span></a>
-                        <a href="../../trek/ghorepani-poon-hill-trek/" class="mega-trek-link"><span>Ghorepani Poon Hill Trek</span> <span class="days-badge">4 DAYS</span></a>
-                        <a href="../../trek/mardi-himal-trek/" class="mega-trek-link"><span>Mardi Base Camp Trek</span> <span class="days-badge">6 DAYS</span></a>
-                        <a href="../../trek/everest-view-trek/" class="mega-trek-link"><span>Everest View Trek</span> <span class="days-badge">7 DAYS</span></a>
+                        <a href="../../trek/langtang-valley-trek/" class="mega-trek-link"><span>Langtang Valley Trek</span>
+                          <span class="days-badge">8 DAYS</span></a>
+                        <a href="../../trek/ghorepani-poon-hill-trek/" class="mega-trek-link"><span>Ghorepani Poon Hill
+                            Trek</span> <span class="days-badge">4 DAYS</span></a>
+                        <a href="../../trek/mardi-himal-trek/" class="mega-trek-link"><span>Mardi Base Camp Trek</span> <span
+                            class="days-badge">6 DAYS</span></a>
+                        <a href="../../trek/everest-view-trek/" class="mega-trek-link"><span>Everest View Trek</span> <span
+                            class="days-badge">7 DAYS</span></a>
                       </div>
 
                       <div class="mega-col">
                         <div class="mega-col-title">Remote and Unexplored</div>
-                        <a href="../../trek/kanchenjunga-base-camp-trek/" class="mega-trek-link"><span>Kanchenjunga Circuit Trek</span> <span class="days-badge">18 DAYS</span></a>
-                        <a href="../../trek/manaslu-tsum-valley-trek/" class="mega-trek-link"><span>Manaslu Tsum Valley Trek</span> <span class="days-badge">18 DAYS</span></a>
-                        <a href="../../trek/nar-phu-valley-trek/" class="mega-trek-link"><span>Narphu Valley Trek</span> <span class="days-badge">16 DAYS</span></a>
+                        <a href="../../trek/kanchenjunga-base-camp-trek/" class="mega-trek-link"><span>Kanchenjunga Circuit
+                            Trek</span> <span class="days-badge">18 DAYS</span></a>
+                        <a href="../../trek/manaslu-tsum-valley-trek/" class="mega-trek-link"><span>Manaslu Tsum Valley
+                            Trek</span> <span class="days-badge">18 DAYS</span></a>
+                        <a href="../../trek/nar-phu-valley-trek/" class="mega-trek-link"><span>Narphu Valley Trek</span> <span
+                            class="days-badge">16 DAYS</span></a>
                       </div>
 
                       <div class="mega-col">
                         <div class="mega-col-title">Camping Off the Grid – Extreme Wilderness</div>
-                        <a href="../../trek/dhaulagiri-circuit-trek/" class="mega-trek-link"><span>Dhaulagiri Circuit Trek</span> <span class="days-badge">16 DAYS</span></a>
-                        <a href="../../trek/rolwaling-valley-trek/" class="mega-trek-link"><span>Sherpani Col Pass Trek</span> <span class="days-badge">22 DAYS</span></a>
-                        <a href="../../dolpo-region-treks/" class="mega-trek-link"><span>Upper Dolpo Circuit Trek</span> <span class="days-badge">24 DAYS</span></a>
+                        <a href="../../trek/dhaulagiri-circuit-trek/" class="mega-trek-link"><span>Dhaulagiri Circuit
+                            Trek</span> <span class="days-badge">16 DAYS</span></a>
+                        <a href="../../trek/rolwaling-valley-trek/" class="mega-trek-link"><span>Sherpani Col Pass Trek</span>
+                          <span class="days-badge">22 DAYS</span></a>
+                        <a href="../../dolpo-region-treks/" class="mega-trek-link"><span>Upper Dolpo Circuit Trek</span> <span
+                            class="days-badge">24 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -171,15 +229,25 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Classic Treks</div>
-                        <a href="../../trek/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
-                        <a href="../../trek/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
-                        <a href="../../trek/tilicho-lake-trek/" class="mega-trek-link"><span>Tilicho Lake & Annapurna Circuit</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="../../trek/annapurna-base-camp-luxury-trek/" class="mega-trek-link"
+                          style="color: var(--color-copper-orange); font-weight: 700;"><span>Annapurna Base Camp Luxury
+                            Trek</span> <span class="days-badge"
+                            style="background: var(--color-copper-orange); color: white;">15 DAYS</span></a>
+                        <a href="../../trek/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp
+                            Trek</span> <span class="days-badge">12 DAYS</span></a>
+                        <a href="../../trek/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit
+                            Trek</span> <span class="days-badge">13 DAYS</span></a>
+                        <a href="../../trek/annapurna-circuit-trek-with-tilicho-lake/" class="mega-trek-link"><span>Annapurna
+                            Circuit with Tilicho Lake</span> <span class="days-badge">16 DAYS</span></a>
                       </div>
                       <div class="mega-col">
                         <div class="mega-col-title">Short & Panoramic</div>
-                        <a href="../../trek/ghorepani-poon-hill-trek/" class="mega-trek-link"><span>Ghorepani Poon Hill Trek</span> <span class="days-badge">4 DAYS</span></a>
-                        <a href="../../trek/mardi-himal-trek/" class="mega-trek-link"><span>Mardi Himal Ridge Trek</span> <span class="days-badge">6 DAYS</span></a>
-                        <a href="../../trek/khopra-ridge-trek/" class="mega-trek-link"><span>Khopra Ridge & Mohare Danda</span> <span class="days-badge">9 DAYS</span></a>
+                        <a href="../../trek/ghorepani-poon-hill-trek/" class="mega-trek-link"><span>Ghorepani Poon Hill
+                            Trek</span> <span class="days-badge">4 DAYS</span></a>
+                        <a href="../../trek/mardi-himal-trek/" class="mega-trek-link"><span>Mardi Himal Ridge Trek</span>
+                          <span class="days-badge">6 DAYS</span></a>
+                        <a href="../../trek/khopra-ridge-trek/" class="mega-trek-link"><span>Khopra Ridge & Mohare
+                            Danda</span> <span class="days-badge">12 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -188,18 +256,26 @@
                   <div class="mega-tab-content" id="tab-everest">
                     <div class="mega-content-grid">
                       <div class="mega-col">
-                        <div class="mega-col-title">High Expedition
-                        <a href="../../trek/mera-peak-climbing/" class="mega-trek-link"><span>Mera Peak Climbing</span> <span class="days-badge">18 DAYS</span></a></div>
-                        <a href="../../trek/everest-base-camp-trek/" class="mega-trek-link"><span>Everest Base Camp Trek</span> <span class="days-badge">14 DAYS</span></a>
-                        <a href="../../trek/everest-base-camp-luxury-trek/" class="mega-trek-link"><span>Everest Base Camp Luxury Trek</span> <span class="days-badge">12 DAYS</span></a>
-                        <a href="../../trek/everest-three-passes-trek/" class="mega-trek-link"><span>Everest Three Passes Trek</span> <span class="days-badge">19 DAYS</span></a>
-                        <a href="../../trek/everest-base-camp-with-cho-la-pass-trek/" class="mega-trek-link"><span>Everest Base Camp with Cho La Pass</span> <span class="days-badge">19 DAYS</span></a>
+                        <div class="mega-col-title">High Expedition</div>
+                        <a href="../../trek/mera-peak-climbing/" class="mega-trek-link"><span>Mera Peak Climbing</span>
+                          <span class="days-badge">18 DAYS</span></a>
+                        <a href="../../trek/everest-base-camp-trek/" class="mega-trek-link"><span>Everest Base Camp
+                            Trek</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="../../trek/everest-base-camp-luxury-trek/" class="mega-trek-link"><span>Everest Base Camp
+                            Luxury Trek</span> <span class="days-badge">12 DAYS</span></a>
+                        <a href="../../trek/everest-three-passes-trek/" class="mega-trek-link"><span>Everest Three Passes
+                            Trek</span> <span class="days-badge">19 DAYS</span></a>
+                        <a href="../../trek/everest-base-camp-with-cho-la-pass-trek/" class="mega-trek-link"><span>Everest
+                            Base Camp with Cho La Pass</span> <span class="days-badge">19 DAYS</span></a>
                       </div>
                       <div class="mega-col">
                         <div class="mega-col-title">Scenic & Cultural</div>
-                        <a href="../../trek/gokyo-lakes-trek/" class="mega-trek-link"><span>Gokyo Lakes Trek</span> <span class="days-badge">12 DAYS</span></a>
-                        <a href="../../trek/everest-view-trek/" class="mega-trek-link"><span>Everest View Trek</span> <span class="days-badge">7 DAYS</span></a>
-                        <a href="../../trek/pikey-peak-trek/" class="mega-trek-link"><span>Pikey Peak Panorama Trek</span> <span class="days-badge">9 DAYS</span></a>
+                        <a href="../../trek/gokyo-lakes-trek/" class="mega-trek-link"><span>Gokyo Lakes Trek</span> <span
+                            class="days-badge">12 DAYS</span></a>
+                        <a href="../../trek/everest-view-trek/" class="mega-trek-link"><span>Everest View Trek</span> <span
+                            class="days-badge">7 DAYS</span></a>
+                        <a href="../../trek/pikey-peak-trek/" class="mega-trek-link"><span>Pikey Peak Panorama Trek</span>
+                          <span class="days-badge">9 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -209,12 +285,15 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Circuit & Passes</div>
-                        <a href="../../trek/manaslu-circuit-trek/" class="mega-trek-link"><span>Manaslu Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
-                        <a href="../../trek/manaslu-tsum-valley-trek/" class="mega-trek-link"><span>Manaslu & Tsum Valley Combo</span> <span class="days-badge">18 DAYS</span></a>
+                        <a href="../../trek/manaslu-circuit-trek/" class="mega-trek-link"><span>Manaslu Circuit Trek</span>
+                          <span class="days-badge">13 DAYS</span></a>
+                        <a href="../../trek/manaslu-tsum-valley-trek/" class="mega-trek-link"><span>Manaslu & Tsum Valley
+                            Combo</span> <span class="days-badge">18 DAYS</span></a>
                       </div>
                       <div class="mega-col">
                         <div class="mega-col-title">Restricted Valley</div>
-                        <a href="../../trek/tsum-valley-trek/" class="mega-trek-link"><span>Hidden Tsum Valley Trek</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="../../trek/tsum-valley-trek/" class="mega-trek-link"><span>Hidden Tsum Valley Trek</span>
+                          <span class="days-badge">14 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -224,13 +303,17 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Valley & Lakes</div>
-                        <a href="../../trek/langtang-valley-trek/" class="mega-trek-link"><span>Langtang Valley Trek</span> <span class="days-badge">8 DAYS</span></a>
-                        <a href="../../trek/gosaikunda-lake-trek/" class="mega-trek-link"><span>Sacred Gosaikunda Lake Trek</span> <span class="days-badge">7 DAYS</span></a>
+                        <a href="../../trek/langtang-valley-trek/" class="mega-trek-link"><span>Langtang Valley Trek</span>
+                          <span class="days-badge">8 DAYS</span></a>
+                        <a href="../../trek/gosaikunda-lake-trek/" class="mega-trek-link"><span>Sacred Gosaikunda Lake
+                            Trek</span> <span class="days-badge">7 DAYS</span></a>
                       </div>
                       <div class="mega-col">
                         <div class="mega-col-title">Heritage & Ridge</div>
-                        <a href="../../trek/tamang-heritage-trail-trek/" class="mega-trek-link"><span>Tamang Heritage Trail</span> <span class="days-badge">9 DAYS</span></a>
-                        <a href="../../trek/helambu-trek/" class="mega-trek-link"><span>Helambu Circuit Trek</span> <span class="days-badge">6 DAYS</span></a>
+                        <a href="../../trek/tamang-heritage-trail-trek/" class="mega-trek-link"><span>Tamang Heritage
+                            Trail</span> <span class="days-badge">9 DAYS</span></a>
+                        <a href="../../trek/helambu-trek/" class="mega-trek-link"><span>Helambu Circuit Trek</span> <span
+                            class="days-badge">6 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -240,8 +323,10 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Far Eastern Wilderness</div>
-                        <a href="../../trek/kanchenjunga-base-camp-trek/" class="mega-trek-link"><span>Kanchenjunga Circuit Trek</span> <span class="days-badge">18 DAYS</span></a>
-                        <a href="../../kanchenjunga-region-treks/" class="mega-trek-link"><span>Kanchenjunga North & South</span> <span class="days-badge">22 DAYS</span></a>
+                        <a href="../../trek/kanchenjunga-base-camp-trek/" class="mega-trek-link"><span>Kanchenjunga Circuit
+                            Trek</span> <span class="days-badge">18 DAYS</span></a>
+                        <a href="../../kanchenjunga-region-treks/" class="mega-trek-link"><span>Kanchenjunga North &
+                            South</span> <span class="days-badge">22 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -251,8 +336,10 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Trans-Himalayan Plateau</div>
-                        <a href="../../dolpo-region-treks/" class="mega-trek-link"><span>Upper Dolpo Circuit Trek</span> <span class="days-badge">24 DAYS</span></a>
-                        <a href="../../dolpo-region-treks/" class="mega-trek-link"><span>Lower Dolpo & Phoksundo Lake</span> <span class="days-badge">15 DAYS</span></a>
+                        <a href="../../dolpo-region-treks/" class="mega-trek-link"><span>Upper Dolpo Circuit Trek</span> <span
+                            class="days-badge">24 DAYS</span></a>
+                        <a href="../../dolpo-region-treks/" class="mega-trek-link"><span>Lower Dolpo & Phoksundo Lake</span>
+                          <span class="days-badge">15 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -262,7 +349,8 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">High Alpine Sanctuary</div>
-                        <a href="../../trek/makalu-base-camp-trek/" class="mega-trek-link"><span>Makalu Base Camp Trek</span> <span class="days-badge">16 DAYS</span></a>
+                        <a href="../../trek/makalu-base-camp-trek/" class="mega-trek-link"><span>Makalu Base Camp Trek</span>
+                          <span class="days-badge">16 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -272,7 +360,8 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Glacial Pass Expedition</div>
-                        <a href="../../trek/rolwaling-valley-trek/" class="mega-trek-link"><span>Rolwaling & Tashi Lapcha Pass</span> <span class="days-badge">19 DAYS</span></a>
+                        <a href="../../trek/rolwaling-valley-trek/" class="mega-trek-link"><span>Rolwaling & Tashi Lapcha
+                            Pass</span> <span class="days-badge">19 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -282,8 +371,10 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Forbidden Kingdom & Rara</div>
-                        <a href="../../trek/upper-mustang-trek/" class="mega-trek-link"><span>Upper Mustang Kingdom Trek</span> <span class="days-badge">14 DAYS</span></a>
-                        <a href="../../trek/rara-lake-trek/" class="mega-trek-link"><span>Rara Lake Wilderness Trek</span> <span class="days-badge">10 DAYS</span></a>
+                        <a href="../../trek/upper-mustang-trek/" class="mega-trek-link"><span>Upper Mustang Kingdom
+                            Trek</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="../../trek/rara-lake-trek/" class="mega-trek-link"><span>Rara Lake Wilderness Trek</span>
+                          <span class="days-badge">10 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -293,7 +384,8 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Ruby Valley & Foothills</div>
-                        <a href="../../trek/ruby-valley-trek/" class="mega-trek-link"><span>Ganesh Himal Ruby Valley Trek</span> <span class="days-badge">11 DAYS</span></a>
+                        <a href="../../trek/ruby-valley-trek/" class="mega-trek-link"><span>Ganesh Himal Ruby Valley
+                            Trek</span> <span class="days-badge">11 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -305,69 +397,136 @@
 
           <!-- Standard Tour Packages Dropdown -->
           <li class="nav-item-dropdown">
-            <a href="../../nepal-tour-packages/" class="nav-link">Nepal Tours ▾</a>
+            <div class="nav-link-row">
+              <a href="../../nepal-tour-packages/" class="nav-link">Nepal Tours <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Nepal Tours submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
             <div class="nav-dropdown-menu">
-              <a href="../../tour/kathmandu-pokhara-chitwan-tour/" class="nav-dropdown-link">Best of Nepal (8 Days)</a>
-              <a href="../../tour/kathmandu-cultural-heritage-tour/" class="nav-dropdown-link">Kathmandu Heritage (4 Days)</a>
-              <a href="../../tour/pokhara-valley-nature-tour/" class="nav-dropdown-link">Pokhara Scenic (4 Days)</a>
-              <a href="../../tour/chitwan-national-park-safari/" class="nav-dropdown-link">Chitwan Jungle Safari (3 Days)</a>
-              <a href="../../tour/nagarkot-sunrise-bhaktapur-tour/" class="nav-dropdown-link">Nagarkot Sunrise (3 Days)</a>
-              <a href="../../tour/kathmandu-lumbini-tours/" class="nav-dropdown-link">Lumbini Buddhist Tour (4 Days)</a>
-              <a href="../../tour/nepal-luxury-helicopter-tour/" class="nav-dropdown-link">Luxury Helicopter Tour (5 Days)</a>
+              <a href="../../tour/kathmandu-pokhara-chitwan-tour/" class="nav-dropdown-link"><span>Best of Nepal</span> <span class="days-badge">8 DAYS</span></a>
+              <a href="../../tour/kathmandu-cultural-heritage-tour/" class="nav-dropdown-link"><span>Kathmandu Heritage</span> <span class="days-badge">4 DAYS</span></a>
+              <a href="../../tour/pokhara-valley-nature-tour/" class="nav-dropdown-link"><span>Pokhara Scenic</span> <span class="days-badge">4 DAYS</span></a>
+              <a href="../../tour/chitwan-national-park-safari/" class="nav-dropdown-link"><span>Chitwan Jungle Safari</span> <span class="days-badge">7 DAYS</span></a>
+              <a href="../../tour/nagarkot-sunrise-bhaktapur-tour/" class="nav-dropdown-link"><span>Nagarkot Sunrise</span> <span class="days-badge">3 DAYS</span></a>
+              <a href="../../tour/kathmandu-lumbini-tours/" class="nav-dropdown-link"><span>Lumbini Buddhist Tour</span> <span class="days-badge">6 DAYS</span></a>
+              <a href="../../tour/nepal-luxury-helicopter-tour/" class="nav-dropdown-link"><span>Luxury Helicopter Tour</span> <span class="days-badge">5 DAYS</span></a>
+              <a href="../../nepal-tour-packages/" class="dropdown-footer-link"><span>Explore All Tour Packages</span> <span>→</span></a>
             </div>
           </li>
 
           <!-- Standard Trekking Regions Dropdown -->
           <li class="nav-item-dropdown">
-            <a href="../../trekking-regions-nepal/" class="nav-link ">Trekking Regions ▾</a>
-            <div class="nav-dropdown-menu">
-              <a href="../../everest-region-treks/" class="nav-dropdown-link">Everest Region Treks</a>
-              <a href="../../annapurna-region-treks/" class="nav-dropdown-link">Annapurna Region Treks</a>
-              <a href="../../langtang-region-treks/" class="nav-dropdown-link">Langtang Region Treks</a>
-              <a href="../../manaslu-region-treks/" class="nav-dropdown-link">Manaslu Region Treks</a>
-              <a href="../../mustang-region-treks/" class="nav-dropdown-link">Mustang Region Treks</a>
-              <a href="../../dolpo-region-treks/" class="nav-dropdown-link">Dolpo Region Treks</a>
-              <a href="../../kanchenjunga-region-treks/" class="nav-dropdown-link">Kanchenjunga Region Treks</a>
-              <a href="../../ganesh-himal-region-treks/" class="nav-dropdown-link">Ganesh Himal Region Treks</a>
-              <a href="../../makalu-region-treks/" class="nav-dropdown-link">Makalu Region Treks</a>
-              <a href="../../rolwaling-region-treks/" class="nav-dropdown-link">Rolwaling Region Treks</a>
-              <a href="../../restricted-area-treks-nepal/" class="nav-dropdown-link">Restricted Area Treks</a>
-              <a href="../../peak-climbing-nepal/" class="nav-dropdown-link">Peak Climbing in Nepal</a>
+            <div class="nav-link-row">
+              <a href="../../trekking-regions-nepal/" class="nav-link">Trekking Regions <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow"
+                aria-label="Toggle Trekking Regions submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="nav-dropdown-menu dropdown-grid-2col">
+              <div>
+                <a href="../../everest-region-treks/" class="nav-dropdown-link">Everest Region Treks</a>
+                <a href="../../annapurna-region-treks/" class="nav-dropdown-link">Annapurna Region Treks</a>
+                <a href="../../langtang-region-treks/" class="nav-dropdown-link">Langtang Region Treks</a>
+                <a href="../../manaslu-region-treks/" class="nav-dropdown-link">Manaslu Region Treks</a>
+                <a href="../../mustang-region-treks/" class="nav-dropdown-link">Mustang Region Treks</a>
+                <a href="../../dolpo-region-treks/" class="nav-dropdown-link">Dolpo Region Treks</a>
+              </div>
+              <div>
+                <a href="../../kanchenjunga-region-treks/" class="nav-dropdown-link">Kanchenjunga Region Treks</a>
+                <a href="../../ganesh-himal-region-treks/" class="nav-dropdown-link">Ganesh Himal Region Treks</a>
+                <a href="../../makalu-region-treks/" class="nav-dropdown-link">Makalu Region Treks</a>
+                <a href="../../rolwaling-region-treks/" class="nav-dropdown-link">Rolwaling Region Treks</a>
+                <a href="../../restricted-area-treks-nepal/" class="nav-dropdown-link">Restricted Area Treks</a>
+                <a href="../../peak-climbing-nepal/" class="nav-dropdown-link">Peak Climbing in Nepal</a>
+              </div>
+              <a href="../../trekking-regions-nepal/" class="dropdown-footer-link"><span>All Trekking Regions Guide</span> <span>→</span></a>
             </div>
           </li>
 
-          
+
           <!-- Travel Guide Dropdown -->
           <li class="nav-item-dropdown">
-            <a href="../../nepal-travel-guide/" class="nav-link">Travel Guide ▾</a>
+            <div class="nav-link-row">
+              <a href="../../nepal-travel-guide/" class="nav-link">Travel Guide <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Travel Guide submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
             <div class="nav-dropdown-menu">
-              <a href="../../nepal-visa/" class="nav-dropdown-link">Nepal Visa</a>
-              <a href="../../equipment-checklist/" class="nav-dropdown-link">Equipment Checklist</a>
-              <a href="../../travel-insurance/" class="nav-dropdown-link">Travel Insurance</a>
-              <a href="../../recommended-medical-kit/" class="nav-dropdown-link">Recommended Medical Kit</a>
+              <a href="../../nepal-visa/" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Nepal Visa Guide</div>
+                <div class="nav-dropdown-rich-sub">On-arrival visa fees & requirements</div>
+              </a>
+              <a href="../../equipment-checklist/" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Equipment Checklist</div>
+                <div class="nav-dropdown-rich-sub">Layering, gear & packing list</div>
+              </a>
+              <a href="../../travel-insurance/" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Travel Insurance</div>
+                <div class="nav-dropdown-rich-sub">Emergency evacuation & 6,000m cover</div>
+              </a>
+              <a href="../../recommended-medical-kit/" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Medical Kit</div>
+                <div class="nav-dropdown-rich-sub">Altitude medication & first-aid essentials</div>
+              </a>
+              <a href="../../nepal-travel-guide/" class="dropdown-footer-link"><span>Complete Travel Guide</span> <span>→</span></a>
             </div>
           </li>
           <!-- Company Info Dropdown (Non-page Trigger) -->
           <li class="nav-item-dropdown">
-            <span class="nav-link ">Company Info ▾</span>
+            <div class="nav-link-row">
+              <span class="nav-link">Company Info <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Company Info submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
             <div class="nav-dropdown-menu">
-              <a href="../../about.html" class="nav-dropdown-link">About Us</a>
-              <a href="../../team.html" class="nav-dropdown-link">Our Team</a>
-              <a href="../../careers.html" class="nav-dropdown-link">Careers & Jobs</a>
-              <a href="../../reviews.html" class="nav-dropdown-link">Reviews & Testimonials</a>
+              <a href="../../about.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">About Us</div>
+                <div class="nav-dropdown-rich-sub">Our Sherpa legacy & values</div>
+              </a>
+              <a href="../../team.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Our Mountain Team</div>
+                <div class="nav-dropdown-rich-sub">Licensed guides & expedition leaders</div>
+              </a>
+              <a href="../../careers.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Careers & Jobs</div>
+                <div class="nav-dropdown-rich-sub">Join our growing team</div>
+              </a>
+              <a href="../../reviews.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Reviews & Testimonials</div>
+                <div class="nav-dropdown-rich-sub">What our global trekkers say</div>
+              </a>
             </div>
           </li>
 
-          <li><a href="../../blogs.html" class="nav-link ">Blog</a></li>
-          <li><a href="../../contact.html" class="nav-link ">Contact</a></li>
+          <li><a href="../../blog/" class="nav-link">Blog</a></li>
+          <li><a href="../../contact.html" class="nav-link">Contact</a></li>
+
+          <!-- Mobile Drawer Action Strip -->
+          <li class="mobile-nav-drawer-actions">
+            <button class="btn btn-primary open-inquiry-btn mobile-drawer-cta" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
+              <span>Book Your Trek</span> <span>↗</span>
+            </button>
+            <a href="https://wa.me/9779851023285" target="_blank" class="mobile-drawer-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z" />
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+            <div class="mobile-drawer-trust-note">
+              <span>⭐ 4.9/5 Rated</span> • <span>15+ Yrs Guiding</span> • <span>Direct Sherpa Care</span>
+            </div>
+          </li>
         </ul>
       </nav>
 
-      <div>
-        <button class="btn btn-primary open-inquiry-btn">Book Your Trek</button>
+      <div class="header-desktop-actions">
+        <button class="btn btn-primary open-inquiry-btn header-book-trek-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
+          <span>Book Your Trek</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
 
   <main>
     <article itemscope itemtype="https://schema.org/TouristTrip">
