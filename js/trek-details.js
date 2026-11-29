@@ -885,12 +885,19 @@ function setupHimalayanReviews() {
   const player = document.getElementById('video-modal-player');
 
   if (modal) {
+    const resetModalMedia = () => {
+      if (player) player.style.display = 'block';
+      const imgPreview = modal.querySelector('#photo-modal-img');
+      if (imgPreview) imgPreview.style.display = 'none';
+    };
+
     const openVideoModal = (card) => {
       const trekker = card.getAttribute('data-trekker') || 'Trekker';
       const trek = card.getAttribute('data-trek') || 'Himalayan Trek';
-      const videoUrl = card.getAttribute('data-video-url') || 'https://www.w3schools.com/html/mov_bbb.mp4';
+      const videoUrl = card.getAttribute('data-video-url') || '../../video/Clip%20Video%20First.mp4';
       const bgImg = card.querySelector('.video-card-bg');
 
+      resetModalMedia();
       if (modalTitle) modalTitle.textContent = `${trekker}'s Experience`;
       if (modalSub) modalSub.textContent = trek;
       if (player) {
@@ -909,6 +916,7 @@ function setupHimalayanReviews() {
         player.pause();
         player.currentTime = 0;
       }
+      resetModalMedia();
       document.body.style.overflow = 'auto';
     };
 
@@ -919,6 +927,11 @@ function setupHimalayanReviews() {
     if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeVideoModal();
+      }
     });
   }
 
@@ -972,36 +985,35 @@ function setupHimalayanReviews() {
     });
   });
 
-  // Reset modal elements when closed
-  if (modal && closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      if (player) player.style.display = 'block';
-      const imgPreview = modal.querySelector('#photo-modal-img');
-      if (imgPreview) imgPreview.style.display = 'none';
-    });
-  }
-
   // 5. Sub-Platform Tab Switcher
   const platformSubTabs = document.querySelectorAll('.platform-sub-tab');
   const platformCards = document.querySelectorAll('.platform-review-item');
 
-  platformSubTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      platformSubTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+  const applyPlatformFilter = (targetPlatform) => {
+    platformCards.forEach(card => {
+      const cardPlatform = card.getAttribute('data-platform');
+      if (!targetPlatform || targetPlatform === 'all' || cardPlatform === targetPlatform) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  };
 
-      const targetPlatform = tab.getAttribute('data-platform');
+  if (platformSubTabs.length && platformCards.length) {
+    const initialActive = document.querySelector('.platform-sub-tab.active');
+    if (initialActive) {
+      applyPlatformFilter(initialActive.getAttribute('data-platform'));
+    }
 
-      platformCards.forEach(card => {
-        const cardPlatform = card.getAttribute('data-platform');
-        if (cardPlatform === targetPlatform) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
+    platformSubTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        platformSubTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        applyPlatformFilter(tab.getAttribute('data-platform'));
       });
     });
-  });
+  }
 
   // 6. Review "See more" / "See less" text expander (Delegated listener)
   document.addEventListener('click', (e) => {
@@ -1032,6 +1044,19 @@ function setupFaqSection() {
   const currentCategoryTitle = document.getElementById('faq-current-category-title');
   const expandAllBtn = document.getElementById('faq-expand-all-btn');
 
+  const getActivePanel = () =>
+    document.querySelector('.faq-category-content.active, .faq-category-panel.active, .faq-pane.active') ||
+    Array.from(categoryPanels).find(p => getComputedStyle(p).display !== 'none');
+
+  const syncExpandAllLabel = () => {
+    if (!expandAllBtn) return;
+    const activePanel = getActivePanel();
+    if (!activePanel) return;
+    const items = activePanel.querySelectorAll('.faq-item');
+    const allExpanded = items.length > 0 && Array.from(items).every(i => i.classList.contains('active'));
+    expandAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+  };
+
   // Accordion Item Toggle (must always bind even when FAQs use single-category layout)
   document.querySelectorAll('.faq-item-question, .faq-question').forEach(q => {
     q.setAttribute('role', 'button');
@@ -1042,6 +1067,7 @@ function setupFaqSection() {
       if (!item) return;
       const isNowActive = item.classList.toggle('active');
       q.setAttribute('aria-expanded', isNowActive ? 'true' : 'false');
+      syncExpandAllLabel();
     };
     q.addEventListener('click', toggle);
     q.addEventListener('keydown', (e) => {
@@ -1078,29 +1104,23 @@ function setupFaqSection() {
         }
       });
 
-      // Reset Expand All button label
-      if (expandAllBtn) {
-        expandAllBtn.textContent = 'Expand All';
-      }
+      syncExpandAllLabel();
     });
   });
 
   // Expand All / Collapse All Button
   if (expandAllBtn) {
     expandAllBtn.addEventListener('click', () => {
-      const activePanel = document.querySelector('.faq-category-content.active, .faq-category-panel.active, .faq-pane.active') ||
-                          Array.from(categoryPanels).find(p => getComputedStyle(p).display !== 'none');
+      const activePanel = getActivePanel();
       if (!activePanel) return;
 
       const items = activePanel.querySelectorAll('.faq-item');
       const isExpanded = expandAllBtn.textContent.trim() === 'Collapse All';
 
       items.forEach(item => {
-        if (isExpanded) {
-          item.classList.remove('active');
-        } else {
-          item.classList.add('active');
-        }
+        item.classList.toggle('active', !isExpanded);
+        const q = item.querySelector('.faq-item-question, .faq-question');
+        if (q) q.setAttribute('aria-expanded', !isExpanded ? 'true' : 'false');
       });
 
       expandAllBtn.textContent = isExpanded ? 'Expand All' : 'Collapse All';

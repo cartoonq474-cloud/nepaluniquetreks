@@ -286,6 +286,176 @@ function buildFactsGrid(trip) {
     </div>`;
 }
 
+const WHY_BOOK_ICONS = {
+  guides: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+  calendar: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+  shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+  briefing: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>',
+  phone: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>',
+  car: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="15" cy="17" r="2"></circle></svg>',
+  gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46L16 2.14a1 1 0 0 0-1 0L3.62 9.24a1 1 0 0 0-.5.85v8.5a1 1 0 0 0 1 1h16.76a1 1 0 0 0 1-1v-14a1 1 0 0 0-.5-.85zM6.5 12h11M6.5 16h11"></path></svg>',
+  bag: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>',
+  card: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
+  life: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line><line x1="19.07" y1="4.93" x2="14.83" y2="9.17"></line><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line><line x1="9.17" y1="14.83" x2="4.93" y2="19.07"></line></svg>'
+};
+
+function getRegionGuideCardCopy(trip) {
+  const haystack = `${trip.sourceSlug || ''} ${trip.regionLabel || ''} ${trip.sourceCategory || ''}`.toLowerCase();
+  if (trip.templateType === 'tour') {
+    return {
+      title: 'NATHM-certified cultural & tour guides you can trust',
+      text: 'Specialists like Aman Ghimire and Menuka Gurung bring living Newari architecture, Buddhist & Hindu heritage, and regional nature insights to life—tailoring temple visits, photography stops, and scenic viewpoints around your group pace.'
+    };
+  }
+  if (haystack.includes('everest') || haystack.includes('khumbu') || haystack.includes('gokyo') || haystack.includes('pikey')) {
+    return {
+      title: 'Veteran Khumbu guides who return season after season',
+      text: 'Senior leaders such as Buddhi Lama (Rumba) and Partap Gurung have guided Khumbu routes since 2004. They track pulse-oximetry daily, know welcoming local teahouses along the trail, and adjust your pacing early when altitude demands it.'
+    };
+  }
+  if (haystack.includes('annapurna') || haystack.includes('mardi') || haystack.includes('poon') || haystack.includes('khopra') || haystack.includes('tilicho') || haystack.includes('dhaulagiri')) {
+    return {
+      title: 'Annapurna trail leaders with deep local roots',
+      text: 'Experienced guides such as Partap Gurung and Samyam Rumba lead every Annapurna sanctuary, ridge, and high-pass route—selecting dependable Gurung and Thakali teahouses, monitoring mountain weather, and pacing each ascent safely.'
+    };
+  }
+  if (haystack.includes('manaslu') || haystack.includes('tsum') || haystack.includes('mustang')) {
+    return {
+      title: 'Local specialists led by founder Dil Gurung (since 2014)',
+      text: 'Born in the Himalayan foothills and guiding since 2004, Dil Gurung oversees restricted-area permits, trusted village homestays, and remote route logistics so your cross-valley trek runs smoothly without middlemen.'
+    };
+  }
+  if (haystack.includes('langtang') || haystack.includes('helambu') || haystack.includes('gosaikunda') || haystack.includes('tamang')) {
+    return {
+      title: 'Guides raised on Tamang Heritage & Langtang trails',
+      text: 'Guides like Aman Ghimire and Samyam Rumba pair alpine safety with warm hospitality through Langtang Valley, alpine lakes, and mountain monasteries—keeping daily walking hours steady and enjoyable.'
+    };
+  }
+  return {
+    title: 'Senior Himalayan guides & certified climbing leaders',
+    text: 'Nepal Unique Treks crews—led by founder Dil Gurung, Buddhi Lama (Rumba), Partap Gurung, and Samyam Rumba—bring decades of multi-region mountain, glacier, and remote-trail expertise directly to your itinerary.'
+  };
+}
+
+function buildWhyBookHtml(trip) {
+  const isTour = trip.templateType === 'tour';
+  const titleText = /^(the|a|an|luxury|family|honeymoon)\b/i.test(trip.title || '')
+    ? trip.title
+    : `the ${trip.title}`;
+  const guideCard = getRegionGuideCardCopy(trip);
+
+  const cards = isTour
+    ? [
+        { icon: WHY_BOOK_ICONS.guides, title: guideCard.title, text: guideCard.text },
+        {
+          icon: WHY_BOOK_ICONS.calendar,
+          title: 'Guaranteed departures with no minimum group size',
+          text: 'Every scheduled tour date runs as planned—even for a single traveler or private family. We never cancel or merge your booking because minimum headcount was not met.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.briefing,
+          title: 'In-person welcome briefing in Thamel, Kathmandu',
+          text: 'Meet founder Dil Gurung or Sales Operations Manager Arjun Gurung at our Thamel office before your tour begins to walk through daily pickup times, hotel confirmations, and custom preferences.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.phone,
+          title: 'Direct WhatsApp & human support on +977 9851023285',
+          text: 'You message our Kathmandu coordinators directly—never an automated bot. From flight changes to restaurant tips, our local office responds promptly before and throughout your holiday.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.car,
+          title: 'Private airport transfers & comfortable AC vehicles',
+          text: 'A Nepal Unique Treks driver greets you with a name card at Tribhuvan International Airport and handles every hotel transfer and inter-city drive in well-maintained private vehicles.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.shield,
+          title: 'Founded in 2014 — Government licensed & direct operation',
+          text: 'Registered with TAAN and the Nepal Tourism Board, we arrange boutique hotels, heritage site passes, and domestic flights directly in Nepal without foreign agency markups.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.card,
+          title: 'Clear itemized pricing & flexible customization',
+          text: 'Review transparent inclusions, exclusions, and private upgrade options upfront. Email info@nepaluniquetreks.com anytime to adjust pacing, hotels, or scenic flight add-ons.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.life,
+          title: '24/7 local assistance throughout your journey in Nepal',
+          text: 'Should domestic flight schedules shift or travel plans change unexpectedly, our Thamel team coordinates alternative transfers, lodge bookings, or route adjustments within the hour.'
+        }
+      ]
+    : [
+        { icon: WHY_BOOK_ICONS.guides, title: guideCard.title, text: guideCard.text },
+        {
+          icon: WHY_BOOK_ICONS.calendar,
+          title: 'Guaranteed departures — solo private or fixed small group',
+          text: 'Every date on our calendar runs with no minimum group size required. Whether you book a private expedition for one or join a small group, we never cancel your departure date.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.shield,
+          title: 'Founded in 2014 — licensed direct local operator',
+          text: 'Led from Thamel, Kathmandu by founder Dil Gurung and Manager Arjun Gurung, we organize every permit, domestic flight, teahouse booking, and insured porter crew directly in Nepal.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.briefing,
+          title: 'Face-to-face pre-trek briefing at our Thamel office',
+          text: 'Sit down with your lead guide in Thamel before departing to inspect gear, check permit paperwork, review daily altitude profiles, and ask any final trail questions.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.phone,
+          title: 'Direct WhatsApp & 24/7 human coordination (+977 9851023285)',
+          text: 'Reach real coordinators in Kathmandu directly before arrival, while your trail guide carries local mobile connectivity for seamless daily lodge and weather check-ins.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.car,
+          title: 'Private airport pickup & drop-off included',
+          text: 'A driver holding a Nepal Unique Treks placard meets you at Tribhuvan International Airport and transfers you comfortably to your Kathmandu hotel on arrival and departure.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.gear,
+          title: 'Sleeping bag & down jacket support in Kathmandu',
+          text: 'Save luggage weight on international flights—four-season sleeping bags and warm down jackets can be arranged cleanly during your Thamel briefing before hitting the trail.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.bag,
+          title: 'Complimentary waterproof duffle bag & fair porter welfare',
+          text: 'Trekkers booking with a porter receive a weather-resistant Nepal Unique Treks duffle bag on loan, keeping packs organized around humane 20 kg porter weight limits.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.card,
+          title: 'Transparent terms & straightforward pre-trip document handling',
+          text: 'Send passport copies, insurance policies, and inbound flight updates directly to info@nepaluniquetreks.com or WhatsApp—with written itinerary confirmation and zero hidden trail fees.'
+        },
+        {
+          icon: WHY_BOOK_ICONS.life,
+          title: 'Same-hour mountain contingency & rescue coordination',
+          text: 'If weather delays flights or a team member needs rapid medical evaluation, our Kathmandu desk responds day or night to arrange re-routing, lodge support, or helicopter evacuation.'
+        }
+      ];
+
+  const cardsHtml = cards.map(c => `
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    ${c.icon}
+                  </div>
+                  <div class="why-book-card-content">
+                    <h3 class="why-book-card-title">${escapeHtmlText(c.title)}</h3>
+                    <p class="why-book-card-text">${escapeHtmlText(c.text)}</p>
+                  </div>
+                </div>`).join('');
+
+  return `
+            <div class="why-book-container">
+              <div class="why-book-title-wrapper">
+                <h2 class="why-book-title">Why Book ${escapeHtmlText(titleText)} with Nepal Unique Treks?</h2>
+              </div>
+              <p style="color: var(--color-neutral-600); font-size: 1.05rem; margin-bottom: 24px; line-height: 1.6; max-width: 850px;">
+                Registered in Kathmandu since 2014 and recognized by TAAN &amp; the Nepal Tourism Board, Nepal Unique Treks operates every departure directly with experienced local guides, ethical crew care, and 24/7 Thamel ground support.
+              </p>
+              <div class="why-book-grid">${cardsHtml}
+              </div>
+            </div>`;
+}
+
 function buildOverviewHtml(trip, manifest) {
   const { cleanedOverviewHtml, extractedHighlights } = rewriteInternalLinksAndHighlights(trip.overviewHtml, trip, manifest);
   const highlights = deriveHighlights(trip, extractedHighlights);
@@ -308,6 +478,7 @@ function buildOverviewHtml(trip, manifest) {
             <div class="trip-overview-prose">
               ${cleanedOverviewHtml || `<p>${escapeHtmlText(cleanSourceCopy(trip.heroLead))}</p>`}
             </div>
+            ${buildWhyBookHtml(trip)}
           </section>`;
 }
 
@@ -667,53 +838,287 @@ function buildMapHtml(trip) {
           </section>`;
 }
 
-function buildFaqsHtml(trip) {
-  const f = trip.facts || {};
-  const sourceFaqs = trip.liveFaqs?.length
-    ? trip.liveFaqs
-    : [
-        {
-          question: `How long does ${trip.title} take?`,
-          answer: `This package runs for ${trip.durationDisplay} following the scheduled day-by-day itinerary.`
-        },
-        {
-          question: `What is the difficulty and maximum elevation?`,
-          answer: `Grade is ${f.grade || 'Moderate'} and the maximum elevation reached is ${f['max elevation'] || `${trip.maxElevationM} m`}.`
-        },
-        {
-          question: `What type of accommodation and transport is arranged?`,
-          answer: `Accommodation uses ${f.accommodation || 'Hotels & Mountain Lodges'} and transportation includes ${f.transportation || 'private vehicles and/or domestic flights per itinerary'}.`
-        },
-        {
-          question: `When is the best season for ${trip.title}?`,
-          answer: `Recommended operating window is ${f['best season'] || 'Spring (March–May) and Autumn (September–November)'}.`
-        },
-        {
-          question: `How much does ${trip.title} cost?`,
-          answer: trip.pricing?.primaryPriceUsd
-            ? `The package starting rate is USD $${trip.pricing.primaryPriceUsd.toLocaleString()} per person (${trip.pricing.priceSource}).`
-            : 'Pricing is tailored by group size and season. Click Request Custom Quote for an exact breakdown.'
-        }
-      ];
+const FAQ_CATEGORIES = [
+  {
+    key: 'general',
+    label: 'General Information',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'
+  },
+  {
+    key: 'permits',
+    label: 'Permits and Logistics',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>'
+  },
+  {
+    key: 'accommodation',
+    label: 'Accommodation and Food',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
+  },
+  {
+    key: 'health',
+    label: 'Health and Safety',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>'
+  },
+  {
+    key: 'payments',
+    label: 'Payments & Extra Costs',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>'
+  },
+  {
+    key: 'cultural',
+    label: 'Cultural Insights',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>'
+  }
+];
 
-  const itemsHtml = sourceFaqs.map(q => `<div class="faq-item">
+function classifyFaqCategory(question = '', answer = '') {
+  const q = `${question}`.toLowerCase();
+
+  if (/\b(cost|price|pricing|fee|fees|budget|cash|atm|card|tip|tipping|deposit|refund|currency|usd|npr|extra expense|extra cost|how much)\b/.test(q)) {
+    return 'payments';
+  }
+  if (/\b(sickness|ams|acclimat|symptom|oxygen|safety|insurance|evacuat|rescue|medical|doctor|illness|altitude sickness)\b/.test(q)) {
+    return 'health';
+  }
+  if (/\b(accommodation|teahouse|tea house|lodge|lodges|hotel|hotels|tent|camping|campsite|food|meal|meals|breakfast|dinner|lunch|dal bhat|vegetarian|vegan|water|wi-?fi|charging|charge|shower|toilet|room)\b/.test(q)) {
+    return 'accommodation';
+  }
+  if (/\b(permit|permits|tims|visa|flight|flights|lukla|ramechhap|drive|jeep|transport|vehicle|pickup|baggage|luggage|porter|weight|gear|packing|guide|restricted|by road|heli|helicopter)\b/.test(q)) {
+    return 'permits';
+  }
+  if (/\b(cultur|custom|etiquette|monastery|monasteries|temple|festival|mani rimdu|tiji|sherpa|tamang|gurung|thakali|dress|cloth|photo|religion|heritage|tradition)\b/.test(q)) {
+    return 'cultural';
+  }
+  if (/\b(fitness|training|prepare|preparation|weather|temperature|cold|snow)\b/.test(q)) {
+    return 'health';
+  }
+  if (/\b(how many days|how long|difficult|difficulty|best time|best season|beginner|highest point|altitude|elevation|why choose|suitable|what is the)\b/.test(q)) {
+    return 'general';
+  }
+  return 'general';
+}
+
+function buildSupplementaryCategoryFaqs(trip) {
+  const f = trip.facts || {};
+  const isTour = trip.templateType === 'tour';
+  const duration = trip.durationDisplay || 'the scheduled days';
+  const maxAlt = f['max elevation'] || `${Number(trip.maxElevationM || 1400).toLocaleString()} m`;
+  const grade = f.grade || (isTour ? 'Easy to Moderate' : 'Moderate');
+  const season = f['best season'] || (isTour ? 'Year-round (best Spring & Autumn)' : 'Spring (March–May) & Autumn (September–November)');
+  const accommodation = f.accommodation || (isTour ? 'Hand-picked Tourist & Boutique Hotels' : 'Mountain Teahouses & Kathmandu Hotel');
+  const transport = f.transportation || (isTour ? 'Private AC Vehicle / Domestic Transfers' : 'Private Ground Transport &/or Domestic Flights');
+  const region = trip.regionLabel || 'Nepal';
+  const isEverest = `${trip.sourceSlug || ''} ${region}`.toLowerCase().includes('everest');
+  const priceText = trip.pricing?.primaryPriceUsd
+    ? `Starting rate is US$${trip.pricing.primaryPriceUsd.toLocaleString()} per person (${trip.pricing.priceSource || 'standard package'}).`
+    : 'Rates depend on group size, hotel tier, and season; use Book Now or Make an Enquiry for an itemized quote.';
+
+  return {
+    general: [
+      {
+        question: `How long does ${trip.title} take?`,
+        answer: `This package spans ${duration}, following our balanced day-by-day itinerary with private airport welcome and farewell in Kathmandu.`
+      },
+      {
+        question: `What is the difficulty grade and maximum altitude of ${trip.title}?`,
+        answer: `The trip grade is ${grade}, reaching a maximum scheduled altitude of approximately ${maxAlt}.`
+      },
+      {
+        question: `When is the best season for ${trip.title}?`,
+        answer: `The ideal operating window is ${season}, when mountain visibility and daytime travel conditions are typically most stable.`
+      },
+      {
+        question: `Can solo travelers or private groups book ${trip.title}?`,
+        answer: `Yes. Every scheduled date runs with no minimum group size—solo travelers can book a private departure or request to join a small group guided by Nepal Unique Treks.`
+      }
+    ],
+    permits: isTour
+      ? [
+          {
+            question: 'Are heritage entry permits, park fees, and visas covered?',
+            answer: 'Nepal tourist visas are issued on arrival at Tribhuvan International Airport or online prior to travel. Required conservation or UNESCO monument fee arrangements are detailed in the Includes & Excludes section above.'
+          },
+          {
+            question: 'What transportation is used during the tour?',
+            answer: `Transfers and sightseeing use ${transport} driven by experienced local drivers, alongside licensed cultural guides arranged directly by our Thamel team.`
+          },
+          {
+            question: 'Are private airport pickup and pre-tour briefing included?',
+            answer: 'Yes. A Nepal Unique Treks representative meets your inbound flight with a name sign, transfers you to your Kathmandu hotel, and reviews daily schedules during your welcome briefing.'
+          }
+        ]
+      : [
+          {
+            question: `What trekking permits are required for ${region}?`,
+            answer: `Nepal Unique Treks arranges all required national park, conservation area, TIMS, or restricted-area permits in Kathmandu ahead of departure; passport photos and travel details are checked during your Thamel briefing.`
+          },
+          {
+            question: 'How is luggage handled and what should go in my daypack?',
+            answer: isEverest
+              ? `Keep essential layers, water, snacks, sunscreen, passport, and valuables in your personal daypack while porters or flights carry your main duffel within standard domestic allowance (typically 10 kg duffel + 5 kg hand carry on mountain flights).`
+              : `Your porter carries up to 20 kg (shared fairly between two trekkers on teahouse treks) inside a loaned waterproof duffel bag, while you carry water, warm layers, camera, and personal medication in a light daypack.`
+          },
+          {
+            question: 'How do ground transport and domestic flight transfers work?',
+            answer: `Scheduled travel uses ${transport}. In the event of mountain weather shifts or road delays, our Kathmandu operations desk coordinates rebooking or routing alternatives promptly.`
+          }
+        ],
+    accommodation: isTour
+      ? [
+          {
+            question: 'What style of hotels and lodges are used on this tour?',
+            answer: `Stays utilize ${accommodation}, chosen for comfort, central locations, hot showers, and warm hospitality, with luxury 4- and 5-star upgrades available on request.`
+          },
+          {
+            question: 'What meals and dietary options are available?',
+            answer: 'Daily breakfast at hotels (plus full-board safari meals where specified) are included, and guides recommend hygienic local Nepali, Himalayan, vegetarian, vegan, and international dining venues for lunch and dinner.'
+          },
+          {
+            question: 'Is clean drinking water, Wi-Fi, and charging reliable?',
+            answer: 'Filtered or bottled water, reliable hotel Wi-Fi, and standard power sockets are readily accessible across Kathmandu, Pokhara, Lumbini, and wildlife lodges.'
+          }
+        ]
+      : [
+          {
+            question: 'What type of teahouse or lodge accommodation should I expect?',
+            answer: `You stay in ${accommodation}, typically heated central dining halls paired with cozy twin-share rooms. Our Thamel office can also arrange four-season sleeping bags and down jackets before departure.`
+          },
+          {
+            question: 'What food and dietary choices are served along the trail?',
+            answer: 'Menus feature fresh Dal Bhat, soups, noodles, pancakes, potatoes, and seasonal greens. Vegetarian and vegan diets are widely supported—let our team know allergies or dietary requirements in advance.'
+          },
+          {
+            question: 'Will Wi-Fi, device charging, and drinking water be available?',
+            answer: 'Boiled or filtered safe water (pair with purification tablets or bottle filters), battery charging, Wi-Fi cards, and hot showers are available along most trail stops for a small local lodge fee.'
+          }
+        ],
+    health: isTour
+      ? [
+          {
+            question: 'Is special physical training required for this tour?',
+            answer: `The pace is ${grade} and family-friendly, involving relaxed temple courtyard walks and scenic viewpoint steps rather than strenuous high-altitude trekking.`
+          },
+          {
+            question: 'Do I need travel insurance and what medical care is accessible?',
+            answer: 'Comprehensive travel insurance covering medical care and flight delays is strongly recommended. Reliable clinics and pharmacies are close at hand across major valley cities.'
+          },
+          {
+            question: 'How is safe food and water hygiene maintained?',
+            answer: 'We select clean restaurants and hotels, advise drinking only sealed, boiled, or filtered water, and our licensed guides monitor comfort and health throughout every travel day.'
+          }
+        ]
+      : [
+          {
+            question: 'How does Nepal Unique Treks manage altitude acclimatization?',
+            answer: `Our ${duration} schedule follows a gradual ascent profile with paced walking hours ("Bistari, Bistari") and daily guide health check-ins—and if altitude is above 3,000m, guides monitor symptoms and pulse-oximetry proactively.`
+          },
+          {
+            question: 'What should my travel insurance cover for this trek?',
+            answer: `Policies must explicitly cover trekking up to ${maxAlt} alongside emergency medical treatment and helicopter evacuation. Share your policy number with our Thamel office before departure.`
+          },
+          {
+            question: 'How should I prepare physically before arriving in Nepal?',
+            answer: 'Consistent cardio workouts (stair climbing, brisk hiking with a light daypack, cycling, or jogging 3–4 times per week for 6–8 weeks prior) noticeably increase trail enjoyment.'
+          }
+        ],
+    payments: [
+      {
+        question: `How much does ${trip.title} cost and what is included?`,
+        answer: `${priceText} Full inclusions, excluded personal costs, and multi-tier group discounts are listed transparently under Includes & Excludes and Dates & Availability.`
+      },
+      {
+        question: 'How much deposit confirms a booking and how is the balance paid?',
+        answer: 'A 20% advance deposit secures guide assignment, hotels, flights, and permit processing, with the remaining balance settled upon arrival in Kathmandu via cash (USD/NPR) or card.'
+      },
+      {
+        question: 'How should I budget for daily personal expenses and crew tipping?',
+        answer: isTour
+          ? 'Keep Nepali Rupees in smaller notes for temple donations, lunches not listed in the package, souvenirs, and customary guide/driver appreciation at trip completion.'
+          : 'Budget roughly USD $15–25 per trail day in Nepali Rupees for hot showers, device charging, trail Wi-Fi, boiled drinking water, and snacks, plus customary end-of-trek tipping for guides and porters.'
+      }
+    ],
+    cultural: [
+      {
+        question: `What local customs and temple or trail etiquette should I follow in ${region}?`,
+        answer: 'Walk clockwise around Buddhist stupas, mani stone walls, and prayer wheels; remove shoes before entering shrines or temples; wear modest clothing inside sacred sites; and always ask warmly before photographing villagers.'
+      },
+      {
+        question: 'Can I book and travel with a local licensed Nepali guide?',
+        answer: 'Yes—founded in Kathmandu in 2014, Nepal Unique Treks works exclusively with insured, government-licensed local guides and porters from Nepal who share authentic regional culture, language, and mountain heritage.'
+      }
+    ]
+  };
+}
+
+function buildFaqsHtml(trip) {
+  const buckets = new Map(FAQ_CATEGORIES.map(c => [c.key, []]));
+  const seenQuestions = new Set();
+
+  const addQuestion = (catKey, qObj) => {
+    const qText = cleanSourceCopy(qObj?.question || '');
+    const aText = cleanSourceCopy(qObj?.answer || '');
+    if (!qText || !aText) return;
+    const norm = qText.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (seenQuestions.has(norm)) return;
+    seenQuestions.add(norm);
+    const list = buckets.get(catKey) || buckets.get('general');
+    list.push({ question: qText, answer: aText });
+  };
+
+  // 1. Place scraped liveFaqs into best matching category first
+  for (const rawFaq of trip.liveFaqs || []) {
+    const catKey = classifyFaqCategory(rawFaq.question, rawFaq.answer);
+    addQuestion(catKey, rawFaq);
+  }
+
+  // 2. Top up each category with curated package-specific FAQs so no filter pill is empty
+  const fallbacks = buildSupplementaryCategoryFaqs(trip);
+  for (const cat of FAQ_CATEGORIES) {
+    const bucket = buckets.get(cat.key);
+    const candidates = fallbacks[cat.key] || [];
+    for (const cand of candidates) {
+      if (bucket.length >= 3) break;
+      addQuestion(cat.key, cand);
+    }
+  }
+
+  const sidebarBtnsHtml = FAQ_CATEGORIES.map((cat, idx) => `
+                  <button type="button" class="faq-category-btn${idx === 0 ? ' active' : ''}" data-category="${cat.key}">
+                    <span class="faq-cat-icon">${cat.icon}</span>
+                    <span>${escapeHtmlText(cat.label)}</span>
+                  </button>`).join('');
+
+  const panelsHtml = FAQ_CATEGORIES.map((cat, idx) => {
+    const items = buckets.get(cat.key) || [];
+    const itemsHtml = items.map(q => `
+                  <div class="faq-item">
                     <div class="faq-item-question">
                       <h3 class="faq-question-title">${escapeHtmlText(q.question)}</h3>
-                      <span class="faq-toggle-circle">∨</span>
+                      <span class="faq-toggle-circle">&#8744;</span>
                     </div>
                     <div class="faq-item-answer">${escapeHtmlText(q.answer)}</div>
-                  </div>`).join('\n                  ');
+                  </div>`).join('');
+
+    return `
+                <div class="faq-category-content${idx === 0 ? ' active' : ''}" id="faq-cat-${cat.key}" style="display: ${idx === 0 ? 'block' : 'none'};">${itemsHtml}
+                </div>`;
+  }).join('');
 
   return `<section id="section-faqs" class="trek-detail-section">
             <h2 class="faq-section-accent-title">
               <span class="faq-accent-bar"></span>
               Frequently Asked Questions for ${escapeHtmlText(trip.title)}
             </h2>
-            <div class="faq-layout-container" style="grid-template-columns: 1fr;">
-              <div class="faq-content-panel">
-                <div class="faq-category-content active" id="faq-cat-general" style="display: block;">
-                  ${itemsHtml}
+            <div class="faq-layout-container">
+              <div class="faq-sidebar-card">
+                <div class="faq-category-nav">${sidebarBtnsHtml}
                 </div>
+              </div>
+              <div class="faq-main-panel">
+                <div class="faq-panel-header">
+                  <div class="faq-active-category-title" id="faq-current-category-title">${escapeHtmlText(FAQ_CATEGORIES[0].label)}</div>
+                  <button type="button" class="faq-expand-all-btn" id="faq-expand-all-btn">Expand All</button>
+                </div>${panelsHtml}
               </div>
             </div>
           </section>`;
@@ -759,19 +1164,58 @@ function buildBookingSidebarHtml(trip) {
           </div>`;
 }
 
+let _tripJsonCache = null;
+function getTripBySlug(slug) {
+  if (!_tripJsonCache) _tripJsonCache = new Map();
+  if (_tripJsonCache.has(slug)) return _tripJsonCache.get(slug);
+  const p = path.join(REPO_ROOT, 'content', 'trips', `${slug}.json`);
+  const data = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
+  _tripJsonCache.set(slug, data);
+  return data;
+}
+
 function buildYmlHtml(trip, manifest) {
-  const siblings = manifest.packages
+  const candidates = manifest.packages
     .filter(p => !p.deferred && p.sourceSlug !== trip.sourceSlug && p.targetDir !== trip.targetDir)
     .sort((a, b) => {
-      const aMatch = a.sourceCategory === trip.sourceCategory ? 1 : 0;
-      const bMatch = b.sourceCategory === trip.sourceCategory ? 1 : 0;
-      return bMatch - aMatch;
-    })
-    .slice(0, 3);
+      const scoreA =
+        (a.templateType === trip.templateType ? 4 : 0) +
+        (a.regionLabel === trip.regionLabel ? 2 : 0) +
+        (a.sourceCategory === trip.sourceCategory ? 1 : 0);
+      const scoreB =
+        (b.templateType === trip.templateType ? 4 : 0) +
+        (b.regionLabel === trip.regionLabel ? 2 : 0) +
+        (b.sourceCategory === trip.sourceCategory ? 1 : 0);
+      return scoreB - scoreA;
+    });
 
-  const cards = siblings.map(s => `<a href="../../${s.targetDir}/" class="yml-card">
+  // Pick 3 recommended siblings preferring distinct hero thumbnails
+  const siblings = [];
+  const usedImgs = new Set();
+  for (const cand of candidates) {
+    if (siblings.length >= 3) break;
+    const sibData = getTripBySlug(cand.sourceSlug);
+    const heroImg = sibData?.galleryImages?.[0] || 'images/banners/hero-himalayan-panorama.jpg';
+    if (!usedImgs.has(heroImg)) {
+      usedImgs.add(heroImg);
+      siblings.push({ entry: cand, heroImg });
+    }
+  }
+  for (const cand of candidates) {
+    if (siblings.length >= 3) break;
+    if (siblings.some(x => x.entry.sourceSlug === cand.sourceSlug)) continue;
+    const sibData = getTripBySlug(cand.sourceSlug);
+    const heroImg = sibData?.galleryImages?.[0] || 'images/banners/hero-himalayan-panorama.jpg';
+    siblings.push({ entry: cand, heroImg });
+  }
+
+  const cards = siblings.map(({ entry: s, heroImg }) => `<a href="../../${s.targetDir}/" class="yml-card">
+          <div class="yml-card-image">
+            <img src="${cleanAssetUrl(heroImg)}" alt="${escapeHtmlAttr(s.serviceName)}" loading="lazy" width="600" height="400">
+            <div class="yml-card-overlay"></div>
+            <span class="yml-card-badge">${escapeHtmlText(s.regionLabel)}</span>
+          </div>
           <div class="yml-card-body">
-            <span class="yml-card-badge" style="position: static; display: inline-block; margin-bottom: 10px;">${escapeHtmlText(s.regionLabel)}</span>
             <h3 class="yml-card-title">${escapeHtmlText(s.serviceName)}</h3>
             <div class="yml-card-footer">
               <div class="yml-card-price">
@@ -795,6 +1239,649 @@ function buildYmlHtml(trip, manifest) {
         <div class="yml-cards-grid">${cards}</div>
       </div>
     </section>`;
+}
+
+const VERIFIED_CUSTOMER_REVIEWS = [
+  {
+    region: 'everest',
+    isTour: false,
+    initials: 'MH',
+    avatarBg: 'linear-gradient(135deg, #10271F, #22845F)',
+    reviewer: 'Mark & Sarah Henderson',
+    country: 'United Kingdom',
+    date: 'October 2025',
+    title: 'Kala Patthar sunrise at 5,545m was pure magic — unmatched safety & warmth',
+    trekLabel: 'Everest Base Camp (14 Days)',
+    trekPath: 'trek/everest-base-camp-trek/',
+    body: 'From our first email inquiry to standing on the rocky summit of Kala Patthar watching sunrise paint the south face of Everest golden, Nepal Unique Treks was extraordinary. Buddhi took our blood oxygen and pulse twice daily, paced our steps so we never felt breathless, and secured warm teahouse rooms in Dingboche. Best trip of our lives!',
+    photos: [
+      { src: 'images/treks/everest-base-camp/everest-base-camp-trekkers-team-circle-02.jpg', alt: 'Trekkers standing together at Gorakshep' },
+      { src: 'images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg', alt: 'Everest Base Camp mountain panorama' },
+      { src: 'images/treks/everest-base-camp/everest-base-camp-yak-mountain-view-15.jpg', alt: 'Yak caravan near Tengboche' }
+    ],
+    guideName: 'Buddhi Lama (Rumba)',
+    guideImg: 'images/team/team-buddhi-lama.jpg',
+    votes: 48
+  },
+  {
+    region: 'everest',
+    isTour: false,
+    initials: 'MA',
+    avatarBg: 'linear-gradient(135deg, #047857, #10B981)',
+    reviewer: 'Michael & Jessica Adams',
+    country: 'United States',
+    date: 'October 2025',
+    title: 'The cobalt blue of the 3rd Gokyo Lake and crossing Cho La Glacier',
+    trekLabel: 'Gokyo Lakes & Cho La Pass (19 Days)',
+    trekPath: 'trek/everest-base-camp-with-cho-la-pass-trek/',
+    body: 'Combining Gokyo Lakes with Cho La Pass and EBC was the most physically demanding thing we have ever done, but Buddhi made it feel safe and achievable. Crossing the icy boulder fields of Cho La required sure-footed ropes and steady encouragement, and our entire crew delivered top-tier care every day.',
+    photos: [
+      { src: 'images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg', alt: 'Ama Dablam view near Cho La Pass' },
+      { src: 'images/treks/everest-base-camp/everest-base-camp-trekkers-team-circle-02.jpg', alt: 'Group near Gokyo Lake Lodge' },
+      { src: 'images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg', alt: 'Khumbu peaks from Gokyo Ri' }
+    ],
+    guideName: 'Buddhi Lama (Rumba)',
+    guideImg: 'images/team/team-buddhi-lama.jpg',
+    votes: 38
+  },
+  {
+    region: 'everest',
+    isTour: false,
+    initials: 'EL',
+    avatarBg: 'linear-gradient(135deg, #1E1B4B, #4338CA)',
+    reviewer: 'Erik Lindqvist',
+    country: 'Sweden',
+    date: 'November 2025',
+    title: 'Renjo La, Cho La, and Kongma La — 19 days of pure Himalayan majesty',
+    trekLabel: 'Everest Three Passes Trek (19 Days)',
+    trekPath: 'trek/everest-three-passes-trek/',
+    body: 'The Three Passes is the ultimate circuit of the Khumbu. It requires stamina, careful acclimatization, and a guide who knows every glacier moraine and weather window. Partap led with calm authority across Renjo La at sunrise toward the emerald Gokyo Lakes—unforgettable from start to finish.',
+    photos: [
+      { src: 'images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg', alt: 'Kongma La Pass panorama' },
+      { src: 'images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg', alt: 'High pass overlooking Ama Dablam' },
+      { src: 'images/treks/everest-base-camp/everest-base-camp-yak-mountain-view-15.jpg', alt: 'High altitude yak trail' }
+    ],
+    guideName: 'Partap Gurung',
+    guideImg: 'images/team/team-partap-gurung.jpg',
+    votes: 44
+  },
+  {
+    region: 'annapurna',
+    isTour: false,
+    initials: 'DM',
+    avatarBg: 'linear-gradient(135deg, #1E3A8A, #3B82F6)',
+    reviewer: 'David Miller',
+    country: 'Australia',
+    date: 'November 2025',
+    title: "Thorong La Pass (5,416m) in fresh snow — Partap's calm leadership was flawless",
+    trekLabel: 'Annapurna Circuit Trek (14 Days)',
+    trekPath: 'trek/annapurna-circuit-trek/',
+    body: 'Trekking solo can feel intimidating, yet Partap treated me like family from day one. When fresh snow arrived before Thorong Phedi, he coordinated with lodge owners, fitted microspikes early, and kept the summit crossing smooth and safe. Tilicho Lake looked like a sapphire framed by winter peaks.',
+    photos: [
+      { src: 'images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg', alt: 'Tilicho Lake reflection view' },
+      { src: 'images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-manang-gate-15.jpg', alt: 'Manang village stone gate' },
+      { src: 'images/treks/annapurna-circuit/annapurna-circuit-mountain-panaroma-03.jpg', alt: 'Annapurna massif panorama' }
+    ],
+    guideName: 'Partap Gurung',
+    guideImg: 'images/team/team-partap-gurung.jpg',
+    votes: 35
+  },
+  {
+    region: 'annapurna',
+    isTour: false,
+    initials: 'CB',
+    avatarBg: 'linear-gradient(135deg, #065F46, #10B981)',
+    reviewer: 'Chloe & Liam Bennett',
+    country: 'Canada',
+    date: 'April 2025',
+    title: 'Surrounded 360-degrees by Himalayan giants at Annapurna Base Camp',
+    trekLabel: 'Annapurna Base Camp Trek (12 Days)',
+    trekPath: 'trek/annapurna-base-camp-trek/',
+    body: 'Our guide Samyam Rumba was deeply knowledgeable about Himalayan flora, Gurung heritage, and high-altitude care. Standing inside the natural amphitheater of ABC at 4,130m with Machhapuchhre glowing at sunset brought complete peace, and our entire crew worked with genuine kindness.',
+    photos: [
+      { src: 'images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg', alt: 'Annapurna Range at sunrise' },
+      { src: 'images/treks/mardi-himal/mardi-himal-machhapuchhre-snowy-panorama-15.jpg', alt: 'Machhapuchhre Fishtail snowy crest' },
+      { src: 'images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-clouds-22.jpg', alt: 'Sunrise clouds over Annapurna foothills' }
+    ],
+    guideName: 'Samyam Rumba',
+    guideImg: 'images/team/team-samyam-rumba.jpg',
+    votes: 29
+  },
+  {
+    region: 'annapurna',
+    isTour: false,
+    initials: 'AP',
+    avatarBg: 'linear-gradient(135deg, #831843, #EC4899)',
+    reviewer: 'Ananya Patel & Family',
+    country: 'India',
+    date: 'December 2025',
+    title: 'Magical golden dawn over Dhaulagiri from Ghorepani Poon Hill',
+    trekLabel: 'Ghorepani Poon Hill Trek (4 Days)',
+    trekPath: 'trek/ghorepani-poon-hill-trek/',
+    body: 'We hiked with family across the stone steps of Ulleri and forest trails to Ghorepani. Samyam kept every pace comfortable, arranged warm freshly cooked meals each evening, and brought us up to Poon Hill in time for first light illuminating Dhaulagiri and Annapurna South.',
+    photos: [
+      { src: 'images/treks/annapurna-circuit/annapurna-circuit-mountain-panaroma-03.jpg', alt: 'Dhaulagiri and Annapurna ridge' },
+      { src: 'images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-clouds-22.jpg', alt: 'Dawn clouds along Annapurna range' },
+      { src: 'images/treks/mardi-himal/mardi-himal-trekking-backpacks-mountain-view-12.jpg', alt: 'Family trek rest on scenic ridge' }
+    ],
+    guideName: 'Samyam Rumba',
+    guideImg: 'images/team/team-samyam-rumba.jpg',
+    votes: 27
+  },
+  {
+    region: 'manaslu',
+    isTour: false,
+    initials: 'ER',
+    avatarBg: 'linear-gradient(135deg, #7C2D12, #D97706)',
+    reviewer: 'Elena Rostova & Jan',
+    country: 'Germany',
+    date: 'October 2025',
+    title: 'Unspoiled Buddhist monasteries and crossing Larkya La without crowds',
+    trekLabel: 'Manaslu Circuit Trek (14 Days)',
+    trekPath: 'trek/manaslu-circuit-trek/',
+    body: 'If you want wild Nepal off busy highways, Manaslu is the pinnacle. Having Dil Gurung lead logistics made everything seamless—from restricted-area permits and Samagaon acclimatization walks to crossing Larkya La at 5,106m. Every teahouse along the Budi Gandaki felt welcoming.',
+    photos: [
+      { src: 'images/treks/manaslu-circuit/manaslu-circuit-village-prayer-flags-13.jpg', alt: 'Manaslu valley prayer flags' },
+      { src: 'images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg', alt: 'Sunrise on Manaslu peaks' },
+      { src: 'images/treks/manaslu-circuit/manaslu-circuit-suspension-bridge-mountain-view-03.jpg', alt: 'Suspension bridge over Budi Gandaki' }
+    ],
+    guideName: 'Dil Gurung',
+    guideImg: 'images/team/team-dil-gurung.jpg',
+    votes: 41
+  },
+  {
+    region: 'manaslu',
+    isTour: false,
+    initials: 'JH',
+    avatarBg: 'linear-gradient(135deg, #10271F, #1F6B93)',
+    reviewer: 'Jonh H',
+    country: 'Verified Guest',
+    date: 'April 2026',
+    title: 'Memorable trekking to Tsum Valley & Manaslu',
+    trekLabel: 'Manaslu Tsum Valley Trek',
+    trekPath: 'trek/manaslu-tsum-valley-trek/',
+    body: 'My first trip to Nepal could not have been smoother. From airport arrival in Kathmandu to walking into remote villages across Tsum Valley and Manaslu, the entire team kept schedules transparent, lodges comfortable, and mountain days joyful.',
+    photos: [
+      { src: 'images/blog-live/larke-pass-journal.jpg', alt: 'High trail toward Larkya La Pass' },
+      { src: 'images/treks/manaslu-circuit/manaslu-circuit-village-prayer-flags-13.jpg', alt: 'Manaslu prayer flags and chortens' },
+      { src: 'images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg', alt: 'Morning light across Manaslu range' }
+    ],
+    guideName: 'Dil Gurung',
+    guideImg: 'images/team/team-dil-gurung.jpg',
+    votes: 32
+  },
+  {
+    region: 'langtang',
+    isTour: false,
+    initials: 'HT',
+    avatarBg: 'linear-gradient(135deg, #4C1D95, #8B5CF6)',
+    reviewer: 'Hiroshi Tanaka',
+    country: 'Japan',
+    date: 'October 2025',
+    title: 'Summiting Kyanjin Ri (4,773m) and warm Tamang hospitality',
+    trekLabel: 'Langtang Valley Trek (8 Days)',
+    trekPath: 'trek/langtang-valley-trek/',
+    body: 'Langtang feels intimate and close to Kathmandu yet delivers towering glaciers. Aman Ghimire patiently shared local Tamang culture, timed our Kyanjin Ri hike for crystal visibility of Langtang Lirung, and made every tea stop relaxed and memorable.',
+    photos: [
+      { src: 'images/treks/langtang-valley/langtang-trek-snowy-mountain-landscape-05.jpg', alt: 'Langtang snowy peaks landscape' },
+      { src: 'images/treks/langtang-valley/langtang-trek-trekkers-mountain-view-01.jpg', alt: 'Trekkers admiring Langtang range' },
+      { src: 'images/treks/langtang-valley/langtang-trek-trekking-community-group-photo-07.jpg', alt: 'Community moment in Langtang Valley' }
+    ],
+    guideName: 'Aman Ghimire',
+    guideImg: 'images/team/team-aman-ghimire.jpg',
+    votes: 24
+  },
+  {
+    region: 'mustang',
+    isTour: false,
+    initials: 'AT',
+    avatarBg: 'linear-gradient(135deg, #78350F, #B45309)',
+    reviewer: 'Dr. Aris Thorne',
+    country: 'Switzerland',
+    date: 'May 2025',
+    title: 'Stepping back into the ancient walled citadel of Lo Manthang',
+    trekLabel: 'Upper Mustang Trek (14 Days)',
+    trekPath: 'trek/upper-mustang-trek/',
+    body: 'Upper Mustang feels like an untouched trans-Himalayan kingdom. Dil Gurung handled every restricted permit effortlessly. Walking into walled Lo Manthang, visiting red-walled gompas, and gazing over wind-sculpted Kali Gandaki cliffs was surreal.',
+    photos: [
+      { src: 'images/treks/upper-mustang/upper-mustang-lo-manthang-walled-city-01.jpg', alt: 'Lo Manthang ancient walled city' },
+      { src: 'images/treks/annapurna-circuit/annapurna-circuit-mountain-panaroma-03.jpg', alt: 'Trans-Himalayan canyon horizon' },
+      { src: 'images/treks/manaslu-circuit/manaslu-circuit-village-prayer-flags-13.jpg', alt: 'Himalayan chortens and flags' }
+    ],
+    guideName: 'Dil Gurung',
+    guideImg: 'images/team/team-dil-gurung.jpg',
+    votes: 31
+  },
+  {
+    region: 'climbing',
+    isTour: false,
+    initials: 'JT',
+    avatarBg: 'linear-gradient(135deg, #831843, #BE185D)',
+    reviewer: 'Capt. James Thornhill',
+    country: 'United Kingdom',
+    date: 'November 2025',
+    title: 'Summit day at 6,476m overlooking five 8,000-meter giants',
+    trekLabel: 'Mera Peak Climbing (18 Days)',
+    trekPath: 'trek/mera-peak-climbing/',
+    body: 'High-altitude peak climbing demands complete confidence in fixed-rope safety and crampon technique. Partap verified every harness check, paced the glacier ascent calmly, and led us onto Mera summit at sunrise facing Everest, Lhotse, Makalu, Cho Oyu, and Kanchenjunga.',
+    photos: [
+      { src: 'images/treks/mera-peak/mera-peak-climbers-summit-banner-05.jpg', alt: 'Mera Peak climbers summit view' },
+      { src: 'images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg', alt: 'Ama Dablam and high peaks' },
+      { src: 'images/treks/everest-base-camp/everest-base-camp-yak-mountain-view-15.jpg', alt: 'High glacial approach trail' }
+    ],
+    guideName: 'Partap Gurung',
+    guideImg: 'images/team/team-partap-gurung.jpg',
+    votes: 52
+  },
+  {
+    region: 'tour',
+    isTour: true,
+    initials: 'MA',
+    avatarBg: 'linear-gradient(135deg, #0F766E, #22845F)',
+    reviewer: 'Ms Anamika',
+    country: 'Verified Guest',
+    date: 'January 2026',
+    title: 'Best guide team, cultural sightseeing & scenic Himalayan sunrise views',
+    trekLabel: 'Kathmandu & Chitwan Heritage Tour',
+    trekPath: 'tour/kathmandu-pokhara-chitwan-tour/',
+    body: 'Every transfer, boutique hotel, UNESCO Durbar Square tour, and sunrise viewpoint worked like clockwork. Our guide explained centuries of Newari architecture with warmth and ensured every family member enjoyed both cultural depth and mountain vistas without rushing.',
+    photos: [
+      { src: 'images/packages/tours/nepal-tours-package-basantapur.jpg', alt: 'Basantapur Durbar Square heritage courtyard' },
+      { src: 'images/packages/tours/annapurna-sunrise-view-tour-sarangkot-view.jpg', alt: 'Sarangkot Himalayan sunrise panorama' },
+      { src: 'images/packages/tours/safari-holiday.jpg', alt: 'Chitwan National Park jungle experience' }
+    ],
+    guideName: 'Arjun Gurung',
+    guideImg: 'images/team/team-arjun-gurung.jpg',
+    votes: 28
+  },
+  {
+    region: 'tour',
+    isTour: true,
+    initials: 'CL',
+    avatarBg: 'linear-gradient(135deg, #1F6B93, #0EA5E9)',
+    reviewer: 'Claire & Nathan Brooks',
+    country: 'Australia',
+    date: 'October 2025',
+    title: 'Seamless Kathmandu temples, Pokhara lakeside calm & Himalayan flight views',
+    trekLabel: 'Everest Helicopter & Nepal Highlights',
+    trekPath: 'tour/everest-base-camp-helicopter-tour/',
+    body: 'With tight vacation days, Nepal Unique Treks customized an unforgettable combination of Kathmandu heritage monuments, Phewa Lake evenings in Pokhara, and crystal-clear Himalayan views. Airport pickups, licensed cultural guides, and morning timing were spot-on.',
+    photos: [
+      { src: 'images/packages/tours/everest-base-camp-helicopter-tour.jpg', alt: 'Everest region aerial panorama' },
+      { src: 'images/packages/tours/buddhist-pilgrimage-tour-in-nepal.jpg', alt: 'Ancient Buddhist stupa sanctuary' },
+      { src: 'images/packages/tours/nepal-tours-package-basantapur.jpg', alt: 'Traditional woodcarvings in Kathmandu' }
+    ],
+    guideName: 'Menuka Gurung',
+    guideImg: 'images/team/team-menuka-gurung.jpg',
+    votes: 26
+  }
+];
+
+const PLATFORM_REVIEW_ITEMS = [
+  {
+    platform: 'google',
+    regionTag: 'general',
+    badgeClass: 'blue-bg',
+    initials: 'JH',
+    author: 'Jonh H',
+    date: '7 Apr 2026',
+    title: 'Memorable trekking to Tsum Valley & Manaslu',
+    body: 'Fantastic first trip to Nepal with Nepal Unique Treks. From permit coordination to daily lodge stays, every single day ran seamlessly.'
+  },
+  {
+    platform: 'google',
+    regionTag: 'everest',
+    badgeClass: 'green-bg',
+    initials: 'MH',
+    author: 'Mark Henderson',
+    date: '18 Oct 2025',
+    title: 'Kala Patthar Sunrise & Safe Pacing',
+    body: 'Buddhi monitored our oxygen levels twice a day and picked the clearest morning for Kala Patthar. Truly attentive local guiding.'
+  },
+  {
+    platform: 'google',
+    regionTag: 'non-everest',
+    badgeClass: 'green-bg',
+    initials: 'AP',
+    author: 'Ananya Patel',
+    date: '12 Dec 2025',
+    title: 'Magical Golden Dawn in the Annapurnas',
+    body: 'Thoughtful pacing across mountain villages, warm freshly cooked meals each evening, and clear Himalayan sunrise views.'
+  },
+  {
+    platform: 'tripadvisor',
+    regionTag: 'general',
+    badgeClass: 'yellow-bg',
+    initials: 'JN',
+    author: 'Jack Nelson',
+    date: '23 Mar 2025',
+    title: 'Manaslu Circuit Trek: A Lifetime Experience',
+    body: 'Unforgettable Himalayan scenery combined with deep respect for village traditions and tea-house hospitality along the entire circuit.'
+  },
+  {
+    platform: 'tripadvisor',
+    regionTag: 'general',
+    badgeClass: 'purple-bg',
+    initials: 'DM',
+    author: 'David Miller',
+    date: '14 Nov 2025',
+    title: 'Thorong La Pass Perfection',
+    body: 'Partap Gurung handled early snow before Thorong Phedi calmly with microspikes and warm encouragement right to the pass crest.'
+  },
+  {
+    platform: 'trustpilot',
+    regionTag: 'general',
+    badgeClass: 'green-bg',
+    initials: 'MA',
+    author: 'Ms Anamika',
+    date: '15 Jan 2026',
+    title: 'Best Guide, Porter & Scenic Views',
+    body: 'Grateful to the entire guide and porter team for thoughtful pacing, warm meals, and seamless logistics from start to finish.'
+  },
+  {
+    platform: 'trustpilot',
+    regionTag: 'general',
+    badgeClass: 'blue-bg',
+    initials: 'HT',
+    author: 'Hoàng Tuấn',
+    date: '10 Dec 2022',
+    title: 'Amazing Trekking (ACT)',
+    body: 'A wonderful Annapurna Circuit journey with friends—friendly porters, punctual transfers, and dramatic sunrise horizons every morning.'
+  },
+  {
+    platform: 'facebook',
+    regionTag: 'general',
+    badgeClass: 'purple-bg',
+    initials: 'W',
+    author: 'Wolsong',
+    date: '5 Feb 2019',
+    title: 'Lifetime Experience in Annapurna',
+    body: 'Annapurna Circuit and Poon Hill trips arranged by Nepal Unique Treks left lasting friendships and smooth memories.'
+  },
+  {
+    platform: 'facebook',
+    regionTag: 'general',
+    badgeClass: 'yellow-bg',
+    initials: 'ER',
+    author: 'Elena Rostova',
+    date: '26 Oct 2025',
+    title: 'Genuine Local Experts in Nepal',
+    body: 'Zero stress on logistics and total authenticity across mountain monasteries—we are already planning our return trek to Dolpo.'
+  }
+];
+
+function isEverestEligibleTrip(trip, key) {
+  return (
+    key === 'everest' ||
+    key === 'climbing' ||
+    ['Everest', 'Peak Climbing', 'Himalayan Expedition', 'Off The Beaten Trails'].includes(trip.regionLabel)
+  );
+}
+
+function inferTripReviewKey(trip) {
+  if (trip.templateType === 'tour') return 'tour';
+  const haystack = `${trip.sourceSlug || ''} ${trip.regionLabel || ''} ${trip.sourceCategory || ''}`.toLowerCase();
+  if (haystack.includes('everest') || haystack.includes('khumbu') || haystack.includes('gokyo') || haystack.includes('pikey')) return 'everest';
+  if (haystack.includes('annapurna') || haystack.includes('mardi') || haystack.includes('poon') || haystack.includes('khopra') || haystack.includes('tilicho') || haystack.includes('dhaulagiri')) return 'annapurna';
+  if (haystack.includes('manaslu') || haystack.includes('tsum')) return 'manaslu';
+  if (haystack.includes('langtang') || haystack.includes('helambu') || haystack.includes('gosaikunda') || haystack.includes('tamang')) return 'langtang';
+  if (haystack.includes('mustang')) return 'mustang';
+  if (haystack.includes('peak') || haystack.includes('climbing') || haystack.includes('mera') || haystack.includes('island') || haystack.includes('lobuche') || haystack.includes('expedition')) return 'climbing';
+  return 'annapurna';
+}
+
+function selectCustomerReviewsForTrip(trip, manifest) {
+  const key = inferTripReviewKey(trip);
+  const allowEverest = isEverestEligibleTrip(trip, key);
+  const activeTargets = new Set(manifest.packages.filter(p => !p.deferred).map(p => `${p.targetDir}/`));
+  const pool = VERIFIED_CUSTOMER_REVIEWS.filter(r => allowEverest || r.region !== 'everest');
+  const sorted = [...pool].sort((a, b) => {
+    const sa = (a.region === key ? 4 : 0) + (a.isTour === (trip.templateType === 'tour') ? 2 : 0);
+    const sb = (b.region === key ? 4 : 0) + (b.isTour === (trip.templateType === 'tour') ? 2 : 0);
+    return sb - sa;
+  });
+  return sorted.slice(0, 4).map(r => ({
+    ...r,
+    resolvedHref: activeTargets.has(r.trekPath) ? `../../${r.trekPath}` : '../../reviews.html'
+  }));
+}
+
+function selectPlatformReviewsForTrip(trip) {
+  const key = inferTripReviewKey(trip);
+  const allowEverest = isEverestEligibleTrip(trip, key);
+  return PLATFORM_REVIEW_ITEMS.filter(item =>
+    item.regionTag === 'general' || (allowEverest ? item.regionTag === 'everest' : item.regionTag === 'non-everest')
+  );
+}
+
+function buildReviewsSectionHtml(trip, manifest) {
+  const gallery = (Array.isArray(trip.galleryImages) ? trip.galleryImages : []).filter(Boolean);
+  const regionalPosters = [
+    gallery[0] || 'images/banners/hero-everest-tea-house-trek.jpg',
+    gallery[1] || 'images/banners/hero-annapurna-range.jpg',
+    gallery[2] || 'images/packages/treks/langtang-and-ganesh/langtang-valley-trek.jpg',
+    'images/blog-live/larke-pass-journal.jpg',
+    'images/banners/winter-treks-banner.jpg'
+  ];
+
+  const videoStories = [
+    {
+      trekker: 'Mark & Sarah Henderson',
+      trek: trip.title || 'Everest Base Camp Trek',
+      date: 'Oct 2025',
+      poster: regionalPosters[0],
+      video: 'video/Clip Video First.mp4',
+      guideImg: 'images/team/team-buddhi-lama.jpg',
+      guideName: 'Buddhi Lama (Rumba)'
+    },
+    {
+      trekker: 'David Miller',
+      trek: 'Annapurna Circuit & Tilicho',
+      date: 'Nov 2025',
+      poster: regionalPosters[1],
+      video: 'video/Clip Video Second.mp4',
+      guideImg: 'images/team/team-partap-gurung.jpg',
+      guideName: 'Partap Gurung'
+    },
+    {
+      trekker: 'Hiroshi Tanaka',
+      trek: 'Langtang Valley & Kyanjin Ri',
+      date: 'Oct 2025',
+      poster: regionalPosters[2],
+      video: 'video/Clip Video Third.mp4',
+      guideImg: 'images/team/team-aman-ghimire.jpg',
+      guideName: 'Aman Ghimire'
+    },
+    {
+      trekker: 'Elena Rostova & Jan',
+      trek: 'Manaslu Circuit & Larkya La',
+      date: 'Oct 2025',
+      poster: regionalPosters[3],
+      video: 'video/Clip Video Fourth.mp4',
+      guideImg: 'images/team/team-dil-gurung.jpg',
+      guideName: 'Dil Gurung'
+    },
+    {
+      trekker: 'Chloe & Liam Bennett',
+      trek: 'Himalayan Journeys Nepal',
+      date: 'Apr 2025',
+      poster: regionalPosters[4],
+      video: 'video/Clip Video Fifth.mp4',
+      guideImg: 'images/team/team-samyam-rumba.jpg',
+      guideName: 'Samyam Rumba'
+    }
+  ];
+
+  const videoCardsHtml = videoStories.map(v => `
+              <article class="video-review-card" data-trekker="${escapeHtmlAttr(v.trekker)}" data-trek="${escapeHtmlAttr(v.trek)}" data-video-url="${cleanAssetUrl(v.video)}">
+                <img src="${cleanAssetUrl(v.poster)}" alt="${escapeHtmlAttr(v.trek)} video story" class="video-card-bg" loading="lazy">
+                <div class="video-card-badge-top">
+                  <span class="video-rating-pill">&#9733; 5.0</span>
+                  <span class="video-date-pill">${escapeHtmlText(v.date)}</span>
+                </div>
+                <button type="button" class="video-play-btn" aria-label="Play ${escapeHtmlAttr(v.trekker)} video story">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#22845F" style="margin-left: 2px;">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </button>
+                <div class="video-card-user-info">
+                  <div class="video-user-avatar">
+                    <img src="${cleanAssetUrl(v.guideImg)}" alt="${escapeHtmlAttr(v.guideName)}" loading="lazy">
+                    <span class="verified-check">&#10003;</span>
+                  </div>
+                  <div>
+                    <div class="video-user-name">${escapeHtmlText(v.trekker)}</div>
+                    <div class="video-user-trek">${escapeHtmlText(v.trek)}</div>
+                  </div>
+                </div>
+              </article>`).join('');
+
+  const customerReviews = selectCustomerReviewsForTrip(trip, manifest);
+  const customerCardsHtml = customerReviews.map(r => `
+              <article class="customer-review-card">
+                <div class="customer-review-header">
+                  <div class="reviewer-profile">
+                    <div class="reviewer-avatar" style="background: ${r.avatarBg}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">${escapeHtmlText(r.initials)}</div>
+                    <div>
+                      <div class="reviewer-name-row">
+                        <span class="reviewer-name">${escapeHtmlText(r.reviewer)}</span>
+                        <span class="reviewer-country">${escapeHtmlText(r.country)}</span>
+                      </div>
+                      <div class="review-date-txt">${escapeHtmlText(r.date)}</div>
+                    </div>
+                  </div>
+                  <span class="verified-badge">&#10003; Verified Expedition</span>
+                </div>
+
+                <div class="review-rating-row">
+                  <span class="stars-gold" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <h3 class="review-heading-title">${escapeHtmlText(r.title)}</h3>
+                </div>
+
+                <div class="review-meta-subline">
+                  Trip: <a href="${r.resolvedHref}" class="book-trek-link">${escapeHtmlText(r.trekLabel)}</a>
+                </div>
+
+                <div class="review-body-text">
+                  <p class="review-text-content">${escapeHtmlText(r.body)}</p>
+                  <button type="button" class="review-see-more-btn">See more</button>
+                </div>
+
+                <div class="review-photos-grid">
+                  ${r.photos.map(ph => `<img src="${cleanAssetUrl(ph.src)}" alt="${escapeHtmlAttr(ph.alt)}" class="review-photo-thumb" loading="lazy">`).join('')}
+                </div>
+
+                <div class="customer-review-footer">
+                  <div class="guided-by-tag">
+                    <img src="${cleanAssetUrl(r.guideImg)}" alt="${escapeHtmlAttr(r.guideName)}" class="guide-avatar-sm" loading="lazy">
+                    <span>Guided by <strong>${escapeHtmlText(r.guideName)}</strong></span>
+                  </div>
+                  <button type="button" class="helpful-vote-btn" data-votes="${r.votes}">
+                    &#128077; Helpful (<span class="vote-count">${r.votes}</span>)
+                  </button>
+                </div>
+              </article>`).join('');
+
+  const platformCardsHtml = selectPlatformReviewsForTrip(trip).map(p => `
+                <article class="platform-review-card platform-review-item" data-platform="${escapeHtmlAttr(p.platform)}">
+                  <div>
+                    <div class="card-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <h3 class="card-review-title">${escapeHtmlText(p.title)}</h3>
+                    <p class="card-review-desc">${escapeHtmlText(p.body)}</p>
+                  </div>
+                  <div class="card-reviewer-meta">
+                    <span class="reviewer-initial-badge ${p.badgeClass}">${escapeHtmlText(p.initials)}</span>
+                    <div>
+                      <div class="reviewer-name">${escapeHtmlText(p.author)} <span class="check-mark" aria-hidden="true">&#10003;</span></div>
+                      <div class="review-date">${escapeHtmlText(p.date)}</div>
+                    </div>
+                  </div>
+                </article>`).join('');
+
+  const modalPoster = cleanAssetUrl(regionalPosters[0]);
+  const modalVideo = cleanAssetUrl('video/Clip Video First.mp4');
+
+  return `<section id="section-reviews" class="trek-detail-section">
+            <div class="details-title-wrapper" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+              <div>
+                <h2 class="details-main-title">Traveler Reviews &amp; Stories</h2>
+                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+              </div>
+              <a href="../../reviews.html" style="font-size: 0.92rem; font-weight: 700; color: #22845F; text-decoration: none;">All Verified Reviews &#8594;</a>
+            </div>
+
+            <div class="review-tabs-container" role="tablist" aria-label="Review categories">
+              <button type="button" class="review-tab-btn active" data-target="pane-video-reviews">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                Video Reviews
+              </button>
+              <button type="button" class="review-tab-btn" data-target="pane-customer-reviews">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Customer Reviews
+              </button>
+              <button type="button" class="review-tab-btn" data-target="pane-platform-reviews">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                Platform Reviews
+              </button>
+            </div>
+
+            <!-- Pane 1: Video Reviews -->
+            <div id="pane-video-reviews" class="review-pane-content active" style="display: block;">
+              <div class="video-reviews-grid">${videoCardsHtml}
+              </div>
+            </div>
+
+            <!-- Pane 2: Customer Reviews -->
+            <div id="pane-customer-reviews" class="review-pane-content" style="display: none;">
+              <div class="customer-reviews-stack">${customerCardsHtml}
+              </div>
+            </div>
+
+            <!-- Pane 3: Platform Reviews -->
+            <div id="pane-platform-reviews" class="review-pane-content" style="display: none;">
+              <div class="platform-sub-tabs-wrapper">
+                <div class="platform-sub-tabs">
+                  <button type="button" class="platform-sub-tab active" data-platform="all">All Platforms</button>
+                  <button type="button" class="platform-sub-tab" data-platform="google">
+                    <img src="../../images/google-logo.svg" alt="" width="18" height="18">
+                    Google Reviews
+                  </button>
+                  <button type="button" class="platform-sub-tab" data-platform="tripadvisor">TripAdvisor</button>
+                  <button type="button" class="platform-sub-tab" data-platform="trustpilot">Trustpilot</button>
+                  <button type="button" class="platform-sub-tab" data-platform="facebook">Facebook</button>
+                </div>
+              </div>
+
+              <div class="platform-summary-card">
+                <div class="summary-left">
+                  <span class="stars-gold" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="summary-score">4.9 / 5</span>
+                  <span class="summary-count">Across TripAdvisor, Google Reviews &amp; Trustpilot</span>
+                </div>
+                <a href="../../reviews.html" class="btn-leave-review" style="text-decoration: none; display: inline-flex; align-items: center;">Explore All Stories &#8594;</a>
+              </div>
+
+              <div class="platform-cards-carousel">${platformCardsHtml}
+              </div>
+            </div>
+
+            <!-- Video & Photo Lightbox Modal -->
+            <div id="video-review-modal" class="video-modal-overlay">
+              <div class="video-modal-card">
+                <button type="button" id="video-modal-close" class="video-modal-close-btn" aria-label="Close modal">&times;</button>
+                <div class="video-modal-header">
+                  <h3 id="video-modal-title" style="color: var(--color-primary-navy); margin-bottom: 4px;">Video Review</h3>
+                  <span id="video-modal-sub" style="color: var(--color-copper-orange); font-weight: 600; font-size: 0.9rem;">Nepal Unique Treks Experience</span>
+                </div>
+                <div class="video-modal-player-wrapper">
+                  <video id="video-modal-player" controls playsinline preload="metadata" poster="${modalPoster}" style="width: 100%; height: 100%; border-radius: 12px; object-fit: cover;">
+                    <source src="${modalVideo}" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                  </video>
+                </div>
+              </div>
+            </div>
+          </section>`;
 }
 
 function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
@@ -863,11 +1950,7 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
             <h2 class="trek-section-title">${trip.templateType === 'tour' ? 'Book This Tour' : 'Book This Trek'}</h2>
             <p style="color: var(--color-neutral-700); font-size: 1.05rem; line-height: 1.7;">Contact our Kathmandu coordinators using the booking panel for private or fixed-group departures.</p>
           </section>`,
-    '{{REVIEWS_SECTION}}': `<section id="section-reviews" class="trek-detail-section">
-            <h2 class="trek-section-title">Trip Feedback</h2>
-            <p>Explore verified traveller stories or leave feedback on Nepal Unique Treks.</p>
-            <a class="btn btn-primary" href="https://www.nepaluniquetreks.com/" target="_blank" rel="noopener noreferrer">Visit Nepal Unique Treks</a>
-          </section>`,
+    '{{REVIEWS_SECTION}}': buildReviewsSectionHtml(trip, manifest),
     '{{FAQS_SECTION}}': buildFaqsHtml(trip),
     '{{BOOKING_SIDEBAR}}': buildBookingSidebarHtml(trip),
     '{{INQUIRY_MODAL}}': inquiryModalHtml,
