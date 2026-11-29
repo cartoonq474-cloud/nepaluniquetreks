@@ -3123,11 +3123,15 @@ body.mobile-nav-lock .main-header.header-scrolled {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #22845F;
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 800;
+  background: #34E0A1;
+  overflow: hidden;
   flex-shrink: 0;
+}
+
+.footer-ta-badge svg {
+  display: block;
+  width: 26px;
+  height: 26px;
 }
 
 /* Tier 4B: Minimalist Legal & Social Base */
