@@ -1614,19 +1614,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
   border-color: rgba(8, 120, 159, 0.3);
 }
 
-/* Trek Finder Widget Box */
-.trek-finder-box {
-  background: var(--color-primary-navy);
-  color: var(--color-white);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: var(--shadow-lg);
-  margin-top: 0;
-  margin-bottom: 50px;
-  position: relative;
-  z-index: 20;
-}
-
 .filter-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr) auto;
@@ -1668,11 +1655,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
 }
 
 @media (max-width: 580px) {
-  .trek-finder-box {
-    padding: 22px 18px;
-    margin-bottom: 36px;
-  }
-
   .filter-select {
     min-height: 44px;
     font-size: 16px;
@@ -2673,22 +2655,16 @@ body.mobile-nav-lock .main-header.header-scrolled {
 }
 
 /* ==========================================================================
-   Himalayan Expedition Alpine Footer - Nepal Unique Treks
-   Enhanced with Nepal Unique Treks Signature Brand Green Background:
-   - Primary Brand Green: #22845F / #176B4B
-   - Sunrise Amber / Gold Accents: #F2A623 / #E9A544
-   - Alpine Deep Forest Base: #10271F / #0f2b20
+   Minimalist Architectural Himalayan Footer - Nepal Unique Treks
+   Brand Palette:
+   - Brand Green: #22845F / #176B4B
+   - Deep Forest Ground: #12543B / #0f2b20 / #0b2219 / #081b14
+   - Sunrise Amber Gold: #E9A544
    ========================================================================== */
 
 .site-footer {
   position: relative;
-  background-color: #12543B;
-  background-image:
-    linear-gradient(180deg, rgba(23, 107, 75, 0.92) 0%, rgba(18, 84, 59, 0.95) 55%, rgba(11, 44, 31, 0.98) 100%),
-    url('images/hero-himalayas.jpg');
-  background-position: center bottom;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background: linear-gradient(180deg, #12543B 0%, #0f2b20 45%, #0b2219 100%);
   color: #ffffff;
   overflow: hidden;
   padding: 0;
@@ -2696,999 +2672,646 @@ body.mobile-nav-lock .main-header.header-scrolled {
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
 }
 
-.footer-overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 85% 25%, rgba(47, 168, 122, 0.22) 0%, transparent 80%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.site-footer .footer-container {
+/* Tier 1: Atmospheric Pre-Footer CTA Band */
+.footer-cta-band {
   position: relative;
-  z-index: 2;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 56px 24px 48px;
+  background:
+    linear-gradient(96deg, rgba(8, 27, 20, 0.96) 0%, rgba(15, 43, 32, 0.88) 46%, rgba(18, 84, 59, 0.42) 100%),
+    url('images/hero-himalayas.jpg') center 38% / cover no-repeat;
+  padding: 78px 0 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
 
-/* 5-Column Alpine Panorama Grid with Vertical Dividers */
-.footer-columns-grid {
+.footer-cta-container {
+  max-width: var(--container-max, 1280px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-cta-content {
+  max-width: 620px;
+}
+
+.footer-cta-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #E9A544;
+  margin: 0 0 14px 0;
+}
+
+.footer-cta-heading {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0 0 18px 0;
+  letter-spacing: -0.015em;
+}
+
+.footer-cta-accent {
+  font-style: italic;
+  color: #E9A544;
+  display: inline-block;
+}
+
+.footer-cta-subcopy {
+  font-size: 1.03rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 30px 0;
+  max-width: 540px;
+}
+
+.footer-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.footer-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #E9A544;
+  color: #10271F;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(233, 165, 68, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-btn-gold:hover {
+  background: #f0b156;
+  color: #0b2219;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(233, 165, 68, 0.35);
+}
+
+.footer-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(11, 34, 25, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 13px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-btn-ghost:hover {
+  background: rgba(34, 132, 95, 0.28);
+  border-color: #E9A544;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-cta-points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.footer-cta-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-point-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(34, 132, 95, 0.32);
+  border: 1px solid rgba(233, 165, 68, 0.55);
+  color: #E9A544;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* Tier 2: Minimalist 4-Pillar Trust Bar */
+.footer-trust-bar {
+  background: #0d261c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 26px 0;
+}
+
+.footer-trust-grid {
+  max-width: var(--container-max, 1280px);
+  margin: 0 auto;
+  padding: 0 24px;
   display: grid;
-  grid-template-columns: 1.2fr 0.95fr 0.95fr 0.95fr 1.15fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+
+.footer-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-trust-icon {
+  color: #E9A544;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.footer-trust-item strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.footer-trust-item span {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.35;
+}
+
+/* Tier 3: Editorial 5-Column Navigation Grid */
+.footer-nav-band {
+  background: linear-gradient(180deg, #0f2b20 0%, #0b2219 100%);
+  padding: 64px 0 60px;
+}
+
+.footer-editorial-grid {
+  max-width: var(--container-max, 1280px);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(250px, 300px) repeat(4, max-content);
+  justify-content: space-between;
+  gap: 28px 32px;
   align-items: start;
 }
 
-.footer-col {
-  padding: 0 20px;
-  border-right: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.footer-col:first-child {
-  padding-left: 0;
-}
-
-.footer-col:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-/* Brand & Logo */
 .footer-brand-logo-link {
   display: inline-block;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   text-decoration: none;
 }
 
 .footer-brand-logo {
   height: auto;
-  max-height: 76px;
+  max-height: 66px;
   width: auto;
   max-width: 165px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
-  transition: transform 0.25s ease;
-}
-
-.footer-brand-logo-link:hover .footer-brand-logo {
-  transform: scale(1.02);
 }
 
 .footer-brand-desc {
-  max-width: 330px;
-  font-size: 0.93rem;
+  max-width: 280px;
+  font-size: 0.91rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.92);
-  margin: 0 0 20px 0;
-  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 22px 0;
 }
 
-/* Signature Sunrise Amber Accent Underline */
-.footer-gold-bar {
-  width: 44px;
-  height: 3px;
-  background: #F2A623;
-  border-radius: 2px;
-  margin-bottom: 22px;
-  box-shadow: 0 2px 8px rgba(242, 166, 35, 0.4);
-}
-
-/* Contact List */
-.footer-contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.footer-contact-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.93rem;
-  color: #FFFFFF;
-}
-
-.footer-contact-icon-wrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #F2A623;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.footer-contact-item:hover .footer-contact-icon-wrap {
-  background: #F2A623;
-  border-color: #F2A623;
-  color: #10271F;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(242, 166, 35, 0.4);
-}
-
-.footer-contact-icon {
-  color: currentColor;
-  flex-shrink: 0;
-}
-
-.footer-contact-item a {
-  color: #FFFFFF;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.footer-contact-item a:hover {
-  color: #F2A623;
-}
-
-/* Headings for Col 2, 3, 4 */
-.footer-col-title {
-  font-family: var(--font-heading, inherit);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 10px 0;
-  letter-spacing: 0.01em;
-}
-
-/* Links List with Gold Chevron & Hover */
-.footer-links-list {
+.footer-contact-stack {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 11px;
 }
 
-.footer-links-list a {
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.92rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.footer-chevron {
-  color: #F2A623;
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-right: 9px;
-  line-height: 1;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.footer-links-list a:hover {
-  color: #ffffff;
-  transform: translateX(4px);
-}
-
-.footer-links-list a:hover .footer-chevron {
-  transform: translateX(2px);
-  color: #FFE194;
-}
-
-/* Newsletter Column */
-.footer-newsletter-text {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.5;
-  margin: 0 0 16px 0;
-}
-
-.footer-newsletter-box {
-  background: #ffffff;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  padding: 4px 6px 4px 18px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
-  margin-bottom: 24px;
-  max-width: 100%;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.footer-newsletter-box:focus-within {
-  border-color: #F2A623;
-  box-shadow: 0 4px 22px rgba(242, 166, 35, 0.35);
-}
-
-.footer-newsletter-input {
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #111827;
-  font-size: 0.9rem;
-  width: 100%;
-  padding: 8px 4px;
-  flex: 1 1 auto;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-.footer-newsletter-input::placeholder {
-  color: #6B7280;
-}
-
-/* Gold Accent Submit Button */
-.footer-newsletter-submit {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #F2A623;
-  color: #ffffff;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(242, 166, 35, 0.4);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.footer-newsletter-submit:hover {
-  background: #D88F17;
-  transform: scale(1.06);
-  box-shadow: 0 6px 18px rgba(216, 143, 23, 0.55);
-}
-
-/* Follow Us Section */
-.footer-follow-title {
-  font-family: var(--font-heading, inherit);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 10px 0;
-}
-
-.footer-social-row {
+.footer-contact-stack li {
   display: flex;
   align-items: center;
   gap: 10px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.84);
 }
 
-.footer-social-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
+.footer-contact-stack svg {
+  color: #E9A544;
+  flex-shrink: 0;
+}
+
+.footer-contact-stack a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-stack a:hover {
+  color: #E9A544;
+}
+
+.footer-col-heading {
+  font-family: var(--font-heading, inherit);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   color: #ffffff;
+  margin: 0 0 18px 0;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.footer-col-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background: #E9A544;
+  border-radius: 2px;
+}
+
+.footer-links-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 2px 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.89rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-link-arrow {
+  color: #E9A544;
+  opacity: 0;
+  font-size: 1rem;
+  line-height: 1;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links-menu a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.footer-links-menu a:hover .footer-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Tier 4A: Clean Affiliations & Ratings Strip */
+.footer-affiliations-band {
+  background: #0b2219;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 32px 0;
+}
+
+.footer-affiliations-row {
+  max-width: var(--container-max, 1280px);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-affiliations-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-affiliations-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E9A544;
+  white-space: nowrap;
+}
+
+.footer-associations-logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-associations-logos a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 5px 10px;
+  border-radius: 8px;
+  height: 34px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
-.footer-social-circle:hover {
-  border-color: #F2A623;
-  color: #10271F;
-  background: #F2A623;
+.footer-associations-logos a:hover {
+  background: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(242, 166, 35, 0.45);
 }
 
-/* Bottom Bar: Solid Deep Forest Base */
+.footer-associations-logos img {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-ratings-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-rating-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-rating-chip:hover {
+  border-color: rgba(233, 165, 68, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-rating-chip strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.footer-rating-chip span:not(.footer-ta-badge):not(.footer-google-badge):not(.footer-chip-stars) {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.2;
+}
+
+.footer-chip-stars {
+  color: #E9A544;
+  font-size: 0.76rem;
+  margin-left: 3px;
+}
+
+.footer-google-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.footer-ta-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #22845F;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Tier 4B: Minimalist Legal & Social Base */
 .site-footer .footer-bottom-strip,
 .footer-bottom-strip {
-  position: relative;
-  z-index: 2;
-  background: #0f2b20;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 18px 0;
-  display: block;
+  background: #081b14;
+  padding: 22px 0;
   width: 100%;
 }
 
 .site-footer .footer-bottom-container,
 .footer-bottom-container {
-  max-width: 1280px;
+  max-width: var(--container-max, 1280px);
   width: 100%;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
-  box-sizing: border-box;
 }
 
 .footer-bottom-left {
-  font-size: 0.86rem;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.83rem;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .footer-bottom-center {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
+  flex-wrap: wrap;
 }
 
 .footer-bottom-center a {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.76);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .footer-bottom-center a:hover {
-  color: #F2A623;
+  color: #E9A544;
 }
 
 .footer-bottom-sep {
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.3);
 }
 
-/* Right Accreditations Strip */
-.footer-bottom-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.footer-accreditation-divider {
-  width: 1px;
-  height: 28px;
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.footer-accreditation-badges {
+.footer-legal-right {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-.footer-badge-item {
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-social-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.86);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.88;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
-.footer-badge-item:hover {
-  opacity: 1;
+.footer-social-circle:hover {
+  border-color: #E9A544;
+  background: #E9A544;
+  color: #0b2219;
   transform: translateY(-2px);
 }
 
-/* Monochromatic White Silhouette Logos matching reference image */
-.footer-silhouette-logo {
-  filter: brightness(0) invert(1);
-  object-fit: contain;
-  display: block;
-}
-
-.footer-taan-logo {
-  height: 32px;
-  width: auto;
-}
-
-.footer-ntb-logo {
-  height: 30px;
-  width: auto;
-}
-
-.footer-ntb-composite {
+.footer-back-to-top {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 165, 68, 0.45);
+  background: rgba(233, 165, 68, 0.12);
+  color: #E9A544;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #ffffff;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.footer-pagoda-svg {
-  display: block;
-  flex-shrink: 0;
-}
-
-.footer-composite-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #ffffff;
+.footer-back-to-top:hover {
+  background: #E9A544;
+  color: #0b2219;
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   Alpine Panorama Footer — Responsive Media Queries (Mobile & Tablet)
+   Footer Responsive Media Queries (Tablet & Mobile)
    ========================================================================== */
 
-/* Tablet & Intermediate Viewports (769px - 1024px) */
-@media (max-width: 1024px) {
-  .site-footer .footer-container {
-    padding: 48px 24px 40px;
-  }
-
-  .footer-columns-grid {
-    grid-template-columns: repeat(3, 1fr);
+@media (max-width: 1120px) {
+  .footer-editorial-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: stretch;
     gap: 36px 24px;
   }
 
-  .footer-col {
-    padding: 0;
-    border-right: none;
-  }
-
-  .footer-col-brand {
-    grid-column: 1 / 3;
-  }
-
-  .footer-col-newsletter {
-    grid-column: 3 / 4;
-  }
-
-  .footer-col-brand .footer-contact-list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px 24px;
-  }
-
-  .footer-newsletter-box {
-    max-width: 440px;
-  }
-}
-
-/* Mobile Viewports (<= 768px) */
-@media (max-width: 768px) {
-  .site-footer {
-    background-position: center 30%;
-  }
-
-  .site-footer .footer-container {
-    padding: 38px 18px 28px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  /* 2-Column Balanced Mobile Grid for Columns 2 & 3, Full Width for 1 & 4 */
-  .footer-columns-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 16px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .footer-col {
-    padding: 0;
-    border-right: none;
-    min-width: 0;
-  }
-
-  /* Column 1: Brand & Contact spans full width */
-  .footer-col-brand {
+  .footer-brand-col {
     grid-column: 1 / -1;
-  }
-
-  .footer-col-brand .footer-contact-list {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .footer-brand-logo-link {
-    margin-bottom: 14px;
-  }
-
-  .footer-brand-logo {
-    max-height: 64px;
-    max-width: 150px;
   }
 
   .footer-brand-desc {
-    max-width: 100%;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    margin-bottom: 16px;
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  .footer-gold-bar {
-    margin-bottom: 16px;
-    width: 36px;
-    height: 2.5px;
-  }
-
-  .footer-contact-list {
-    gap: 12px;
-  }
-
-  .footer-contact-item {
-    font-size: 0.88rem;
-    gap: 12px;
-    word-break: break-word;
-  }
-
-  .footer-contact-icon-wrap {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-
-  /* Columns 2 & 3: Popular Treks & Our Services sit side-by-side */
-  .footer-col-links .footer-col-title {
-    font-size: 1.05rem;
-    margin-bottom: 8px;
-    white-space: nowrap;
-  }
-
-  .footer-links-list {
-    gap: 10px;
-  }
-
-  .footer-links-list a {
-    font-size: 0.86rem;
-    line-height: 1.35;
-    display: flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 6px 0;
-    color: rgba(255, 255, 255, 0.88);
-  }
-
-  .footer-chevron {
-    font-size: 0.95rem;
-    margin-right: 6px;
-    line-height: 1.25;
-    flex-shrink: 0;
-  }
-
-  /* Column 4: About Us spans full width with a balanced 2-column link grid */
-  .footer-col-about {
-    grid-column: 1 / -1;
-    margin-top: 4px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .footer-col-about .footer-links-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 16px;
-  }
-
-  /* Column 5: Newsletter & Social spans full width */
-  .footer-col-newsletter {
-    grid-column: 1 / -1;
-    margin-top: 4px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .footer-col-newsletter .footer-col-title {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-  }
-
-  .footer-newsletter-text {
-    font-size: 0.86rem;
-    margin-bottom: 14px;
-    color: rgba(255, 255, 255, 0.88);
-  }
-
-  .footer-newsletter-box {
-    max-width: 100%;
-    margin-bottom: 20px;
-    padding: 4px 6px 4px 16px;
-    box-sizing: border-box;
-  }
-
-  .footer-newsletter-input {
-    font-size: 16px;
-    /* Prevents auto-zoom on iOS Safari */
-    padding: 8px 4px;
-    min-width: 0;
-    flex: 1 1 auto;
-    width: 100%;
-  }
-
-  .footer-newsletter-submit {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-  }
-
-  .footer-follow-title {
-    font-size: 1.05rem;
-    margin-bottom: 8px;
-  }
-
-  .footer-social-row {
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .footer-social-circle {
-    width: 42px;
-    height: 42px;
-  }
-
-  /* Bottom Bar Strip */
-  .site-footer .footer-bottom-strip {
-    display: block;
-    padding: 18px 0 calc(22px + env(safe-area-inset-bottom, 0px));
-    background: #0b2219;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    width: 100%;
-  }
-
-  .site-footer .footer-bottom-container {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 14px;
-    padding: 0 16px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .site-footer .footer-bottom-center,
-  .footer-bottom-center {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 6px 14px;
-    font-size: 0.82rem;
-    order: 1;
-    width: 100%;
-  }
-
-  .site-footer .footer-bottom-center a,
-  .footer-bottom-center a {
-    white-space: nowrap;
-    color: rgba(255, 255, 255, 0.82);
-    padding: 4px 2px;
-    text-decoration: none;
-  }
-
-  .site-footer .footer-bottom-center a:hover,
-  .footer-bottom-center a:hover {
-    color: #F2A623;
-  }
-
-  .site-footer .footer-bottom-sep,
-  .footer-bottom-sep {
-    display: none;
-    /* Hide pipe separators on mobile to prevent orphaned delimiters */
-  }
-
-  .site-footer .footer-bottom-left,
-  .footer-bottom-left {
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.65);
-    order: 2;
-    line-height: 1.5;
-  }
-
-  .site-footer .footer-bottom-right,
-  .footer-bottom-right {
-    order: 3;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .site-footer .footer-accreditation-divider,
-  .footer-accreditation-divider {
-    display: none;
-  }
-
-  .site-footer .footer-accreditation-badges,
-  .footer-accreditation-badges {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .site-footer .footer-taan-logo {
-    height: 28px;
-  }
-
-  .site-footer .footer-ntb-logo {
-    height: 26px;
-  }
-
-  .site-footer .footer-pagoda-svg {
-    width: 24px;
-    height: 28px;
+    max-width: 480px;
   }
 }
 
-/* Extra Compact Phones (<= 340px) */
-@media (max-width: 340px) {
-  .site-footer .footer-container {
-    padding: 30px 14px 24px;
-  }
-
-  .footer-columns-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .footer-col-links {
-    grid-column: auto;
-  }
-
-  .footer-col-about .footer-links-list {
-    grid-template-columns: 1fr;
-  }
-
-
-  .footer-col-links .footer-col-title {
-    white-space: normal;
-  }
-
-  .footer-social-row {
-    gap: 8px;
-  }
-
-  .footer-social-circle {
-    width: 34px;
-    height: 34px;
-  }
-
-  .site-footer .footer-accreditation-badges {
-    gap: 12px;
-  }
-}
-
-/* ==========================================================================
-   Backwards Compatibility for Luxury 4-Column Layout (Used by Other Site Pages)
-   ========================================================================== */
-
-.footer-luxury-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr 2.2fr 1fr;
-  gap: 32px;
-  align-items: start;
-  margin-bottom: 80px;
-}
-
-.footer-nav-col h4,
-.footer-social-col h4 {
-  color: var(--color-white);
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.footer-nav-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer-nav-links a {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.95rem;
-  transition: color var(--transition-fast);
-}
-
-.footer-nav-links a:hover {
-  color: var(--color-white);
-}
-
-.footer-cta-center {
-  text-align: center;
-}
-
-.footer-cta-title {
-  font-size: 2.8rem;
-  color: var(--color-white);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 24px;
-}
-
-.btn-journey-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: #FFFFFF;
-  color: #444746;
-  padding: 10px 12px 10px 24px;
-  border-radius: var(--radius-full);
-  font-weight: 700;
-  font-size: 0.95rem;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transition: transform var(--transition-fast), background var(--transition-fast);
-}
-
-.btn-journey-pill:hover {
-  transform: translateY(-2px);
-  background: #F3F8F5;
-}
-
-.arrow-circle-green {
-  width: 34px;
-  height: 34px;
-  background: #22845F;
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  font-weight: bold;
-  transition: background var(--transition-fast);
-}
-
-.btn-journey-pill:hover .arrow-circle-green {
-  background: #176B4B;
-}
-
-.site-footer .container>.footer-bottom-strip,
-.footer-luxury-layout~.footer-bottom-strip {
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 24px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.footer-legal-links {
-  display: flex;
-  gap: 24px;
-}
-
-.footer-legal-links a {
-  color: rgba(255, 255, 255, 0.7);
-  transition: color var(--transition-fast);
-}
-
-.footer-legal-links a:hover {
-  color: var(--color-white);
-}
-
-/* Responsive Media Queries */
-@media (max-width: 1024px) {
-  .footer-top-strip {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-    padding: 22px 24px;
-  }
-
-  .footer-brand-tagline {
-    border-left: none;
-    padding-left: 0;
-  }
-
-  .footer-main-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
-  }
-
-  .footer-trust-strip {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-    padding: 22px 24px;
-  }
-
-  .footer-luxury-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-
-  .footer-cta-center {
-    grid-column: span 2;
-    order: -1;
-    margin-bottom: 30px;
+@media (max-width: 960px) {
+  .footer-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
-  .footer-top-strip {
-    margin-top: 36px;
-    margin-bottom: 24px;
-    padding: 20px;
+  .footer-cta-band {
+    background:
+      linear-gradient(180deg, rgba(8, 27, 20, 0.92) 0%, rgba(15, 43, 32, 0.88) 100%),
+      url('images/hero-himalayas.jpg') center / cover no-repeat;
+    padding: 52px 0 46px;
   }
 
-  .footer-main-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 28px 0;
+  .footer-trust-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
   }
 
-  .footer-top-actions {
-    width: 100%;
+  .footer-nav-band {
+    padding: 46px 0 44px;
+  }
+
+  .footer-editorial-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-affiliations-row {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
   }
 
-  .footer-action-badge,
-  .footer-action-pill {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .footer-trust-strip {
-    padding: 20px;
-  }
-
-  .footer-trust-logos {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    width: 100%;
-  }
-
-  .footer-trust-logo-card {
-    width: 100%;
-  }
-
-  .footer-trust-logo-card:last-child {
-    grid-column: span 2;
-  }
-
-  .footer-bottom-bar {
-    flex-direction: column;
-    text-align: center;
+  .footer-associations-logos {
     gap: 16px;
   }
 
-  .footer-bottom-links {
+  .site-footer .footer-bottom-container,
+  .footer-bottom-container {
     flex-direction: column;
-    gap: 8px;
-  }
-
-  .footer-bullet-sep {
-    display: none;
-  }
-
-  .footer-luxury-layout {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 36px;
-    margin-bottom: 40px;
-  }
-
-  .footer-cta-title {
-    font-size: clamp(1.75rem, 5.5vw, 2.3rem);
-    line-height: 1.25;
-    margin-bottom: 18px;
-  }
-
-  .site-footer .container>.footer-bottom-strip,
-  .footer-luxury-layout~.footer-bottom-strip {
-    flex-direction: column;
+    align-items: flex-start;
     gap: 14px;
-    text-align: center;
-    padding: 20px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-trust-grid {
+    grid-template-columns: 1fr;
   }
 
-  .footer-legal-links {
-    flex-wrap: wrap;
+  .footer-cta-actions a {
+    width: 100%;
     justify-content: center;
-    gap: 12px 20px;
+  }
+
+  .footer-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 

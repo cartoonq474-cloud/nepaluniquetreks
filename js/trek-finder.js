@@ -230,41 +230,6 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
       }
     });
   });
-
-  // Bind Dropdown Filters & Search Treks Button
-  const filterRegion = document.getElementById('filter-region');
-  const filterDuration = document.getElementById('filter-duration');
-  const filterDifficulty = document.getElementById('filter-difficulty');
-  const filterSeason = document.getElementById('filter-season');
-  const searchBtn = document.getElementById('reset-filters-btn');
-
-  const applyFilters = () => {
-    let result = [...treks];
-
-    if (filterRegion && filterRegion.value !== 'all') {
-      result = result.filter(t => t.region === filterRegion.value);
-    }
-    if (filterDuration && filterDuration.value !== 'all') {
-      const dur = filterDuration.value;
-      if (dur === 'short') result = result.filter(t => t.durationDays <= 7);
-      else if (dur === 'medium') result = result.filter(t => t.durationDays >= 8 && t.durationDays <= 12);
-      else if (dur === 'long') result = result.filter(t => t.durationDays >= 13);
-    }
-    if (filterDifficulty && filterDifficulty.value !== 'all') {
-      result = result.filter(t => t.difficulty === filterDifficulty.value);
-    }
-    if (filterSeason && filterSeason.value !== 'all') {
-      result = result.filter(t => t.bestSeason.includes(filterSeason.value));
-    }
-
-    renderCards(result);
-  };
-
-  if (searchBtn) searchBtn.addEventListener('click', applyFilters);
-  if (filterRegion) filterRegion.addEventListener('change', applyFilters);
-  if (filterDuration) filterDuration.addEventListener('change', applyFilters);
-  if (filterDifficulty) filterDifficulty.addEventListener('change', applyFilters);
-  if (filterSeason) filterSeason.addEventListener('change', applyFilters);
 }
 
 document.addEventListener('DOMContentLoaded', () => {

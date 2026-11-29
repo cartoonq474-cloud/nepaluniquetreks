@@ -239,14 +239,14 @@ function renderSinglePost(slug, postTemplate, manifest, authorsData) {
 function renderArchiveVariant(postTemplate, indexTemplate, migratedPosts, catCounts, authorsData, { rootPrefix, cardPrefix, outRelPath }) {
   const headerMatch = postTemplate.match(/<header class="main-header">[\s\S]*?<div class="mobile-nav-backdrop"[^>]*><\/div>/i);
   const assocMatch = postTemplate.match(/<!-- Official Accreditations[\s\S]*?<\/section>/i);
-  const footerMatch = postTemplate.match(/<!-- Master Footer -->[\s\S]*?<\/body>/i);
+  const footerMatch = postTemplate.match(/(?:<!-- Master Footer -->\s*)?<footer\b[^>]*class="site-footer"[\s\S]*?<\/body>/i);
 
-  if (!headerMatch || !assocMatch || !footerMatch) {
+  if (!headerMatch || !footerMatch) {
     throw new Error('Could not extract shared chrome blocks from templates/blog-post.html');
   }
 
   const headerHtml = headerMatch[0].replaceAll('{{ROOT}}', rootPrefix);
-  const assocHtml = assocMatch[0].replaceAll('{{ROOT}}', rootPrefix);
+  const assocHtml = assocMatch ? assocMatch[0].replaceAll('{{ROOT}}', rootPrefix) : '';
   const footerHtml = footerMatch[0].replace(/<\/body>$/i, '').replaceAll('{{ROOT}}', rootPrefix);
   const editorialSection = buildEditorialAuthorsSection(authorsData, rootPrefix);
 
