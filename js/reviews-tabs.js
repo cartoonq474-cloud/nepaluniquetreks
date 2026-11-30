@@ -4,6 +4,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  let refreshCustomerCarousel = () => {};
+
   // Main 3-Tab Switcher (.review-tab-btn)
   const tabBtns = document.querySelectorAll('.review-tab-btn');
   const tabPanels = document.querySelectorAll('.review-tab-panel');
@@ -27,6 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetPanel = document.getElementById(targetId);
       if (targetPanel) {
         targetPanel.setAttribute('aria-hidden', 'false');
+      }
+
+      if (targetId === 'home-reviews-panel-customer') {
+        window.requestAnimationFrame(() => refreshCustomerCarousel());
       }
     });
 
@@ -243,4 +249,112 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Non-Auto-Scrolling Customer Reviews Click Carousel (#home-reviews-panel-customer)
+  const customerPanel = document.getElementById('home-reviews-panel-customer');
+  if (customerPanel) {
+    const viewport = customerPanel.querySelector('.home-customer-viewport');
+    const track = customerPanel.querySelector('.home-customer-track');
+    const cards = track ? Array.from(track.querySelectorAll('.home-customer-card')) : [];
+    const prevBtns = Array.from(customerPanel.querySelectorAll('.home-customer-nav-btn--prev, .home-customer-mobile-btn--prev'));
+    const nextBtns = Array.from(customerPanel.querySelectorAll('.home-customer-nav-btn--next, .home-customer-mobile-btn--next'));
+    const dotsWrap = customerPanel.querySelector('.home-customer-dots');
+
+    if (viewport && track && cards.length > 0) {
+      let currentIndex = 0;
+      let dots = [];
+
+      const getStepMetrics = () => {
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const styles = window.getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap || '16') || 16;
+        const step = cardWidth + gap;
+        const viewportWidth = viewport.clientWidth;
+        if (!step || !viewportWidth) {
+          return { step: 0, visibleCount: 1, maxIndex: 0, maxOffset: 0 };
+        }
+        const visibleCount = Math.max(1, Math.min(cards.length, Math.round((viewportWidth + gap) / step)));
+        const maxIndex = Math.max(0, cards.length - visibleCount);
+        const maxOffset = Math.max(0, track.scrollWidth - viewportWidth);
+        return { step, visibleCount, maxIndex, maxOffset };
+      };
+
+      const buildDots = (stopCount) => {
+        if (!dotsWrap) return [];
+        dotsWrap.innerHTML = '';
+        const list = [];
+        for (let i = 0; i < stopCount; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'home-customer-dot';
+          dot.setAttribute('aria-label', `Show customer review ${i + 1} of ${stopCount}`);
+          dot.addEventListener('click', () => {
+            currentIndex = i;
+            renderCarousel();
+          });
+          dotsWrap.appendChild(dot);
+          list.push(dot);
+        }
+        return list;
+      };
+
+      const renderCarousel = () => {
+        const { step, maxIndex, maxOffset } = getStepMetrics();
+        if (!step) return;
+
+        currentIndex = Math.min(maxIndex, Math.max(0, currentIndex));
+        const targetOffset = currentIndex >= maxIndex ? maxOffset : Math.min(maxOffset, currentIndex * step);
+        track.style.transform = `translateX(-${targetOffset}px)`;
+
+        const atStart = currentIndex <= 0;
+        const atEnd = currentIndex >= maxIndex;
+        prevBtns.forEach(btn => {
+          btn.disabled = atStart;
+          btn.setAttribute('aria-disabled', String(atStart));
+        });
+        nextBtns.forEach(btn => {
+          btn.disabled = atEnd;
+          btn.setAttribute('aria-disabled', String(atEnd));
+        });
+
+        const stopCount = maxIndex + 1;
+        if (dots.length !== stopCount) {
+          dots = buildDots(stopCount);
+        }
+        dots.forEach((dot, idx) => {
+          const isActive = idx === currentIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+        });
+      };
+
+      const stepBy = (delta) => {
+        const { maxIndex } = getStepMetrics();
+        currentIndex = Math.min(maxIndex, Math.max(0, currentIndex + delta));
+        renderCarousel();
+      };
+
+      prevBtns.forEach(btn => btn.addEventListener('click', () => stepBy(-1)));
+      nextBtns.forEach(btn => btn.addEventListener('click', () => stepBy(1)));
+
+      refreshCustomerCarousel = () => {
+        dots = [];
+        renderCarousel();
+      };
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          if (customerPanel.classList.contains('active')) {
+            refreshCustomerCarousel();
+          }
+        }, 120);
+      });
+
+      if (customerPanel.classList.contains('active')) {
+        renderCarousel();
+      }
+    }
+  }
 });
