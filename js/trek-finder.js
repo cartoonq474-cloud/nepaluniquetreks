@@ -1,6 +1,7 @@
 /**
- * Interactive Trek Finder & Search Filter (Pixel-Perfect Reference Card Design)
+ * Interactive Trek Finder & Search Filter (Full-Bleed Photo Card Design)
  */
+import { renderPhotoPackageCard } from './package-card.js';
 
 const resolveImageUrl = (image) => {
   if (/^https?:\/\//i.test(image)) return image;
@@ -21,6 +22,7 @@ export const sampleTreks = [
     difficulty: "challenging",
     maxAltitudeM: 5360,
     basePriceUSD: 2650,
+    reviews: 34,
     summary: "Wilderness high-altitude expedition circuit crossing French Pass (5,360m) and Dhampus Pass (5,250m) with supported camping at Dhaulagiri Base Camp.",
     bestSeason: ["spring", "autumn"],
     image: "images/packages/treks/annapurna/dhaulagiri-base-camp-trek-18-days.jpg",
@@ -36,6 +38,7 @@ export const sampleTreks = [
     difficulty: "moderate",
     maxAltitudeM: 4065,
     basePriceUSD: 890,
+    reviews: 41,
     summary: "Overland Himalayan trek via Dhap to Pikey Peak (4,065m) for sunrise views of Everest, Kanchenjunga & Makalu, visiting ancient Sherpa villages & monasteries.",
     bestSeason: ["spring", "autumn"],
     image: "images/treks/pikey-peak/pikey-peak-himalayan-sunrise-01.jpg",
@@ -51,6 +54,7 @@ export const sampleTreks = [
     difficulty: "challenging",
     maxAltitudeM: 5545,
     basePriceUSD: 1395,
+    reviews: 142,
     summary: "Full teahouse trek to Everest Base Camp (5,364m) and Kala Patthar (5,545m) via Namche Bazaar & Tengboche monastery.",
     bestSeason: ["spring", "autumn"],
     image: "images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg",
@@ -66,6 +70,7 @@ export const sampleTreks = [
     difficulty: "moderate",
     maxAltitudeM: 4130,
     basePriceUSD: 1100,
+    reviews: 98,
     summary: "Spectacular journey through rhododendron forests into the heart of Annapurna Sanctuary and natural Jhinu hot springs.",
     bestSeason: ["spring", "autumn", "winter"],
     image: "images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg",
@@ -81,6 +86,7 @@ export const sampleTreks = [
     difficulty: "challenging",
     maxAltitudeM: 5106,
     basePriceUSD: 1050,
+    reviews: 64,
     summary: "Pristine restricted circuit around Mount Manaslu (8,163m) crossing snow-covered Larke La Pass.",
     bestSeason: ["spring", "autumn"],
     image: "images/treks/manaslu-circuit/manaslu-circuit-village-prayer-flags-13.jpg",
@@ -96,6 +102,7 @@ export const sampleTreks = [
     difficulty: "moderate",
     maxAltitudeM: 4500,
     basePriceUSD: 895,
+    reviews: 48,
     summary: "Hidden gem ridge trail offering face-to-face vistas of Mount Fishtail (Machhapuchhre) and Annapurna South.",
     bestSeason: ["spring", "autumn", "winter"],
     image: "images/treks/mardi-himal/mardi-himal-high-camp-sunrise-06.jpg",
@@ -111,6 +118,7 @@ export const sampleTreks = [
     difficulty: "challenging",
     maxAltitudeM: 5360,
     basePriceUSD: 1500,
+    reviews: 76,
     summary: "Breathtaking turquoise high-altitude lakes, Ngozumpa glacier, and technical Cho La pass crossing.",
     bestSeason: ["spring", "autumn"],
     image: "images/treks/gokyo-lakes/gokyo-trek-turquoise-lake-panorama-13.jpg",
@@ -126,6 +134,7 @@ export const sampleTreks = [
     difficulty: "moderate-strenuous",
     maxAltitudeM: 4610,
     basePriceUSD: 795,
+    reviews: 52,
     summary: "Combines the glacial valley of Langtang, sacred alpine lakes at Gosaikunda (4,380m), and scenic Laurebina Pass (4,610m).",
     bestSeason: ["spring", "autumn"],
     image: "images/treks/langtang-gosaikunda/langtang-gosaikunda-sacred-alpine-lake-panoramic-view-01.jpg",
@@ -141,6 +150,7 @@ export const sampleTreks = [
     difficulty: "moderate",
     maxAltitudeM: 3870,
     basePriceUSD: 295,
+    reviews: 84,
     summary: "Valley of glaciers close to Kathmandu featuring rich Tamang heritage, yak cheese factories, and Kyanjin Gompa.",
     bestSeason: ["spring", "autumn"],
     image: "images/treks/langtang-valley/langtang-trek-snowy-mountain-landscape-05.jpg",
@@ -158,56 +168,17 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
       return;
     }
 
-    container.innerHTML = filtered.map(t => `
-      <div class="exotic-trek-card" data-trek-id="${t.id}" data-region="${t.region}">
-        
-        <!-- Image Banner with Duration Badge & Glassmorphism Hover Info Overlay -->
-        <div class="exotic-img-wrapper">
-          <img src="${resolveImageUrl(t.image)}" alt="${t.title}" loading="lazy">
-          <span class="duration-badge-top">${t.durationDays} DAYS</span>
-
-          <!-- Glassmorphism Hover Overlay -->
-          <div class="exotic-img-hover-overlay">
-            <div class="exotic-hover-tags">
-              ${t.tags.map(tag => `<span class="exotic-hover-tag-pill">${tag}</span>`).join('')}
-            </div>
-            <div class="exotic-hover-meta">
-              <div class="exotic-hover-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>Max: <strong>${t.maxAltitudeM} m</strong></span>
-              </div>
-              <div class="exotic-hover-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span>${t.difficulty}</span>
-              </div>
-            </div>
-            <p class="exotic-hover-summary">${t.summary || 'Unforgettable mountain journey through high Himalayan passes, Sherpa settlements, and sacred alpine lakes.'}</p>
-            <div class="exotic-hover-hint">Hovered for details</div>
-          </div>
-        </div>
-
-        <!-- Clean Uncluttered Card Body -->
-        <div class="exotic-card-content">
-          <div>
-            <h3 class="exotic-card-title"><a href="trek/${t.slug}/" style="color:inherit;text-decoration:none;">${t.title}</a></h3>
-            <div class="exotic-card-subregion">${t.subregion || t.region.toUpperCase() + ' REGION'}</div>
-          </div>
-
-          <!-- Footer Row: Price & Inquire Button -->
-          <div class="exotic-card-footer">
-            <div class="price-group">
-              <span class="price-label">Starting From</span>
-              <strong class="price-amount">$${t.basePriceUSD.toLocaleString()}</strong>
-            </div>
-            <button class="btn-inquire-orange open-inquiry-btn" data-trek-title="${t.title}" onclick="document.getElementById('inquiry-modal').classList.add('active'); document.body.style.overflow='hidden';">
-              Inquire Now
-            </button>
-
-          </div>
-
-        </div>
-      </div>
-    `).join('');
+    container.innerHTML = filtered.map(t => renderPhotoPackageCard({
+      cardClasses: 'exotic-trek-card pkg-photo-card',
+      dataAttrs: `data-trek-id="${t.id}" data-region="${t.region}"`,
+      image: resolveImageUrl(t.image),
+      alt: t.title,
+      duration: t.durationDays,
+      title: t.title,
+      href: `trek/${t.slug}/`,
+      reviews: t.reviews || 45,
+      price: t.basePriceUSD
+    })).join('\n');
   };
 
   renderCards(treks);

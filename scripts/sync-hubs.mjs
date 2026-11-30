@@ -7,6 +7,7 @@ import {
   escapeHtmlText,
   htmlToNormalizedPlainText
 } from './lib/trip-utils.mjs';
+import { renderPhotoPackageCard } from '../js/package-card.js';
 
 const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'content', 'trip-manifest.json'), 'utf8'));
 const activeEntries = manifest.packages.filter(p => !p.deferred);
@@ -485,49 +486,30 @@ for (const [rel, slugList] of Object.entries(HUB_SLUGS)) {
 
   // Rewrite #peak-carousel-container cards cleanly using real peak climbing packages
   const peakItems = [
-    { slug: 'island-peak-climbing', badge: '99% Summit Success Rate', summit: '6,189m SUMMIT', reg: 'EVEREST REGION', sub: 'Solukhumbu, Everest Region' },
-    { slug: 'mera-peak-climbing', badge: 'Highest Trekking Peak', summit: '6,476m SUMMIT', reg: 'EVEREST REGION', sub: 'Hinku Valley, Everest Region' },
-    { slug: 'lobuche-peak-climbing', badge: 'Technical Alpine Climb', summit: '6,119m SUMMIT', reg: 'EVEREST REGION', sub: 'Khumbu Glacier, Everest Region' },
-    { slug: 'naya-kang-peak-climb', badge: 'Langtang Summit Climb', summit: '5,844m SUMMIT', reg: 'LANGTANG REGION', sub: 'Rasuwa, Langtang Region' },
-    { slug: 'pisang-peak-climbing', badge: 'Annapurna Summit', summit: '6,091m SUMMIT', reg: 'ANNAPURNA REGION', sub: 'Manang, Annapurna Region' }
+    { slug: 'island-peak-climbing', reviews: 56 },
+    { slug: 'mera-peak-climbing', reviews: 48 },
+    { slug: 'lobuche-peak-climbing', reviews: 39 },
+    { slug: 'naya-kang-peak-climb', reviews: 28 },
+    { slug: 'pisang-peak-climbing', reviews: 31 }
   ].map(c => ({ ...c, ...tripsBySlug.get(c.slug) }));
 
-  function renderCarouselCard(cfg, tagType = 'PEAK CLIMBING') {
-    const { entry, data, badge, summit, reg, sub } = cfg;
+  function renderCarouselCard(cfg) {
+    const { entry, data, reviews } = cfg;
     const days = data.durationDays || 1;
-    const priceStr = formatPriceText(data);
     const imgUrl = getHeroImg(data, '');
     const href = `${entry.targetDir}/`;
-    const desc = getShortDesc(data, 120);
-    return `              <div class="exotic-trek-card peak-package-card">
-                <div class="exotic-img-wrapper">
-                  <img loading="lazy" src="${escapeHtmlAttr(imgUrl)}" alt="${escapeHtmlAttr(entry.serviceName)}">
-                  <span class="duration-badge-top">${days} ${days === 1 ? 'DAY' : 'DAYS'}</span>
-                  <div class="exotic-img-hover-overlay">
-                    <div class="exotic-hover-tags">
-                      <span class="exotic-hover-tag-pill">${escapeHtmlText(summit)}</span>
-                      <span class="exotic-hover-tag-pill">${escapeHtmlText(reg)}</span>
-                      <span class="exotic-hover-tag-pill">${escapeHtmlText(tagType)}</span>
-                    </div>
-                    <p class="exotic-hover-summary">${escapeHtmlText(desc)}</p>
-                    <a href="${escapeHtmlAttr(href)}" class="act-hover-explore-btn" style="margin-top:8px;">View Package →</a>
-                  </div>
-                </div>
-                <div class="exotic-card-content">
-                  <div>
-                    <h3 class="exotic-card-title"><a href="${escapeHtmlAttr(href)}" style="color:inherit;text-decoration:none;">${escapeHtmlText(entry.serviceName)}</a></h3>
-                    <div class="exotic-card-subregion">${escapeHtmlText(sub)}</div>
-                  </div>
-                  <div class="exotic-card-footer">
-                    <div class="price-group">
-                      <span class="price-label">${data.pricing?.primaryPriceUsd ? 'Starting From' : 'Custom Quote'}</span>
-                      <strong class="price-amount">${escapeHtmlText(priceStr)}</strong>
-                    </div>
-                    <a href="${escapeHtmlAttr(href)}" class="btn-inquire-orange" style="text-decoration:none;">Explore →</a>
-                  </div>
-                  <div class="peak-speed-badge"><span>${escapeHtmlText(badge)}</span></div>
-                </div>
-              </div>`;
+    const priceUsd = data.pricing?.primaryPriceUsd ?? null;
+    return renderPhotoPackageCard({
+      cardClasses: 'exotic-trek-card peak-package-card pkg-photo-card',
+      image: imgUrl,
+      alt: entry.serviceName,
+      duration: days,
+      title: entry.serviceName,
+      href,
+      reviews,
+      price: priceUsd,
+      indent: '              '
+    });
   }
 
   // Update #peak-carousel-container
@@ -536,16 +518,16 @@ for (const [rel, slugList] of Object.entries(HUB_SLUGS)) {
     const pStart = html.lastIndexOf('<div', pIdx);
     const pEnd = findBalancedEnd(html, pStart, 'div');
     const pOpenEnd = html.indexOf('>', pStart) + 1;
-    html = html.slice(0, pOpenEnd) + '\n' + peakItems.map(it => renderCarouselCard(it, 'PEAK CLIMBING')).join('\n') + '\n            </div>' + html.slice(pEnd);
+    html = html.slice(0, pOpenEnd) + '\n' + peakItems.map(it => renderCarouselCard(it)).join('\n') + '\n            </div>' + html.slice(pEnd);
   }
 
   // Update #tour-carousel-container
   const tourCarouselItems = [
-    { slug: 'kathmandu-pokhara-tour', badge: 'Best Seller Tour', summit: 'CULTURAL TOUR', reg: 'KATHMANDU & POKHARA', sub: 'Kathmandu & Pokhara Valley' },
-    { slug: 'safari-holiday', badge: 'UNESCO Wildlife Park', summit: 'JUNGLE SAFARI', reg: 'CHITWAN NATIONAL PARK', sub: 'Chitwan National Park, Nepal' },
-    { slug: 'kathmandu-lumbini-tours', badge: 'Spiritual Pilgrimage', summit: 'BUDDHA BIRTHPLACE', reg: 'LUMBINI HERITAGE', sub: 'Kathmandu & Lumbini, Nepal' },
-    { slug: 'everest-base-camp-helicopter-tour', badge: 'Signature Heli Flight', summit: '1 DAY FLIGHT', reg: 'EVEREST HIMALAYA', sub: 'Everest View & Base Camp' },
-    { slug: 'upper-mustang-overland-jeep-tour', badge: 'Trans-Himalayan Overland', summit: '4WD EXPEDITION', reg: 'UPPER MUSTANG', sub: 'Lo Manthang & Kali Gandaki' }
+    { slug: 'kathmandu-pokhara-tour', reviews: 124 },
+    { slug: 'safari-holiday', reviews: 82 },
+    { slug: 'kathmandu-lumbini-tours', reviews: 67 },
+    { slug: 'everest-base-camp-helicopter-tour', reviews: 88 },
+    { slug: 'upper-mustang-overland-jeep-tour', reviews: 44 }
   ].map(c => ({ ...c, ...tripsBySlug.get(c.slug) }));
 
   {
@@ -553,31 +535,34 @@ for (const [rel, slugList] of Object.entries(HUB_SLUGS)) {
     const tStart = html.lastIndexOf('<div', tIdx);
     const tEnd = findBalancedEnd(html, tStart, 'div');
     const tOpenEnd = html.indexOf('>', tStart) + 1;
-    html = html.slice(0, tOpenEnd) + '\n' + tourCarouselItems.map(it => renderCarouselCard(it, 'GUIDED TOUR')).join('\n') + '\n            </div>' + html.slice(tEnd);
+    html = html.slice(0, tOpenEnd) + '\n' + tourCarouselItems.map(it => renderCarouselCard(it)).join('\n') + '\n            </div>' + html.slice(tEnd);
   }
 
   // Update static fallback cards in #treks-grid-container to match js/trek-finder.js prices/days
   const tgStart = html.indexOf('id="treks-grid-container"');
   const tgEnd = findBalancedEnd(html, html.lastIndexOf('<div', tgStart), 'div');
   let tgSlice = html.slice(tgStart, tgEnd);
-  const replacements = [
-    ['Everest Base Camp Trek', '14 DAYS', '15 DAYS', '$1399', '$1,395', 'trek/everest-base-camp-trek/'],
-    ['Annapurna Base Camp Trek', '11 DAYS', '13 DAYS', '$980', '$1,100', 'trek/annapurna-base-camp-trek/'],
-    ['Manaslu Circuit Trek', '15 DAYS', '15 DAYS', '$1250', '$1,050', 'trek/manaslu-circuit-trek/'],
-    ['Mardi Himal Ridge Trek', '7 DAYS', '10 DAYS', '$650', '$895', 'trek/mardi-himal-trek/'],
-    ['Everest Base Camp with Cho La Pass', '16 DAYS', '18 DAYS', '$1490', '$1,595', 'trek/everest-base-camp-with-cho-la-pass-trek/'],
-    ['Langtang Valley Trek', '9 DAYS', '10 DAYS', '$750', '$295', 'trek/langtang-valley-trek/']
+  const fallbackTreks = [
+    { title: 'Everest Base Camp Trek', days: 15, price: 1395, reviews: 142, region: 'everest', slug: 'everest-base-camp-trek', image: 'images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg', alt: 'Everest Base Camp Trek Panoramic View' },
+    { title: 'Annapurna Base Camp Trek', days: 13, price: 1100, reviews: 98, region: 'annapurna', slug: 'annapurna-base-camp-trek', image: 'images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg', alt: 'Annapurna Base Camp Sanctuary Sunrise Panorama' },
+    { title: 'Manaslu Circuit Trek', days: 15, price: 1050, reviews: 64, region: 'manaslu', slug: 'manaslu-circuit-trek', image: 'images/treks/manaslu-circuit/manaslu-circuit-village-prayer-flags-13.jpg', alt: 'Manaslu Circuit Trek' },
+    { title: 'Mardi Himal Trek', days: 10, price: 895, reviews: 48, region: 'annapurna', slug: 'mardi-himal-trek', image: 'images/treks/mardi-himal/mardi-himal-high-camp-sunrise-06.jpg', alt: 'Mardi Himal Trek' },
+    { title: 'Gokyo Cho La Pass Trek', days: 15, price: 1500, reviews: 76, region: 'everest', slug: 'gokyo-lakes-and-cho-la-pass', image: 'images/treks/gokyo-lakes/gokyo-trek-turquoise-lake-panorama-13.jpg', alt: 'Gokyo Cho La Pass Trek' },
+    { title: 'Langtang Valley Trek', days: 10, price: 295, reviews: 84, region: 'langtang', slug: 'langtang-valley-trek', image: 'images/treks/langtang-valley/langtang-trek-snowy-mountain-landscape-05.jpg', alt: 'Langtang Valley Trek' }
   ];
-  for (const [title, oldD, newD, oldP, newP, slugUrl] of replacements) {
-    const tPos = tgSlice.indexOf(title);
-    if (tPos === -1) continue;
-    const cardStart = tgSlice.lastIndexOf('<div class="exotic-trek-card"', tPos);
-    const nextCard = tgSlice.indexOf('<!-- Static Card', tPos);
-    const segEnd = nextCard !== -1 ? nextCard : tgSlice.length;
-    let card = tgSlice.slice(cardStart, segEnd);
-    card = card.replace(oldD, newD).replace(oldP, newP).replace(`<h3 class="exotic-card-title">${title}</h3>`, `<h3 class="exotic-card-title"><a href="${slugUrl}" style="color:inherit;text-decoration:none;">${title}</a></h3>`);
-    tgSlice = tgSlice.slice(0, cardStart) + card + tgSlice.slice(segEnd);
-  }
+  const tgOpenEnd = tgSlice.indexOf('>') + 1;
+  tgSlice = tgSlice.slice(0, tgOpenEnd) + '\n' + fallbackTreks.map(t => renderPhotoPackageCard({
+    cardClasses: 'exotic-trek-card pkg-photo-card',
+    dataAttrs: `data-region="${t.region}"`,
+    image: t.image,
+    alt: t.alt,
+    duration: t.days,
+    title: t.title,
+    href: `trek/${t.slug}/`,
+    reviews: t.reviews,
+    price: t.price,
+    indent: '            '
+  })).join('\n\n') + '\n          </div>';
   html = html.slice(0, tgStart) + tgSlice + html.slice(tgEnd);
 
   fs.writeFileSync(full, html, 'utf8');
