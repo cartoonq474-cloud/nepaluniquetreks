@@ -7384,36 +7384,20 @@ body.mobile-nav-lock .main-header.header-scrolled {
   }
 }
 
-/* Single-Line Trekking Regions Carousel (#regions) */
-.regions-carousel-shell {
-  position: relative;
+/* Vertical Trekking Regions Grid (#regions) */
+.regions-vertical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
   width: 100%;
-  padding: 6px 0;
+  margin-top: 8px;
 }
 
-.regions-carousel-viewport {
-  width: 100%;
-  overflow: hidden;
-  padding: 10px 2px 16px;
-  user-select: none;
-}
-
-.regions-carousel-track {
-  display: flex;
-  align-items: stretch;
-  gap: 16px;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-  animation: none;
-}
-
-/* Compact 4-Up Destination Cards */
+/* Destination Cards – vertical grid layout */
 .dest-package-card {
-  width: auto;
+  width: 100%;
   height: auto;
-  min-height: 315px;
-  flex: 0 0 calc((100% - 48px) / 4);
-  flex-shrink: 0;
+  flex: none;
   background: #FFFFFF;
   border-radius: 20px;
   padding: 12px;
@@ -7603,139 +7587,22 @@ body.mobile-nav-lock .main-header.header-scrolled {
   box-shadow: none;
 }
 
-/* Desktop Floating Circular Arrows */
-.regions-nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 6;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid #D5E0D9;
-  background: rgba(255, 255, 255, 0.96);
-  color: #0B2545;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(16, 39, 31, 0.12);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.regions-nav-btn--prev {
-  left: -20px;
-}
-
-.regions-nav-btn--next {
-  right: -20px;
-}
-
-.regions-nav-btn:hover:not(:disabled) {
-  background: #0B2545;
-  border-color: #0B2545;
-  color: #FFFFFF;
-}
-
-.regions-nav-btn:focus-visible,
-.regions-mobile-btn:focus-visible {
-  outline: 3px solid #D79B30;
-  outline-offset: 2px;
-}
-
-.regions-nav-btn:disabled,
-.regions-mobile-btn:disabled {
-  opacity: 0.32;
-  cursor: default;
-  pointer-events: none;
-}
-
-/* Mobile Controls Bar */
-.regions-mobile-controls {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 8px;
-}
-
-.regions-mobile-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid #D5E0D9;
-  background: #FFFFFF;
-  color: #0B2545;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(16, 39, 31, 0.08);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.regions-mobile-btn:hover:not(:disabled) {
-  background: #0B2545;
-  border-color: #0B2545;
-  color: #FFFFFF;
-}
-
-.regions-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.regions-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: #C7D3CB;
-  cursor: pointer;
-  transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.regions-dot.is-active {
-  width: 22px;
-  background: #22845F;
-}
-
-@media (max-width: 1279px) {
-  .regions-nav-btn--prev {
-    left: 6px;
-  }
-
-  .regions-nav-btn--next {
-    right: 6px;
-  }
-}
+/* Desktop Floating Circular Arrows – removed (vertical grid has no nav buttons) */
 
 @media (max-width: 1120px) {
-  .dest-package-card {
-    flex: 0 0 calc((100% - 32px) / 3);
+  .regions-vertical-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 }
 
-@media (max-width: 900px) {
-  .dest-package-card {
-    flex: 0 0 calc((100% - 16px) / 2);
-  }
-}
-
-@media (max-width: 600px) {
-  .regions-nav-btn {
-    display: none;
-  }
-
-  .regions-mobile-controls {
-    display: flex;
+@media (max-width: 700px) {
+  .regions-vertical-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .dest-package-card {
-    flex: 0 0 100%;
-    min-height: 300px;
     padding: 12px;
     border-radius: 18px;
   }
@@ -7743,12 +7610,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
   .dest-card-img-wrapper {
     height: 185px;
     border-radius: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .regions-carousel-track {
-    transition: none;
   }
 }
 
