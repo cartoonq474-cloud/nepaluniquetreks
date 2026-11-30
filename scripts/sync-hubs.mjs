@@ -127,13 +127,42 @@ function formatSeasonSummary(raw = '') {
   return `${list[0]} & ${list[1]}`;
 }
 
+const KNOWN_REVIEWS = {
+  'everest-base-camp-trek': 142,
+  'annapurna-circuit-trek': 118,
+  'annapurna-base-camp-trek': 98,
+  'langtang-valley-trek': 84,
+  'gokyo-lakes-and-cho-la-pass': 76,
+  'everest-base-camp-with-cho-la-pass-trek': 76,
+  'manaslu-circuit-trek': 64,
+  'island-peak-climbing': 56,
+  'langtang-gosaikunda-trek': 52,
+  'mardi-himal-trek': 48,
+  'mera-peak-climbing': 48,
+  'pikey-peak-trek': 41,
+  'lobuche-peak-climbing': 39,
+  'dhaulagiri-circuit-trek': 34,
+  'pisang-peak-climbing': 31,
+  'naya-kang-peak-climb': 28,
+  'chisapani-nagarkot-hike': 91,
+  'namobuddha-hiking': 53,
+  'sivapuri-hiking': 77,
+  'everest-base-camp-trek-with-heli-return': 45,
+  'kathmandu-pokhara-tour': 124,
+  'everest-base-camp-helicopter-tour': 88,
+  'safari-holiday': 82,
+  'everest-heli-tour-with-breakfast': 72,
+  'kathmandu-lumbini-tours': 67,
+  'buddhist-pilgrimage-tour-of-nepal': 67,
+  'upper-mustang-overland-jeep-tour': 44
+};
+
 function renderTrekCatalogCard(item, idx, prefix) {
   const { entry, data } = item;
   const regKey = mapTrekFilterRegion(entry);
   const regInfo = REGION_META[regKey];
   const diff = mapDifficultyBucket(data);
   const diffLabel = diff === 'easy-moderate' ? 'Easy – Moderate' : diff.charAt(0).toUpperCase() + diff.slice(1);
-  const diffClass = diff === 'strenuous' ? 'diff-strenuous' : (diff === 'challenging' ? 'diff-challenging' : 'diff-moderate');
   const days = data.durationDays || 1;
   const durBucket = mapDurationBucket(days);
   const altM = data.maxElevationM || 1400;
@@ -144,75 +173,34 @@ function renderTrekCatalogCard(item, idx, prefix) {
   const imgUrl = getHeroImg(data, prefix);
   const title = entry.serviceName;
   const desc = getShortDesc(data, 145);
-  const tags = [
-    data.facts?.activity || entry.regionLabel,
-    data.facts?.accommodation ? data.facts.accommodation.split(/[.,]/)[0].trim() : 'Guided Trek',
-    `${days} ${days === 1 ? 'Day' : 'Days'}`
-  ].filter(Boolean).slice(0, 3);
+  const searchMeta = `${title} ${entry.regionLabel} ${regInfo.label} ${diffLabel} ${seasonText} ${desc}`.toLowerCase();
 
-  return `          <article class="trek-catalog-card"
-            data-id="${escapeHtmlAttr(entry.sourceSlug)}"
-            data-title="${escapeHtmlAttr(title.toLowerCase())}"
-            data-region="${regKey}"
-            data-duration="${durBucket}"
-            data-days="${days}"
-            data-difficulty="${diff}"
-            data-price="${priceUsd}"
-            data-altitude="${altM}"
-            data-seasons="${seasonsAttr}"
-            data-popularity="${idx + 1}">
-            <div class="card-img-wrapper">
-              <a href="${escapeHtmlAttr(href)}" class="card-img-link" tabindex="-1" aria-hidden="true">
-                <img src="${escapeHtmlAttr(imgUrl)}" alt="${escapeHtmlAttr(title)} — Nepal Unique Treks" loading="lazy" width="600" height="400">
-              </a>
-              <span class="card-duration-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                ${days} ${days === 1 ? 'DAY' : 'DAYS'}
-              </span>
-              <span class="card-region-tag ${regInfo.cls}">${escapeHtmlText(regInfo.label)}</span>
-            </div>
-            <div class="card-body-content">
-              <div class="card-subregion">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>${escapeHtmlText(entry.regionLabel)} Region • Nepal</span>
-              </div>
-              <h3 class="card-trek-title">
-                <a href="${escapeHtmlAttr(href)}">${escapeHtmlText(title)}</a>
-              </h3>
-              <p class="card-trek-desc">${escapeHtmlText(desc)}</p>
-              <div class="card-metrics-strip">
-                <div class="metric-item" title="Maximum Elevation">
-                  <span class="metric-icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22845F" stroke-width="2.2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-                  </span>
-                  <span class="metric-val"><strong>${altM.toLocaleString()} m</strong></span>
-                </div>
-                <div class="metric-item" title="Difficulty Level">
-                  <span class="metric-badge ${diffClass}">${escapeHtmlText(diffLabel)}</span>
-                </div>
-                <div class="metric-item metric-season" title="Best Trekking Season">
-                  <span class="metric-icon">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E9A544" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                  </span>
-                  <span class="metric-val">${escapeHtmlText(seasonText)}</span>
-                </div>
-              </div>
-              <div class="card-tags-row">
-                ${tags.map(t => `<span class="card-tag-pill">${escapeHtmlText(t)}</span>`).join('')}
-              </div>
-              <div class="card-footer-action">
-                <div class="card-price-block">
-                  ${priceUsd > 0
-                    ? `<span class="price-from-label">Starting from</span><div class="price-figure-wrap"><strong class="price-figure">$${priceUsd.toLocaleString()}</strong><span class="price-unit">/ person</span></div>`
-                    : `<span class="price-from-label">Custom Quote</span><div class="price-figure-wrap"><strong class="price-figure" style="font-size:1.05rem;">Price on Request</strong></div>`}
-                </div>
-                <div class="card-btn-group">
-                  <a href="${escapeHtmlAttr(href)}" class="btn-card-details">Details ↗</a>
-                  <button type="button" class="btn-card-inquire open-inquiry-btn" data-trek-title="${escapeHtmlAttr(title)}" aria-label="Inquire about ${escapeHtmlAttr(title)}">Inquire</button>
-                </div>
-              </div>
-            </div>
-          </article>`;
+  const dataAttrs = [
+    `data-id="${escapeHtmlAttr(entry.sourceSlug)}"`,
+    `data-title="${escapeHtmlAttr(title.toLowerCase())}"`,
+    `data-region="${regKey}"`,
+    `data-duration="${durBucket}"`,
+    `data-days="${days}"`,
+    `data-difficulty="${diff}"`,
+    `data-price="${priceUsd}"`,
+    `data-altitude="${altM}"`,
+    `data-seasons="${seasonsAttr}"`,
+    `data-popularity="${idx + 1}"`,
+    `data-search="${escapeHtmlAttr(searchMeta)}"`
+  ].join(' ');
+
+  return renderPhotoPackageCard({
+    cardClasses: 'trek-catalog-card pkg-photo-card',
+    dataAttrs,
+    image: imgUrl,
+    alt: `${title} — Nepal Unique Treks`,
+    duration: days,
+    title,
+    href,
+    reviews: KNOWN_REVIEWS[entry.sourceSlug] || 0,
+    price: priceUsd > 0 ? priceUsd : null,
+    indent: '          '
+  });
 }
 
 const regionCounts = { all: activeTreks.length, everest: 0, annapurna: 0, langtang: 0, manaslu: 0, mustang: 0, remote: 0 };
@@ -285,10 +273,8 @@ function classifyTourCats(item) {
 function renderTourCard(item, idx, prefix) {
   const { entry, data } = item;
   const days = data.durationDays || 1;
-  const nights = Math.max(0, days - 1);
   const priceUsd = data.pricing?.primaryPriceUsd || 0;
   const cats = classifyTourCats(item);
-  const goldTag = cats.includes('luxury-heli') ? 'LUXURY / HELI' : (cats.includes('wildlife') ? 'WILDLIFE SAFARI' : (cats.includes('golden-triangle') ? 'GRAND TOUR' : (cats.includes('scenic') ? 'SCENIC HIMALAYA' : 'CULTURAL HERITAGE')));
   const href = `${prefix}${entry.targetDir}/`;
   const imgUrl = getHeroImg(data, prefix);
   const title = entry.serviceName;
@@ -297,71 +283,28 @@ function renderTourCard(item, idx, prefix) {
   const trans = data.facts?.transportation ? data.facts.transportation.split(/[.,]/)[0].trim() : 'Private Vehicle';
   const acc = data.facts?.accommodation ? data.facts.accommodation.split(/[.,]/)[0].trim() : 'Hotels & Resorts';
   const act = data.facts?.activity || 'Guided Tour';
-  const searchStr = `${title} ${entry.regionLabel} ${cats} ${days} days`.toLowerCase();
+  const searchStr = `${title} ${entry.regionLabel} ${cats} ${days} days ${act} ${acc} ${trans} ${grade} ${desc}`.toLowerCase();
 
-  return `          <article class="tour-card" data-category="${escapeHtmlAttr(cats)}" data-days="${days}" data-price="${priceUsd}" data-order="${idx + 1}" data-search="${escapeHtmlAttr(searchStr)}">
-            <div>
-              <div class="tour-card-media">
-                <img src="${escapeHtmlAttr(imgUrl)}" alt="${escapeHtmlAttr(title)}" class="tour-card-img" loading="lazy">
-                <span class="tour-badge-duration">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>${days === 1 ? '1 Full Day' : `${days} Days / ${nights} Nights`}</span>
-                </span>
-                <div class="tour-badge-price-pill">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
-                  <div class="price-pill-text">
-                    <span class="price-pill-from">${priceUsd > 0 ? 'From' : 'Quote'}</span>
-                    <span class="price-pill-amount">${priceUsd > 0 ? `$${priceUsd.toLocaleString()}` : 'On Request'}</span>
-                  </div>
-                </div>
-                <span class="tour-badge-gold">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5z"/></svg>
-                  <span>${escapeHtmlText(goldTag)}</span>
-                </span>
-                <div class="tour-media-wave" aria-hidden="true">
-                  <svg viewBox="0 0 500 50" preserveAspectRatio="none">
-                    <path d="M0,22 C140,48 240,6 380,24 C430,30 470,20 500,24 L500,50 L0,50 Z" fill="#FFFFFF"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="tour-card-body">
-                <div class="tour-location-tag">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#0D7A57" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-                  <span>${escapeHtmlText(entry.regionLabel)} • Nepal</span>
-                </div>
-                <h3 class="tour-card-title">
-                  <a href="${escapeHtmlAttr(href)}">${escapeHtmlText(title)}</a>
-                </h3>
-                <div class="tour-title-accent" aria-hidden="true"></div>
-                <p class="tour-desc">${escapeHtmlText(desc)}</p>
-                <div class="tour-feat-grid">
-                  <div class="tour-feat-box"><div class="tour-feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3A5D" stroke-width="2.2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4 18h16"/></svg></div><span class="tour-feat-label">${escapeHtmlText(act)}</span></div>
-                  <div class="tour-feat-box"><div class="tour-feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3A5D" stroke-width="2.2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20"/></svg></div><span class="tour-feat-label">${escapeHtmlText(acc)}</span></div>
-                  <div class="tour-feat-box"><div class="tour-feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3A5D" stroke-width="2.2"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-5l2-4h10l3 4h3v5h-2"/></svg></div><span class="tour-feat-label">${escapeHtmlText(trans)}</span></div>
-                  <div class="tour-feat-box"><div class="tour-feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3A5D" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span class="tour-feat-label">${escapeHtmlText(grade)}</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="tour-card-footer-capsule">
-              <div class="tour-capsule-item">
-                <div class="capsule-text-col">
-                  <span class="capsule-label">DURATION</span>
-                  <span class="capsule-val">${days} ${days === 1 ? 'Day' : 'Days'}</span>
-                </div>
-              </div>
-              <div class="capsule-divider" aria-hidden="true"></div>
-              <div class="tour-capsule-item">
-                <div class="capsule-text-col">
-                  <span class="capsule-label">STARTING</span>
-                  <span class="capsule-val">${priceUsd > 0 ? `$${priceUsd.toLocaleString()}` : 'Request Quote'}</span>
-                </div>
-              </div>
-              <a href="${escapeHtmlAttr(href)}" class="tour-btn-view-details">
-                <span>View Details</span>
-                <span class="btn-arrow-circle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-              </a>
-            </div>
-          </article>`;
+  const dataAttrs = [
+    `data-category="${escapeHtmlAttr(cats)}"`,
+    `data-days="${days}"`,
+    `data-price="${priceUsd}"`,
+    `data-order="${idx + 1}"`,
+    `data-search="${escapeHtmlAttr(searchStr)}"`
+  ].join(' ');
+
+  return renderPhotoPackageCard({
+    cardClasses: 'tour-card pkg-photo-card',
+    dataAttrs,
+    image: imgUrl,
+    alt: title,
+    duration: days,
+    title,
+    href,
+    reviews: KNOWN_REVIEWS[entry.sourceSlug] || 0,
+    price: priceUsd > 0 ? priceUsd : null,
+    indent: '          '
+  });
 }
 
 for (const [rel, prefix] of [['nepal-tour-packages/index.html', '../'], ['nepal-tour-packages.html', '']]) {

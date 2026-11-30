@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const cardCategory = card.getAttribute('data-category') || '';
       const cardDays = parseInt(card.getAttribute('data-days') || '0', 10);
       const cardSearchText = (card.getAttribute('data-search') || '').toLowerCase();
-      const cardTitle = (card.querySelector('.tour-card-title')?.textContent || '').toLowerCase();
+      const cardTitle = (card.querySelector('.tour-card-title, .pkg-photo-title')?.textContent || '').toLowerCase();
       const cardDesc = (card.querySelector('.tour-desc')?.textContent || '').toLowerCase();
 
       // Check Category

@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const duration = card.getAttribute('data-duration') || '';
       const difficulty = card.getAttribute('data-difficulty') || '';
       const seasons = (card.getAttribute('data-seasons') || '').split(' ');
+      const searchMeta = (card.getAttribute('data-search') || '').toLowerCase();
       const desc = card.querySelector('.card-trek-desc') ? card.querySelector('.card-trek-desc').textContent.toLowerCase() : '';
       const subregion = card.querySelector('.card-subregion') ? card.querySelector('.card-subregion').textContent.toLowerCase() : '';
 
@@ -96,7 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
         matchSearch = title.includes(query) ||
                       region.includes(query) ||
                       subregion.includes(query) ||
-                      desc.includes(query);
+                      desc.includes(query) ||
+                      searchMeta.includes(query);
       }
 
       const isVisible = matchRegion && matchDuration && matchDifficulty && matchSeason && matchSearch;
