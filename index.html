@@ -128,7 +128,7 @@
     rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="index.css?v=93">
+  <link rel="stylesheet" href="index.css?v=94">
 </head>
 
 <body>
@@ -941,16 +941,30 @@
       <!-- Section 1: Entity Regions Hub (Level 2) -->
 
       <section id="regions" class="section-padding">
-        <div class="container text-center">
-          <div class="section-header">
+        <div class="container">
+          <div class="section-header text-center" style="margin-bottom: 40px;">
             <span class="pill pill-alpine">Himalayan Destinations</span>
             <h2 class="section-title">Explore Nepal by Trekking Region</h2>
             <p class="section-desc">Each region offers unique cultural landscapes, high-altitude mountain ranges, and
               sacred lakes.</p>
           </div>
 
-          <!-- Vertical Grid: Trekking Regions -->
-          <div class="regions-vertical-grid">
+          <!-- Interactive Carousel Slider Container with Left & Right Arrow Navigation (Matches Peak Climbing Layout) -->
+          <div class="peak-carousel-wrapper" role="region" aria-roledescription="carousel"
+            aria-label="Nepal trekking regions">
+
+            <!-- Left Floating Navigation Arrow Button (←) -->
+            <button type="button" id="regions-prev-btn" class="peak-carousel-arrow arrow-left"
+              aria-label="Previous Trekking Region">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+
+            <!-- Scrollable Cards Track -->
+            <div id="regions-carousel-container" class="peak-carousel-track-scroll">
       <!-- Card 1 -->
                   <div class="dest-package-card">
                     <div class="dest-card-img-wrapper">
@@ -1393,7 +1407,38 @@
                       </div>
                     </div>
                   </div>
-              </div><!-- /.regions-vertical-grid -->
+            </div>
+
+            <!-- Right Floating Navigation Arrow Button (→) -->
+            <button type="button" id="regions-next-btn" class="peak-carousel-arrow arrow-right"
+              aria-label="Next Trekking Region">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+          </div>
+
+          <!-- Carousel Track Dots -->
+          <div class="peak-carousel-dots regions-carousel-dots" aria-label="Trekking regions pagination"
+            style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 36px;">
+            <button type="button" class="carousel-dot active" aria-label="Show trekking regions 1"
+              style="width: 48px; height: 6px; padding: 0; border: none; background: #087F52; border-radius: 10px; display: inline-block; cursor: pointer;"></button>
+            <button type="button" class="carousel-dot" aria-label="Show trekking regions 2"
+              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
+            <button type="button" class="carousel-dot" aria-label="Show trekking regions 3"
+              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
+            <button type="button" class="carousel-dot" aria-label="Show trekking regions 4"
+              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
+            <button type="button" class="carousel-dot" aria-label="Show trekking regions 5"
+              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
+            <button type="button" class="carousel-dot" aria-label="Show trekking regions 6"
+              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
+            <button type="button" class="carousel-dot" aria-label="Show trekking regions 7"
+              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
+          </div>
 
         </div><!-- /.container -->
       </section>
@@ -3907,7 +3952,7 @@
   <script type="module" src="js/tour-packages-carousel.js"></script>
   <script type="module" src="js/how-it-works-carousel.js"></script>
   <script type="module" src="js/excellence-carousel.js"></script>
-  <!-- regions-carousel.js removed: layout is now a static vertical grid -->
+  <script type="module" src="js/regions-carousel.js?v=2"></script>
   <script type="module" src="js/mega-menu.js"></script>
 </body>
 

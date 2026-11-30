@@ -7384,20 +7384,19 @@ body.mobile-nav-lock .main-header.header-scrolled {
   }
 }
 
-/* Vertical Trekking Regions Grid (#regions) */
-.regions-vertical-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  width: 100%;
-  margin-top: 8px;
+/* Horizontal Trekking Regions Carousel (#regions — matches Peak Climbing horizontal line layout) */
+#regions .peak-carousel-track-scroll {
+  padding: 12px 2px 16px;
+  align-items: stretch;
 }
 
-/* Destination Cards – vertical grid layout */
+/* Destination Cards – 4-up horizontal carousel row (design preserved) */
 .dest-package-card {
-  width: 100%;
+  flex: 0 0 calc((100% - 60px) / 4);
+  width: calc((100% - 60px) / 4);
+  min-width: 0;
   height: auto;
-  flex: none;
+  scroll-snap-align: start;
   background: #FFFFFF;
   border-radius: 20px;
   padding: 12px;
@@ -7587,22 +7586,21 @@ body.mobile-nav-lock .main-header.header-scrolled {
   box-shadow: none;
 }
 
-/* Desktop Floating Circular Arrows – removed (vertical grid has no nav buttons) */
+#regions .peak-carousel-arrow.is-edge {
+  opacity: 0.45;
+}
 
-@media (max-width: 1120px) {
-  .regions-vertical-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+@media (max-width: 1024px) {
+  .dest-package-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+    width: calc((100% - 20px) / 2);
   }
 }
 
-@media (max-width: 700px) {
-  .regions-vertical-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
+@media (max-width: 640px) {
   .dest-package-card {
+    flex: 0 0 100%;
+    width: 100%;
     padding: 12px;
     border-radius: 18px;
   }

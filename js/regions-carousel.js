@@ -1,106 +1,135 @@
 /**
- * Single-Row Trekking Regions Carousel Controller (#regions)
- * Provides non-auto-scrolling, click-driven prev/next stepping with responsive card counts.
+ * Interactive Carousel Slider for Explore Nepal by Trekking Region (#regions)
+ * Matches the Peak Climbing Packages horizontal carousel interaction without auto-scrolling.
+ * Displays 4 cards per frame on desktop, 2 on tablet (<= 1024px), 1 on mobile (<= 640px).
  */
+
 function initRegionsCarousel() {
-  const section = document.getElementById('regions');
-  if (!section) return;
+  const container = document.getElementById('regions-carousel-container');
+  const prevBtn = document.getElementById('regions-prev-btn');
+  const nextBtn = document.getElementById('regions-next-btn');
+  const dotsWrap = document.querySelector('#regions .regions-carousel-dots');
 
-  const viewport = section.querySelector('.regions-carousel-viewport');
-  const track = section.querySelector('.regions-carousel-track');
-  const cards = track ? Array.from(track.querySelectorAll('.dest-package-card')) : [];
-  const prevBtns = Array.from(section.querySelectorAll('.regions-nav-btn--prev, .regions-mobile-btn--prev'));
-  const nextBtns = Array.from(section.querySelectorAll('.regions-nav-btn--next, .regions-mobile-btn--next'));
-  const dotsWrap = section.querySelector('.regions-dots');
+  if (!container) return;
 
-  if (!viewport || !track || cards.length === 0) return;
+  const cards = Array.from(container.querySelectorAll('.dest-package-card'));
+  if (cards.length === 0) return;
 
-  let currentIndex = 0;
-  let dots = [];
-
-  const getStepMetrics = () => {
-    const cardWidth = cards[0].getBoundingClientRect().width;
-    const styles = window.getComputedStyle(track);
-    const gap = parseFloat(styles.columnGap || styles.gap || '16') || 16;
-    const step = cardWidth + gap;
-    const viewportWidth = viewport.clientWidth;
-    if (!step || !viewportWidth) {
-      return { step: 0, visibleCount: 1, maxIndex: 0, maxOffset: 0 };
-    }
-    const visibleCount = Math.max(1, Math.min(cards.length, Math.round((viewportWidth + gap) / step)));
-    const maxIndex = Math.max(0, cards.length - visibleCount);
-    const maxOffset = Math.max(0, track.scrollWidth - viewportWidth);
-    return { step, visibleCount, maxIndex, maxOffset };
+  const getMetrics = () => {
+    const card = cards[0];
+    const styles = window.getComputedStyle(container);
+    const gap = parseFloat(styles.columnGap || styles.gap || '20') || 20;
+    const step = card ? card.offsetWidth + gap : container.offsetWidth;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const visibleCount = step > 0
+      ? Math.max(1, Math.min(cards.length, Math.round((container.clientWidth + gap) / step)))
+      : 1;
+    const stopCount = Math.max(1, cards.length - visibleCount + 1);
+    return { step, maxScroll, stopCount };
   };
 
-  const buildDots = (stopCount) => {
-    if (!dotsWrap) return [];
+  const applyDotState = (dots, activeIndex) => {
+    dots.forEach((dot, index) => {
+      const isActive = index === activeIndex;
+      dot.classList.toggle('active', isActive);
+      dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      if (isActive) {
+        dot.style.background = '#087F52';
+        dot.style.width = '48px';
+        dot.style.borderRadius = '10px';
+      } else {
+        dot.style.background = '#C7D3CB';
+        dot.style.width = '8px';
+        dot.style.borderRadius = '50%';
+      }
+    });
+  };
+
+  let dots = Array.from(dotsWrap ? dotsWrap.querySelectorAll('.carousel-dot') : []);
+
+  const syncDotsStructure = (stopCount) => {
+    if (!dotsWrap || dots.length === stopCount) return;
     dotsWrap.innerHTML = '';
-    const list = [];
+    const rebuilt = [];
     for (let i = 0; i < stopCount; i++) {
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = 'regions-dot';
-      dot.setAttribute('aria-label', `Show trekking region ${i + 1} of ${stopCount}`);
-      dot.addEventListener('click', () => {
-        currentIndex = i;
-        renderCarousel();
-      });
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', `Show trekking regions ${i + 1}`);
+      dot.style.height = '6px';
+      dot.style.padding = '0';
+      dot.style.border = 'none';
+      dot.style.display = 'inline-block';
+      dot.style.cursor = 'pointer';
       dotsWrap.appendChild(dot);
-      list.push(dot);
+      rebuilt.push(dot);
     }
-    return list;
+    dots = rebuilt;
+    bindDotListeners();
   };
 
-  const renderCarousel = () => {
-    const { step, maxIndex, maxOffset } = getStepMetrics();
-    if (!step) return;
-
-    currentIndex = Math.min(maxIndex, Math.max(0, currentIndex));
-    const targetOffset = currentIndex >= maxIndex ? maxOffset : Math.min(maxOffset, currentIndex * step);
-    track.style.transform = `translateX(-${targetOffset}px)`;
-
-    const atStart = currentIndex <= 0;
-    const atEnd = currentIndex >= maxIndex;
-    prevBtns.forEach((btn) => {
-      btn.disabled = atStart;
-      btn.setAttribute('aria-disabled', String(atStart));
+  const scrollToStop = (index) => {
+    const { step, maxScroll, stopCount } = getMetrics();
+    const clamped = Math.max(0, Math.min(stopCount - 1, index));
+    const targetLeft = clamped === stopCount - 1 ? maxScroll : Math.min(maxScroll, clamped * step);
+    container.scrollTo({
+      left: targetLeft,
+      behavior: 'smooth',
     });
-    nextBtns.forEach((btn) => {
-      btn.disabled = atEnd;
-      btn.setAttribute('aria-disabled', String(atEnd));
-    });
+  };
 
-    const stopCount = maxIndex + 1;
-    if (dots.length !== stopCount) {
-      dots = buildDots(stopCount);
+  const bindDotListeners = () => {
+    dots.forEach((dot, index) => {
+      dot.onclick = () => scrollToStop(index);
+    });
+  };
+
+  const syncScrollUI = () => {
+    const { step, maxScroll, stopCount } = getMetrics();
+    syncDotsStructure(stopCount);
+
+    const scrollLeft = container.scrollLeft;
+    const atStart = scrollLeft <= 4;
+    const atEnd = maxScroll <= 4 || scrollLeft >= maxScroll - 4;
+
+    if (prevBtn) {
+      prevBtn.classList.toggle('is-edge', atStart);
+      prevBtn.setAttribute('aria-disabled', String(atStart));
     }
-    dots.forEach((dot, idx) => {
-      const isActive = idx === currentIndex;
-      dot.classList.toggle('is-active', isActive);
-      dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+    if (nextBtn) {
+      nextBtn.classList.toggle('is-edge', atEnd);
+      nextBtn.setAttribute('aria-disabled', String(atEnd));
+    }
+
+    if (dots.length > 0) {
+      let activeIndex = 0;
+      if (atEnd) {
+        activeIndex = dots.length - 1;
+      } else if (step > 0) {
+        activeIndex = Math.min(dots.length - 1, Math.max(0, Math.round(scrollLeft / step)));
+      }
+      applyDotState(dots, activeIndex);
+    }
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const { step } = getMetrics();
+      container.scrollBy({ left: -step, behavior: 'smooth' });
     });
-  };
+  }
 
-  const stepBy = (delta) => {
-    const { maxIndex } = getStepMetrics();
-    currentIndex = Math.min(maxIndex, Math.max(0, currentIndex + delta));
-    renderCarousel();
-  };
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const { step } = getMetrics();
+      container.scrollBy({ left: step, behavior: 'smooth' });
+    });
+  }
 
-  prevBtns.forEach((btn) => btn.addEventListener('click', () => stepBy(-1)));
-  nextBtns.forEach((btn) => btn.addEventListener('click', () => stepBy(1)));
-
-  let resizeTimer = null;
-  window.addEventListener('resize', () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      dots = [];
-      renderCarousel();
-    }, 120);
-  });
-
-  renderCarousel();
+  bindDotListeners();
+  container.addEventListener('scroll', syncScrollUI, { passive: true });
+  window.addEventListener('resize', syncScrollUI);
+  syncScrollUI();
 }
 
 if (document.readyState === 'loading') {
