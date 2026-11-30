@@ -4,6 +4,8 @@
  * and Interactive Region Selection Tool
  */
 
+import { upgradeStyledSelect, syncStyledSelect } from './custom-select.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. FAQ Accordion & Category Filter & Live Search
   const faqHeaders = document.querySelectorAll('.faq-accordion-header');
@@ -79,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (filterForm && resultCards.length > 0) {
     const filterInputs = filterForm.querySelectorAll('select, input');
+    filterForm.querySelectorAll('select.filter-field-select').forEach(sel => upgradeStyledSelect(sel));
     
     function filterRegions() {
       const duration = document.getElementById('filter-duration')?.value || 'all';
@@ -121,6 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
       resetBtn.addEventListener('click', (e) => {
         e.preventDefault();
         filterForm.reset();
+        filterForm.querySelectorAll('select.filter-field-select').forEach(sel => syncStyledSelect(sel));
         filterRegions();
       });
     }
