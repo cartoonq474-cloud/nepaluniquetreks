@@ -1811,11 +1811,7 @@ function buildReviewsSectionHtml(trip, manifest) {
             </div>
 
             <div class="review-tabs-container" role="tablist" aria-label="Review categories">
-              <button type="button" class="review-tab-btn active" data-target="pane-video-reviews">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-                Video Reviews
-              </button>
-              <button type="button" class="review-tab-btn" data-target="pane-customer-reviews">
+              <button type="button" class="review-tab-btn active" data-target="pane-customer-reviews">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 Customer Reviews
               </button>
@@ -1825,14 +1821,8 @@ function buildReviewsSectionHtml(trip, manifest) {
               </button>
             </div>
 
-            <!-- Pane 1: Video Reviews -->
-            <div id="pane-video-reviews" class="review-pane-content active" style="display: block;">
-              <div class="video-reviews-grid">${videoCardsHtml}
-              </div>
-            </div>
-
-            <!-- Pane 2: Customer Reviews -->
-            <div id="pane-customer-reviews" class="review-pane-content" style="display: none;">
+            <!-- Pane 1: Customer Reviews -->
+            <div id="pane-customer-reviews" class="review-pane-content active" style="display: block;">
               <div class="customer-reviews-stack">${customerCardsHtml}
               </div>
             </div>
