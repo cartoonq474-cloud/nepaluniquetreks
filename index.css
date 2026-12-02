@@ -2676,8 +2676,8 @@ body.mobile-nav-lock .main-header.header-scrolled {
 .footer-cta-band {
   position: relative;
   background:
-    linear-gradient(96deg, rgba(8, 27, 20, 0.96) 0%, rgba(15, 43, 32, 0.88) 46%, rgba(18, 84, 59, 0.42) 100%),
-    url('images/hero-himalayas.jpg') center 38% / cover no-repeat;
+    linear-gradient(96deg, rgba(8, 27, 20, 0.96) 0%, rgba(15, 43, 32, 0.84) 44%, rgba(18, 84, 59, 0.22) 100%),
+    url('images/why-choose-mountain-bg.jpg') center 34% / cover no-repeat;
   padding: 78px 0 72px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
@@ -3263,8 +3263,8 @@ body.mobile-nav-lock .main-header.header-scrolled {
 @media (max-width: 768px) {
   .footer-cta-band {
     background:
-      linear-gradient(180deg, rgba(8, 27, 20, 0.92) 0%, rgba(15, 43, 32, 0.88) 100%),
-      url('images/hero-himalayas.jpg') center / cover no-repeat;
+      linear-gradient(180deg, rgba(8, 27, 20, 0.88) 0%, rgba(15, 43, 32, 0.76) 100%),
+      url('images/why-choose-mountain-bg.jpg') center 35% / cover no-repeat;
     padding: 52px 0 46px;
   }
 
@@ -22095,6 +22095,64 @@ body.mobile-nav-lock .main-header.header-scrolled {
   flex-shrink: 0;
 }
 
+.why-cta-banner {
+  background: linear-gradient(115deg, #12543B 0%, #0f2b20 58%, #0b2219 100%);
+  border: 1px solid rgba(233, 165, 68, 0.28);
+  border-radius: 16px;
+  padding: 26px 32px;
+  margin: 4px auto 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 12px 28px rgba(11, 34, 25, 0.14);
+}
+
+.why-cta-title {
+  font-family: var(--font-heading, "Plus Jakarta Sans", sans-serif);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  line-height: 1.25;
+}
+
+.why-cta-desc {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.why-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  background: #E9A544;
+  color: #10271F;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  font-weight: 750;
+  font-size: 0.96rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.why-cta-btn:hover {
+  background: #f0b156;
+  color: #0b2219;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(233, 165, 68, 0.28);
+}
+
+.why-cta-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
 /* Why Choose Standalone Responsive Overrides */
 @media (max-width: 1080px) {
   .why-pillars-grid {
@@ -22127,6 +22185,18 @@ body.mobile-nav-lock .main-header.header-scrolled {
 
   .trust-banner-sep {
     display: none;
+  }
+
+  .why-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 20px;
+  }
+
+  .why-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
