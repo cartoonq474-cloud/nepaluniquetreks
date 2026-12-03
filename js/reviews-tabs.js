@@ -171,19 +171,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Resources Subtab Handler
   const resTabBtns = document.querySelectorAll('.res-tab-btn');
+  const escapeResHtml = (str) => String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+
   const resourceData = {
-    webinars: [
+    videos: [
       {
-        title: "Everest Base Camp High-Altitude Trekking: Safety and Gear",
-        img: "images/treks/everest-base-camp/everest-base-camp-trekkers-team-circle-02.jpg"
+        id: "AqQDNjisk8E",
+        title: "Kathmandu Valley Day Tour | Explore UNESCO World Heritage Sites in Nepal",
+        duration: "2:58",
+        img: "https://i.ytimg.com/vi/AqQDNjisk8E/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=AqQDNjisk8E"
       },
       {
-        title: "Revealing Altitude Tactics You Already Know To Pass Thorong La In Annapurna Circuit",
-        img: "images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg"
+        id: "Jbv_TNYCvdM",
+        title: "Ghorepani Ghandruk Jeep Tour",
+        duration: "4:17",
+        img: "https://i.ytimg.com/vi/Jbv_TNYCvdM/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=Jbv_TNYCvdM"
       },
       {
-        title: "Nepal Trekking Playbook: Exact Steps We Followed to Keep Our Trekkers Safe & Hydrated",
-        img: "images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg"
+        id: "EPbjfpzW2HI",
+        title: "Lukla Airport, Nepal, The Gateway to Everest Base Camp & Ultimate Trekking Adventure in the Himalaya",
+        duration: "1:31",
+        img: "https://i.ytimg.com/vi/EPbjfpzW2HI/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=EPbjfpzW2HI"
+      },
+      {
+        id: "41yi1FgFRtY",
+        title: "Everest Base Camp Helicopter Tour with Kalapatthar Landing",
+        duration: "1:20",
+        img: "https://i.ytimg.com/vi/41yi1FgFRtY/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=41yi1FgFRtY"
+      },
+      {
+        id: "jibdd3wncWo",
+        title: "Mera Peak Climbing",
+        duration: "3:44",
+        img: "https://i.ytimg.com/vi/jibdd3wncWo/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=jibdd3wncWo"
+      },
+      {
+        id: "jWhASwYyAzI",
+        title: "Gurung Heritage Trekking Trails: A Hidden Cultural Trek in Nepal",
+        duration: "6:44",
+        img: "https://i.ytimg.com/vi/jWhASwYyAzI/hqdefault.jpg",
+        url: "https://www.youtube.com/watch?v=jWhASwYyAzI"
       }
     ],
     blogs: [
@@ -216,39 +253,128 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
 
+  const resGrid = document.querySelector('.resources-grid');
+  const resBlogsShowcase = document.getElementById('res-blogs-showcase');
+  const resVideosFooter = document.getElementById('resources-videos-footer');
+
+  const renderVideoCards = (items) => items.map(item => {
+    const safeTitle = escapeResHtml(item.title);
+    const safeId = escapeResHtml(item.id);
+    const safeUrl = escapeResHtml(item.url);
+    const safeDuration = escapeResHtml(item.duration);
+    return `
+      <button type="button" class="resource-card resource-video-card" data-res-type="videos"
+        data-video-id="${safeId}" data-video-title="${safeTitle}" data-video-url="${safeUrl}"
+        aria-label="Play video: ${safeTitle}">
+        <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');">
+          <span class="resource-video-duration">${safeDuration}</span>
+          <div class="yt-play-button" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="9.5,7.5 16.5,12 9.5,16.5"/></svg>
+          </div>
+        </div>
+        <div class="resource-card-content">
+          <h3 class="resource-card-title">${safeTitle}</h3>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  const renderChecklistCards = (items) => items.map(item => `
+    <div class="resource-card open-inquiry-btn" data-res-type="checklists">
+      <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');"></div>
+      <div class="resource-card-content">
+        <h3 class="resource-card-title">${escapeResHtml(item.title)}</h3>
+      </div>
+    </div>
+  `).join('');
+
   resTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const catKey = btn.getAttribute('data-res-cat');
-      resTabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const grid = document.querySelector('.resources-grid');
-      const blogsShowcase = document.getElementById('res-blogs-showcase');
+      resTabBtns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
 
       if (catKey === 'blogs') {
-        if (grid) grid.style.display = 'none';
-        if (blogsShowcase) blogsShowcase.style.display = 'block';
+        if (resGrid) resGrid.style.display = 'none';
+        if (resVideosFooter) resVideosFooter.style.display = 'none';
+        if (resBlogsShowcase) resBlogsShowcase.style.display = 'block';
       } else {
-        if (blogsShowcase) blogsShowcase.style.display = 'none';
-        if (grid) {
-          grid.style.display = 'grid';
-          const items = resourceData[catKey] || resourceData.webinars;
-          grid.innerHTML = items.map(item => `
-            <div class="resource-card open-inquiry-btn">
-              <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');">
-                <div class="yt-play-button">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="9.5,7.5 16.5,12 9.5,16.5"/></svg>
-                </div>
-              </div>
-              <div class="resource-card-content">
-                <h3 class="resource-card-title">${item.title}</h3>
-              </div>
-            </div>
-          `).join('');
+        if (resBlogsShowcase) resBlogsShowcase.style.display = 'none';
+        if (resGrid) {
+          resGrid.style.display = 'grid';
+          if (catKey === 'videos') {
+            resGrid.innerHTML = renderVideoCards(resourceData.videos);
+            if (resVideosFooter) resVideosFooter.style.display = 'flex';
+          } else {
+            resGrid.innerHTML = renderChecklistCards(resourceData[catKey] || resourceData.checklists);
+            if (resVideosFooter) resVideosFooter.style.display = 'none';
+          }
         }
       }
     });
   });
+
+  // YouTube Video Lightbox Modal Handler
+  const ytModal = document.getElementById('yt-video-modal');
+  const ytModalTitle = document.getElementById('yt-video-modal-title');
+  const ytModalIframe = document.getElementById('yt-video-modal-iframe');
+  const ytModalLink = document.getElementById('yt-video-modal-yt-link');
+  const ytModalClose = document.getElementById('yt-video-modal-close');
+  let lastVideoTrigger = null;
+
+  const closeYtModal = () => {
+    if (!ytModal || ytModal.hidden) return;
+    ytModal.classList.remove('is-open');
+    ytModal.hidden = true;
+    if (ytModalIframe) ytModalIframe.src = '';
+    document.body.style.overflow = '';
+    if (lastVideoTrigger && typeof lastVideoTrigger.focus === 'function') {
+      lastVideoTrigger.focus();
+      lastVideoTrigger = null;
+    }
+  };
+
+  const openYtModal = (triggerEl) => {
+    if (!ytModal || !ytModalIframe) return;
+    const videoId = triggerEl.getAttribute('data-video-id');
+    const videoTitle = triggerEl.getAttribute('data-video-title') || 'Nepal Unique Treks Video';
+    const videoUrl = triggerEl.getAttribute('data-video-url') || `https://www.youtube.com/watch?v=${videoId}`;
+    if (!videoId) return;
+
+    lastVideoTrigger = triggerEl;
+    if (ytModalTitle) ytModalTitle.textContent = videoTitle;
+    if (ytModalLink) ytModalLink.href = videoUrl;
+    ytModalIframe.title = videoTitle;
+    ytModalIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+    ytModal.hidden = false;
+    ytModal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    if (ytModalClose) ytModalClose.focus();
+  };
+
+  if (resGrid) {
+    resGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.resource-video-card');
+      if (!card) return;
+      openYtModal(card);
+    });
+  }
+
+  if (ytModal) {
+    ytModal.addEventListener('click', (e) => {
+      if (e.target.closest('[data-yt-close="true"]') || e.target === ytModalClose) {
+        closeYtModal();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !ytModal.hidden) {
+        closeYtModal();
+      }
+    });
+  }
 
   // Non-Auto-Scrolling Customer Reviews Click Carousel (#home-reviews-panel-customer)
   const customerPanel = document.getElementById('home-reviews-panel-customer');
