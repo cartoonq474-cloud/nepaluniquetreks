@@ -5180,7 +5180,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
   padding: 85px 0;
   overflow: hidden;
   color: #444746;
-  border-top: 1px solid #DDE6DF;
 }
 
 .resources-badge-pill {
@@ -6077,8 +6076,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
   background-repeat: no-repeat;
   padding: 60px 0 80px 0;
   overflow: hidden;
-  border-top: 1px solid #DDE6DF;
-  border-bottom: 1px solid #DDE6DF;
 }
 
 .newsletter-card {
@@ -6742,8 +6739,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
 .activity-packages-section {
   background: linear-gradient(180deg, #F8FAFC 0%, #F1F6F3 100%);
   padding: 85px 0 90px 0;
-  border-top: 1px solid #DDE6DF;
-  border-bottom: 1px solid #DDE6DF;
   position: relative;
 }
 
@@ -21982,8 +21977,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border-top: 1px solid #e7ede9;
-  border-bottom: 1px solid #e7ede9;
 }
 
 .why-choose-founder-section::before {
@@ -22559,8 +22552,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
 .founder-dedicated-section {
   background: var(--color-white);
   padding: clamp(56px, 6vw, 88px) 0;
-  border-top: 1px solid #E5ECE7;
-  border-bottom: 1px solid #E5ECE7;
 }
 
 .founder-dedicated-card {
@@ -32451,8 +32442,6 @@ select.capsule-select-dropdown::-ms-expand {
 .excellence-awards-section {
   background: var(--color-glacier-bg);
   padding: clamp(40px, 4.5vw, 58px) 0;
-  border-top: 1px solid #E2EAE5;
-  border-bottom: 1px solid #E2EAE5;
 }
 
 .excellence-awards-header {
