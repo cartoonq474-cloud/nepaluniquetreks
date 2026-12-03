@@ -7891,7 +7891,7 @@ body.mobile-nav-lock .main-header.header-scrolled {
   font-size: 1.05rem;
   color: #727674;
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .how-works-link {
@@ -7907,57 +7907,6 @@ body.mobile-nav-lock .main-header.header-scrolled {
 .how-works-link:hover {
   color: #176B4B;
   text-decoration: underline;
-}
-
-/* Centered Video Preview Button */
-.how-works-video-wrapper {
-  display: inline-block;
-  margin-top: 8px;
-  cursor: pointer;
-}
-
-.video-preview-thumb {
-  position: relative;
-  width: 140px;
-  height: 78px;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(27, 41, 33, 0.1);
-  border: 3px solid #FFFFFF;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.video-preview-thumb:hover {
-  transform: scale(1.06);
-  box-shadow: 0 12px 28px rgba(34, 132, 95, 0.25);
-  border-color: #22845F;
-}
-
-.video-preview-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.video-play-btn-pulse {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 38px;
-  height: 38px;
-  background: #22845F;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 5px rgba(34, 132, 95, 0.3);
-  transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.video-preview-thumb:hover .video-play-btn-pulse {
-  transform: translate(-50%, -50%) scale(1.15);
-  background: #176B4B;
 }
 
 /* 5 Step Cards Carousel (4 Visible at a Time) */

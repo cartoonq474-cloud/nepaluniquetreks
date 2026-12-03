@@ -356,7 +356,7 @@ export function setupInquiryModal() {
 
   // Global click listener for inquiry buttons
   document.addEventListener('click', (e) => {
-    if (e.target.closest('.play-video-trigger, .video-card, .video-story-card, .video-thumb-card, .how-works-video-wrapper, .video-review-card, [data-video-src], [data-video-url]')) {
+    if (e.target.closest('.play-video-trigger, .video-card, .video-story-card, .video-thumb-card, .video-review-card, [data-video-src], [data-video-url]')) {
       return;
     }
 
