@@ -1593,6 +1593,10 @@ body.mobile-nav-lock .main-header.header-scrolled {
   margin-bottom: 14px;
 }
 
+.section-header .section-title:first-child {
+  margin-top: 0;
+}
+
 .section-desc {
   color: var(--color-neutral-600);
   font-size: 1.1rem;
@@ -3199,6 +3203,7 @@ body.mobile-nav-lock .main-header.header-scrolled {
   height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
   color: rgba(255, 255, 255, 0.86);
   display: inline-flex;
   align-items: center;
@@ -3207,10 +3212,29 @@ body.mobile-nav-lock .main-header.header-scrolled {
   transition: all 0.2s ease;
 }
 
+.footer-social-circle[aria-label="Facebook"] {
+  color: #1877F2;
+}
+
+.footer-social-circle[aria-label="Instagram"] {
+  color: #E4405F;
+}
+
+.footer-social-circle[aria-label="YouTube"] {
+  color: #FF0000;
+}
+
+.footer-social-circle[aria-label="LinkedIn"] {
+  color: #0A66C2;
+}
+
+.footer-social-circle[aria-label="X (Twitter)"] {
+  color: #FFFFFF;
+}
+
 .footer-social-circle:hover {
-  border-color: #E9A544;
-  background: #E9A544;
-  color: #0b2219;
+  border-color: currentColor;
+  background: rgba(255, 255, 255, 0.08);
   transform: translateY(-2px);
 }
 
@@ -20931,7 +20955,7 @@ body.mobile-nav-lock .main-header.header-scrolled {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .company-profile-badge,
@@ -22001,7 +22025,7 @@ body.mobile-nav-lock .main-header.header-scrolled {
 }
 
 .why-founder-header .section-title {
-  margin: 12px 0 10px;
+  margin: 0 0 10px;
   color: #0b2545;
   font-size: clamp(2rem, 3.2vw, 2.5rem);
   font-weight: 850;
