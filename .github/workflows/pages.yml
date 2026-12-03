@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prune non-site directories
+        run: rm -rf public site-media-archive content scripts templates .agents .cursor
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
