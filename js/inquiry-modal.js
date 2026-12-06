@@ -43,8 +43,8 @@ export function getModalTemplate(trekTitle = "Everest Base Camp Trek", departure
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22845F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           <span class="easy-trek-label">Trip:</span>
           <strong id="inq-badge-trek-name">${safeTitle}</strong>
-          <span class="inq-departure-tag" id="inq-departure-tag" style="${safeDeparture ? 'display: inline-flex;' : 'display: none;'}">
-            ${safeDeparture ? `📅 Departure: ${safeDeparture}` : ''}
+          <span class="inq-departure-tag" id="inq-departure-tag" style="${safeDeparture ? 'display: inline-flex; align-items: center; gap: 5px;' : 'display: none;'}">
+            ${safeDeparture ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Departure: ${safeDeparture}` : ''}
           </span>
         </div>
       </div>
@@ -167,9 +167,9 @@ export function getModalTemplate(trekTitle = "Everest Base Camp Trek", departure
 
         <!-- Simple Trust Row -->
         <div class="easy-trust-row">
-          <span>🔒 100% Free &bull; No Obligation</span>
-          <span>⚡ 2–4 Hr Reply</span>
-          <span>⭐ 15+ Yrs Mountain Guide</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 100% Free &bull; No Obligation</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 2–4 Hr Reply</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 15+ Yrs Mountain Guide</span>
         </div>
       </form>
     </div>
@@ -270,7 +270,7 @@ export function setupInquiryModal() {
 
     if (departureTag) {
       if (departure) {
-        departureTag.textContent = `📅 Departure: ${departure}`;
+        departureTag.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Departure: ${escapeHtml(departure)}`;
         departureTag.style.display = 'inline-flex';
         if (hiddenDepartureInput) hiddenDepartureInput.value = departure;
         if (startDateInput) startDateInput.value = departure;

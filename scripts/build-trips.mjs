@@ -460,7 +460,7 @@ function buildOverviewHtml(trip, manifest) {
   const { cleanedOverviewHtml, extractedHighlights } = rewriteInternalLinksAndHighlights(trip.overviewHtml, trip, manifest);
   const highlights = deriveHighlights(trip, extractedHighlights);
   const cards = highlights.map(h => `<div style="display: flex; gap: 12px; align-items: flex-start;">
-              <div style="color: #087F52; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">✓</div>
+              <div style="color: #087F52; flex-shrink: 0; margin-top: 2px;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div>
                 ${h.title ? `<strong style="color: #1B2921; font-size: 0.98rem; display: block;">${escapeHtmlText(h.title)}</strong>
                 <span style="font-size: 0.88rem; color: #65736B; line-height: 1.5;">${escapeHtmlText(h.desc)}</span>` : `<span style="font-size: 0.92rem; font-weight: 500; color: #1B2921; line-height: 1.55; display: block;">${escapeHtmlText(h.desc)}</span>`}
@@ -635,7 +635,7 @@ function buildDatesHtml(trip) {
           { startDate: '10 Mar 2027', month: 'MAR', year: '2027', status: 'Available' }
         ];
     return `<section id="section-dates" class="trek-detail-section" style="margin-bottom: 36px;">
-              <h2 class="trek-section-title" style="font-size: 1.8rem; color: #1B2921; margin-bottom: 16px;">Dates & Availability</h2>
+              <h2 class="trek-section-title" style="font-size: 1.8rem; color: #1F6B93; margin-bottom: 16px;">Dates & Availability</h2>
               <div style="background: #FFFFFF; border: 1px solid #DDE6DF; border-radius: 16px; overflow: hidden;">
                 <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
                   <thead>
@@ -1150,9 +1150,9 @@ function buildBookingSidebarHtml(trip) {
             <button type="button" class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(trip.title)}" style="width: 100%; padding: 14px; background: #087F52; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px;">${primaryBtnText}</button>
             <button type="button" class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(trip.title)} Inquiry" style="width: 100%; padding: 12px; background: #FFFFFF; color: #1B2921; border: 1px solid #C7D3CB; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">Make an Enquiry</button>
             <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 11px;">
-              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C;">✦ Licensed Local Himalayan Guides</li>
-              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C;">✦ Customizable Dates & Group Pricing</li>
-              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C;">✦ No Hidden Fees & Transparent Terms</li>
+              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Licensed Local Himalayan Guides</span></li>
+              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Customizable Dates &amp; Group Pricing</span></li>
+              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>No Hidden Fees &amp; Transparent Terms</span></li>
             </ul>
             <div style="border-top: 1px dashed #C7D3CB; padding-top: 16px; display: flex; align-items: center; justify-content: space-between;">
               <div>
@@ -1777,7 +1777,8 @@ function buildReviewsSectionHtml(trip, manifest) {
                     <span>Guided by <strong>${escapeHtmlText(r.guideName)}</strong></span>
                   </div>
                   <button type="button" class="helpful-vote-btn" data-votes="${r.votes}">
-                    &#128077; Helpful (<span class="vote-count">${r.votes}</span>)
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+                    Helpful (<span class="vote-count">${r.votes}</span>)
                   </button>
                 </div>
               </article>`).join('');

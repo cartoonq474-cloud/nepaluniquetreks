@@ -77,7 +77,7 @@ function buildEditorialAuthorsSection(authorsData, rootPrefix) {
       <div class="container">
         <div class="text-center" style="max-width: 720px; margin: 0 auto;">
           <span class="pill pill-alpine" style="margin-bottom: 8px; display: inline-flex;">Authentic Himalayan Authors</span>
-          <h2 id="editorial-team-heading" style="font-size: clamp(1.8rem, 3vw, 2.4rem); color: #1B2921; margin-bottom: 8px;">
+          <h2 id="editorial-team-heading" style="font-size: clamp(1.8rem, 3vw, 2.4rem); color: #1F6B93; margin-bottom: 8px;">
             Written by Local Mountain Leaders
           </h2>
           <p style="color: #626563; font-size: 1rem;">
