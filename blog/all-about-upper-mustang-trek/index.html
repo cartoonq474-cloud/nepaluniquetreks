@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="../../images/logo.png">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="../../index.css?v=152">
+  <link rel="stylesheet" href="../../index.css?v=177">
 </head>
 <body>
 
@@ -463,31 +463,39 @@
 
   <main>
     <!-- ARTICLE HERO -->
-    <section class="blog-post-hero">
+    <section class="blog-post-hero blog-post-hero--split">
       <div class="container">
-        <div class="blog-post-hero-inner">
-          <div class="blog-breadcrumbs">
-            <a href="../../index.html">Home</a>
-            <span class="blog-breadcrumbs-sep">&#8250;</span>
-            <a href="../../blog/">Blog</a>
-            <span class="blog-breadcrumbs-sep">&#8250;</span>
-            <span>All about Upper Mustang Trek</span>
-          </div>
-
-          <span class="blog-post-cat-pill">Travel Information</span>
+        <div class="blog-post-hero-header">
           <h1 class="blog-post-title">All about Upper Mustang Trek</h1>
+        </div>
 
-          <div class="blog-post-meta-row">
-            <a href="#author-bio" class="blog-post-author-pill">
+        <aside class="blog-hero-aside" aria-label="Destination highlight">
+            <figure class="blog-hero-media-card">
+              <img src="../../uploads/1662599216_koralanaka-1200x560_20230926115448.jpg" alt="" aria-hidden="true" class="blog-hero-media-backdrop" width="740" height="555" decoding="async">
+              <img src="../../uploads/1662599216_koralanaka-1200x560_20230926115448.jpg" alt="Dramatic arid Himalayan plateau and red cliffs along the Upper Mustang trail" class="blog-hero-media-img" width="740" height="555" fetchpriority="high" decoding="async">
+              <figcaption class="blog-hero-media-caption">
+                  <span class="blog-hero-media-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Upper Mustang Plateau, Nepal</span></span>
+                  <span class="blog-hero-media-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Restricted Area • Lo</span></span>
+                </figcaption>
+            </figure>
+          </aside>
+
+        <div class="blog-post-hero-inner">
+            <div class="blog-post-meta-row">
+              <a href="#author-bio" class="blog-post-author-pill">
               <img src="../../images/team/pasang-sherpa.jpg" alt="Pasang Sherpa" class="blog-post-author-mini-avatar">
               <span>By Pasang Sherpa &bull; Co-Founder &amp; Senior Lead Guide</span>
             </a>
-            <span>&bull;</span>
-            <span class="blog-post-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> April 01, 2023</span>
-            <span>&bull;</span>
-            <span class="blog-post-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 MIN READ</span>
-          </div>
+              <span class="blog-post-meta-item blog-post-meta-item--published"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="blog-post-meta-label">Published:</span> <time datetime="2023-04-01">April 01, 2023</time></span>
+              <span class="blog-post-meta-item blog-post-meta-item--updated"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg><span class="blog-post-meta-label">Updated:</span> <time datetime="2026-12-07">December 07, 2026</time></span>
+              <span class="blog-post-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 MIN READ</span>
+            </div>
+
+            <p class="blog-post-hero-lead">Explore Nepal's rain-shadow Tibetan kingdom — covering Lo Manthang's 15th-century walled city, best trekking seasons, teahouse stays, Jomsom access, and Restricted Area Permits.</p>
+
+
         </div>
+
       </div>
     </section>
 
@@ -496,26 +504,11 @@
       <div class="container">
         <div class="blog-post-layout">
 
-          <!-- Left Column: Featured Image, TOC, Verbatim Article Body -->
+          <!-- Left Column: Featured Image, Verbatim Article Body -->
           <div class="blog-post-article-col">
-            <figure class="blog-post-featured-figure">
-              <img src="../../uploads/1662599216_koralanaka-1200x560_20230926115448.jpg" alt="All about Upper Mustang Trek" class="blog-post-featured-img">
-            </figure>
+            
 
-            <details class="blog-inline-toc">
-              <summary class="blog-inline-toc-summary">
-                <span>Table of Contents (6)</span>
-                <span>▾</span>
-              </summary>
-              <ul class="blog-inline-toc-list">
-          <li><a href="#sec-1-best-seasons-to-trek-to-upper-mustang">Best Seasons to Trek to Upper Mustang</a></li>
-          <li><a href="#sec-2-upper-mustang-trek-difficulty">Upper Mustang Trek Difficulty</a></li>
-          <li><a href="#sec-3-food-and-accommodation-during-the-upper-mustang-trek">Food and Accommodation during the Upper Mustang Trek</a></li>
-          <li><a href="#sec-4-how-to-get-to-upper-mustang">How to Get to Upper Mustang</a></li>
-          <li><a href="#sec-5-how-to-buy-permits-to-go-to-upper-mustang-trek">How to buy Permits to go to Upper Mustang Trek</a></li>
-          <li><a href="#sec-6-festival-of-upper-mustang">Festival of Upper Mustang</a></li>
-              </ul>
-            </details>
+
 
             <article class="blog-article-prose" id="article-prose-body">
 <p><strong>All About Upper Mustang Trek</strong> is a remote and fascinating region located in the northern part of Nepal, bordering Tibet. It is known as the &quot;hidden kingdom&quot; due to its isolation from the rest of Nepal and its distinct culture, which is closely tied to Tibet. Until 1992, Upper Mustang was closed off to foreigners, but now it is possible to visit with a special permit. The region is characterized by its stunning landscape of red cliffs, rock formations, and deep gorges, as well as its ancient monasteries, caves, and fortresses.</p>  <p>The people of Upper Mustang are mostly ethnic Tibetans who speak the Tibetan language and practice Tibetan Buddhism. They have preserved their culture and way of life for centuries, despite the challenges of living in such a remote and harsh environment. One of the most popular attractions in Upper Mustang is the city of Lo Manthang, which was once the capital of the kingdom of Mustang. It is home to the Royal Palace, a 15th-century fortress that was once the residence of the king of Mustang. The city is also known for its unique architecture, with white-washed buildings and narrow streets. Upper Mustang is a unique and fascinating destination for travelers looking to explore a remote and culturally rich region of Nepal.</p><h2 id="sec-1-best-seasons-to-trek-to-upper-mustang"><strong>Best Seasons to Trek to Upper Mustang</strong></h2><p>The <strong>Best Session&nbsp;to Trek to Upper Mustang</strong> is during the spring (March to May) and autumn (September to November) seasons. During spring, the weather is mild and dry with clear skies, making it an excellent time to explore the region&#39;s stunning landscapes and ancient monasteries. The weather is also ideal for witnessing the blooming of rhododendron flowers, which cover the hillsides in a vibrant display of colors.</p><p>Similarly, the autumn season offers clear skies, mild temperatures, and less chance of rain, making it an ideal time for trekking in the <strong>Upper Mustang</strong>. The autumn season also coincides with many festivals, including the <a href="https://www.nepaluniquetreks.com/trip/mustang-tiji-festival-trek"><strong>Upper Mustang Tiji festival</strong></a>, which is a popular cultural event in the Upper Mustang. However, it&#39;s important to note that Upper Mustang lies in a rain shadow area and can be visited year-round, including during the monsoon season (June to August) and winter season (December to February). The monsoon season can make trekking more challenging due to the increased chance of rain and muddy trails, while the winter season can bring snow and colder temperatures, making it more difficult to traverse the region.</p><p><img alt="Upper Mustang Trek" src="../../uploads/upper-mustang-trekking.jpg" /></p><h2 id="sec-2-upper-mustang-trek-difficulty"><strong>&nbsp;Upper Mustang Trek Difficulty&nbsp;</strong></h2><p>The Upper Mustang trek, located in the Himalayan region of Nepal, is a challenging trek that requires a good level of fitness and endurance. Some of the difficulties associated with this trek include:</p><p><strong>Altitude</strong>: The Upper Mustang trek takes you to a high altitude of up to 4,000 meters, which can lead to altitude sickness for some trekkers.</p><p><strong>Remote Terrain</strong>: The trekking route is in a remote and arid landscape, which can be challenging for trekkers who are not used to such terrain. There are also long stretches without any villages or settlements, making it important to carry all necessary supplies.</p><p><strong>Weather</strong>: The weather in the Mustang region can be unpredictable, with strong winds and snowstorms being common during the winter months. The summer months can also be hot and dry, with temperatures reaching up to 30&deg;C.</p><p><strong>Cultural Barriers</strong>: The Upper Mustang region has its own unique culture and traditions, which can be challenging for some trekkers to understand and navigate.</p><p><strong>Physical Exertion</strong>: The trek requires long hours of walking and can be physically demanding. It is important to have a good level of fitness and endurance to complete the trek.</p><p><strong>Permits</strong>: The Upper Mustang region is a restricted area, and trekkers are required to obtain a special permit to enter. The permit process can be time-consuming and expensive.</p><h2 id="sec-3-food-and-accommodation-during-the-upper-mustang-trek"><strong>Food and Accommodation during the Upper Mustang Trek</strong></h2><p>Food and accommodation during the Upper Mustang Trek can vary depending on the season and the specific trekking route chosen. However, here are some general points to keep in mind:</p><p><strong>Accommodation</strong>: There are a variety of options for accommodation in the Upper Mustang region, including guesthouses, lodges, and homestays. The quality of the accommodation can vary, with some places offering basic facilities such as shared bathrooms and limited electricity. However, some guesthouses and lodges offer more comfortable and luxurious options, such as private bathrooms and hot showers.</p><p><strong>Food</strong>: Most guesthouses and lodges offer meals as part of their accommodation package. The food options can vary but typically include traditional Nepalese dishes such as Dalbhat hat (rice, lentils, and vegetables) and momos (dumplings). Some places may also offer Western food options such as pasta or sandwiches. It is important to note that food options may be limited in some areas due to the remote location.</p><p><strong>Water</strong>: It is recommended to bring a water filter or water purification tablets to treat water during the trek, as tap water may not be safe to drink. Bottled water is also available for purchase at most guesthouses, but this can be expensive and environmentally unsustainable.</p><p><strong>Snacks</strong>: It is a good idea to bring some high-energy snacks such as nuts, energy bars, and chocolate for the trek, as these can provide a quick boost of energy when needed.</p><p>It is important to be prepared for basic living conditions and to be flexible with food and accommodation options during the Upper Mustang Trek.</p><h2 id="sec-4-how-to-get-to-upper-mustang"><strong>How to Get to Upper Mustang</strong></h2><p>Upper Mustang is a remote region located in the north of Nepal, near the Tibetan border. Here are some ways to get there:</p><p><strong>By Air</strong>: You can fly to Jomsom airport, which is the gateway to Upper Mustang, from Pokhara. From there, you can either trek for about 2-3 days or take a jeep to reach Upper Mustang.</p><p><strong>By Road</strong>: You can take a bus or hire a jeep from Kathmandu to Pokhara, and then take another jeep to Jomsom. From there, you can trek or take another jeep to Upper Mustang.</p><p><strong>Trekking</strong>: The most popular way to get to Upper Mustang is by trekking. You can either start from Jomsom or drive to a closer point and start trekking from there. The trek takes around 10-12 days, depending on the route you take.</p><h2 id="sec-5-how-to-buy-permits-to-go-to-upper-mustang-trek"><strong>How to buy Permits to go to Upper Mustang Trek</strong></h2><p>To go on the <a href="https://www.nepaluniquetreks.com/trip/mustang-tiji-festival-trek"><strong>Upper Mustang Trek</strong></a> in Nepal, you will need to obtain two types of permits: the Annapurna Conservation Area Permit (ACAP) and the Upper Mustang Restricted Area Permit (UMRAP).</p><p><strong>Here are the steps to purchase these permits</strong>:</p><p>Find a licensed trekking agency in Nepal. This is required to obtain the permits as independent trekking is not allowed in Upper Mustang.</p><p>Provide your passport details and other required information to the agency.</p><p>The agency will then obtain the necessary permits on your behalf.</p><p>The cost for the ACAP is approximately NPR 3,000 (around USD 30) per person, and the cost for the UMRAP is approximately USD 500 per person for the first 10 days and USD 50 per person for each additional day.</p><p>You will need to pay the agency for the permits along with any other fees for their services.</p><p>The agency will provide you with the permits, which you will need to carry with you at all times during the trek.</p><p>Note that the UMRAP can only be obtained through a licensed trekking agency and a minimum of two trekkers is required to obtain the permit. Additionally, the UMRAP is only valid for a specific period, so be sure to plan your trek accordingly. It is also recommended that you consult with the trekking agency for the latest information on permit regulations and fees, as they may change from time to time.</p><h2 id="sec-6-festival-of-upper-mustang"><a href="https://www.nepaluniquetreks.com/trip/mustang-tiji-festival-trek"><strong>Festival of Upper Mustang&nbsp;</strong></a></h2><p>The Tiji Festival is a three-day annual event held in Lo Manthang, a small town in the Upper Mustang region of Nepal. The festival usually takes place in May and is celebrated by the people of the Mustang region, who are predominantly of Tibetan origin and follow the Tibetan Buddhist tradition. The Tiji Festival is a time for the people of Upper Mustang to celebrate their culture and history. It is also a time for them to pray for good harvests, protection from natural disasters, and peace in the world.</p><p>The festival is based on the story of Dorje Jono, a deity who is believed to have saved the people of Upper Mustang from a demon who was causing drought and famine. The story is reenacted through dance performances by monks dressed in colorful costumes and masks. On the first day of the festival, monks perform a dance called &quot;Tsa Chham&quot; which depicts the birth of Dorje Jono. The second day features a dance called &quot;Nga Chham&quot; which depicts the battle between Dorje Jono and the demon. The final day of the festival features a dance called &quot;Rha Chham&quot; which depicts the destruction of the demon and the restoration of peace and prosperity.</p><p>During the festival, people from all over the Mustang region come to Lo Manthang to participate in the celebrations. The town is decorated with colorful prayer flags and the sound of horns and drums can be heard throughout the day. The Tiji Festival is a unique and fascinating cultural event that offers visitors a glimpse into the rich history and traditions of the Mustang region.</p>
@@ -540,57 +533,162 @@
                 </div>
               </div>
             </section>
-
-            <nav class="blog-post-bottom-nav" aria-label="Post navigation">
-              <a href="../../blog/lets-go-nepal/" class="blog-prevnext-card">
-                <span class="blog-prevnext-label">← Newer Article</span>
-                <span class="blog-prevnext-title">Lets go Nepal</span>
-              </a>
-              <a href="../../blog/best-short-trek-around-kathmandu/" class="blog-prevnext-card">
-                <span class="blog-prevnext-label">Older Article →</span>
-                <span class="blog-prevnext-title">Best Short Trek Around Kathmandu</span>
-              </a>
-            </nav>
           </div>
 
           <!-- Right Sidebar: Sticky TOC + CTA -->
           <aside class="blog-post-sidebar" aria-label="Article navigation and trip planning">
-            <div class="blog-sidebar-card">
-              <h2 class="blog-sidebar-heading">On This Page</h2>
+            <details class="blog-sidebar-card blog-sidebar-card--toc">
+              <summary class="blog-sidebar-heading-row blog-sidebar-toc-summary">
+                <span class="blog-sidebar-heading-left">
+                  <span class="blog-sidebar-heading-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+                  <span class="blog-sidebar-heading">On This Page</span>
+                </span>
+                <span class="blog-sidebar-toc-controls">
+                  <span class="blog-sidebar-count-pill">6</span>
+                  <span class="blog-sidebar-toc-chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                </span>
+              </summary>
               <ul class="blog-sidebar-toc-list">
-                <li><a href="#sec-1-best-seasons-to-trek-to-upper-mustang">Best Seasons to Trek to Upper Mustang</a></li>
-                <li><a href="#sec-2-upper-mustang-trek-difficulty">Upper Mustang Trek Difficulty</a></li>
-                <li><a href="#sec-3-food-and-accommodation-during-the-upper-mustang-trek">Food and Accommodation during the Upper Mustang Trek</a></li>
-                <li><a href="#sec-4-how-to-get-to-upper-mustang">How to Get to Upper Mustang</a></li>
-                <li><a href="#sec-5-how-to-buy-permits-to-go-to-upper-mustang-trek">How to buy Permits to go to Upper Mustang Trek</a></li>
-                <li><a href="#sec-6-festival-of-upper-mustang">Festival of Upper Mustang</a></li>
+                <li class="blog-sidebar-toc-h2"><a href="#sec-1-best-seasons-to-trek-to-upper-mustang"><span class="blog-sidebar-toc-num" aria-hidden="true">1.</span><span class="blog-sidebar-toc-text">Best Seasons to Trek to Upper Mustang</span></a></li>
+                <li class="blog-sidebar-toc-h2"><a href="#sec-2-upper-mustang-trek-difficulty"><span class="blog-sidebar-toc-num" aria-hidden="true">2.</span><span class="blog-sidebar-toc-text">Upper Mustang Trek Difficulty</span></a></li>
+                <li class="blog-sidebar-toc-h2"><a href="#sec-3-food-and-accommodation-during-the-upper-mustang-trek"><span class="blog-sidebar-toc-num" aria-hidden="true">3.</span><span class="blog-sidebar-toc-text">Food and Accommodation during the Upper Mustang Trek</span></a></li>
+                <li class="blog-sidebar-toc-h2"><a href="#sec-4-how-to-get-to-upper-mustang"><span class="blog-sidebar-toc-num" aria-hidden="true">4.</span><span class="blog-sidebar-toc-text">How to Get to Upper Mustang</span></a></li>
+                <li class="blog-sidebar-toc-h2"><a href="#sec-5-how-to-buy-permits-to-go-to-upper-mustang-trek"><span class="blog-sidebar-toc-num" aria-hidden="true">5.</span><span class="blog-sidebar-toc-text">How to buy Permits to go to Upper Mustang Trek</span></a></li>
+                <li class="blog-sidebar-toc-h2"><a href="#sec-6-festival-of-upper-mustang"><span class="blog-sidebar-toc-num" aria-hidden="true">6.</span><span class="blog-sidebar-toc-text">Festival of Upper Mustang</span></a></li>
               </ul>
-            </div>
+            </details>
 
-            <div class="blog-sidebar-card blog-sidebar-card--tint">
-              <h2 class="blog-sidebar-heading">Plan Your Trip With Local Experts</h2>
-              <p style="font-size: 0.92rem; line-height: 1.6; color: #444746; margin-bottom: 16px;">
-                Speak directly with our licensed Kathmandu trekking guides for custom itineraries, permits, and live trail advice.
-              </p>
-              <button type="button" class="btn btn-primary open-inquiry-btn" data-trek-title="All about Upper Mustang Trek" style="width: 100%; justify-content: center; margin-bottom: 10px;">
-                Plan Your Trek ↗
-              </button>
-              <a href="https://wa.me/9779851023285" target="_blank" rel="noopener noreferrer" class="btn" style="width: 100%; justify-content: center; background: #25D366; color: #FFFFFF; border-radius: 8px; padding: 11px 16px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-
-            <div class="blog-sidebar-card">
-              <h2 class="blog-sidebar-heading">Explore More</h2>
-              <ul class="guide-sidebar-links">
-                <li><a href="../../blog/">All Blog Articles →</a></li>
-                <li><a href="../../nepal-trekking-packages/">All Trekking Packages →</a></li>
-                <li><a href="../../nepal-tour-packages/">Nepal Tour Packages →</a></li>
-                <li><a href="../../nepal-travel-guide/">Nepal Travel Guide →</a></li>
-              </ul>
+            <div class="blog-sidebar-card blog-sidebar-card--cta">
+              <div class="blog-sidebar-cta-inner">
+                <span class="blog-sidebar-cta-eyebrow">
+                  <span class="blog-sidebar-cta-dot" aria-hidden="true"></span>
+                  <span>Kathmandu Direct &bull; Est. 2014</span>
+                </span>
+                <h2 class="blog-sidebar-cta-title">Plan Your Trip With Local Experts</h2>
+                <p class="blog-sidebar-cta-desc">
+                  Speak directly with our licensed Kathmandu trekking guides for custom itineraries, permits, and live trail advice.
+                </p>
+                <ul class="blog-sidebar-cta-points" aria-label="Local guide assurances">
+                  <li>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>TAAN &amp; NTB Licensed Local Guides</span>
+                  </li>
+                  <li>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Custom Permits, Logistics &amp; Support</span>
+                  </li>
+                </ul>
+                <div class="blog-sidebar-cta-actions">
+                  <button type="button" class="blog-sidebar-cta-primary open-inquiry-btn" data-trek-title="All about Upper Mustang Trek">
+                    <span>Plan Your Trek</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </button>
+                  <a href="https://wa.me/9779851023285" target="_blank" rel="noopener noreferrer" class="blog-sidebar-cta-whatsapp">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </aside>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Articles Section -->
+    <section class="related-articles-section" aria-labelledby="related-articles-heading">
+      <div class="container">
+        <div class="yml-header">
+          <span class="yml-pill-tag">KEEP READING</span>
+          <div class="yml-title-row">
+            <span class="yml-accent-bar" aria-hidden="true"></span>
+            <h2 id="related-articles-heading" class="yml-title">Related Articles</h2>
+          </div>
+          <p class="yml-subtitle">Explore more field guides, route breakdowns, and practical Nepal trekking advice from our local mountain team.</p>
+        </div>
+        <div class="yml-cards-grid related-articles-grid">
+          <a href="../../blog/nepal-scraps-the-500-flat-fee-for-upper-mustang-trekking-permit/" class="blog-card" style="text-decoration:none;">
+            <div class="blog-card-media">
+              <img src="../../thumb/buddhist-stupa-in-mustang.jpg" alt="Nepal Scraps the $500 Flat Fee for Upper Mustang Trekking Permit" class="blog-card-img" loading="lazy">
+              <span class="blog-card-badge badge-route">Travel Information</span>
+              <span class="blog-card-readtime">3 MIN READ</span>
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span>November 22, 2025</span>
+                <span>&bull;</span>
+                <span>Travel Information</span>
+              </div>
+              <h3 class="blog-card-title">Nepal Scraps the $500 Flat Fee for Upper Mustang Trekking Permit</h3>
+              <p class="blog-card-excerpt">The Government of Nepal has officially announced the removal of the USD 500 flat fee for the Upper Mustang Restricted Area Permit (RAP), replacing it with a more flexible and...</p>
+              <div class="blog-card-footer">
+                <div class="blog-card-author">
+                  <img src="../../images/dil-gurung.jpg" alt="Dil Gurung" class="blog-card-author-avatar" loading="lazy">
+                  <div>
+                    <div class="blog-card-author-name">Dil Gurung</div>
+                    <div class="blog-card-author-role">Founder &amp; Managing Director</div>
+                  </div>
+                </div>
+                <span class="blog-card-btn"><span>Read Article</span> →</span>
+              </div>
+            </div>
+          </a>
+          <a href="../../blog/upper-mustang-tiji-festival-2027/" class="blog-card" style="text-decoration:none;">
+            <div class="blog-card-media">
+              <img src="../../thumb/tiji%20mustang-1.jpg" alt="Upper Mustang Tiji Festival Trek 2027: Dates, Cost, and Everything You Need to Know" class="blog-card-img" loading="lazy">
+              <span class="blog-card-badge badge-route">Travel Information</span>
+              <span class="blog-card-readtime">18 MIN READ</span>
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span>December 01, 2025</span>
+                <span>&bull;</span>
+                <span>Travel Information</span>
+              </div>
+              <h3 class="blog-card-title">Upper Mustang Tiji Festival Trek 2027: Dates, Cost, and Everything You Need to Know</h3>
+              <p class="blog-card-excerpt">Every spring, a hidden desert kingdom in the rain shadow of the Himalayas comes alive with the sound of long horns, cymbals, and drums. Masked monks spin through the dusty...</p>
+              <div class="blog-card-footer">
+                <div class="blog-card-author">
+                  <img src="../../images/team/maya-gurung.jpg" alt="Maya Gurung" class="blog-card-author-avatar" loading="lazy">
+                  <div>
+                    <div class="blog-card-author-name">Maya Gurung</div>
+                    <div class="blog-card-author-role">Custom Trip &amp; Cultural Specialist</div>
+                  </div>
+                </div>
+                <span class="blog-card-btn"><span>Read Article</span> →</span>
+              </div>
+            </div>
+          </a>
+          <a href="../../blog/shinta-mani-mustang-luxury-hotels/" class="blog-card" style="text-decoration:none;">
+            <div class="blog-card-media">
+              <img src="../../thumb/shinta-mani-mustang-luxury-hotel.jpg" alt="Shinta Mani Mustang Luxury Hotels" class="blog-card-img" loading="lazy">
+              <span class="blog-card-badge badge-route">Hotel in Nepal</span>
+              <span class="blog-card-readtime">2 MIN READ</span>
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span>July 28, 2026</span>
+                <span>&bull;</span>
+                <span>Hotel in Nepal</span>
+              </div>
+              <h3 class="blog-card-title">Shinta Mani Mustang Luxury Hotels</h3>
+              <p class="blog-card-excerpt">Nepal has recived another remarkable milestone in the global tourism industry as Shinta Mani Mustang has been recognized as the World's No. 1 Luxury Hotel in Robb Report's "50...</p>
+              <div class="blog-card-footer">
+                <div class="blog-card-author">
+                  <img src="../../images/team/maya-gurung.jpg" alt="Maya Gurung" class="blog-card-author-avatar" loading="lazy">
+                  <div>
+                    <div class="blog-card-author-name">Maya Gurung</div>
+                    <div class="blog-card-author-role">Custom Trip &amp; Cultural Specialist</div>
+                  </div>
+                </div>
+                <span class="blog-card-btn"><span>Read Article</span> →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="related-articles-actions">
+          <a href="../../blog/" class="btn btn-primary related-articles-all-btn">Browse All 35 Articles →</a>
         </div>
       </div>
     </section>
@@ -866,5 +964,6 @@
   <script type="module" src="../../js/inquiry-modal.js"></script>
   <script type="module" src="../../js/header-scroll.js"></script>
   <script type="module" src="../../js/mega-menu.js"></script>
+  <script type="module" src="../../js/blog-toc-spy.js"></script>
 </body>
 </html>
