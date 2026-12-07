@@ -328,13 +328,23 @@ function buildSplitHeroParts(meta, rootPrefix) {
 
   const imgSrc = `${rootPrefix}${encodeAssetPath(hero.image || meta.featuredImage)}`;
 
-  const leadBlock = hero.lead
+  const leadParagraphs = hero.lead
     ? String(hero.lead)
         .split(/\n{2,}/)
         .map(p => p.trim())
         .filter(Boolean)
-        .map(p => `<p class="blog-post-hero-lead">${escapeHtmlText(p)}</p>`)
-        .join('\n            ')
+    : [];
+
+  const leadBlock = leadParagraphs.length > 0
+    ? `<div class="blog-hero-lead-wrap">
+              <div class="blog-hero-lead-content">
+                ${leadParagraphs.map(p => `<p class="blog-post-hero-lead">${escapeHtmlText(p)}</p>`).join('\n                ')}
+              </div>
+              <button type="button" class="blog-lead-see-more-btn" aria-expanded="false">
+                <span class="blog-lead-see-more-label">See more</span>
+                <svg class="blog-lead-see-more-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 10 4 4 4-4"/></svg>
+              </button>
+            </div>`
     : '';
 
   const dimAttrs =
@@ -342,27 +352,13 @@ function buildSplitHeroParts(meta, rootPrefix) {
       ? ` width="${hero.imageWidth}" height="${hero.imageHeight}"`
       : '';
 
-  const captionBadge = hero.imageBadge
-    ? `<span class="blog-hero-media-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>${escapeHtmlText(hero.imageBadge)}</span></span>`
+  const posStyle = hero.imagePosition
+    ? ` style="object-position: ${escapeHtmlAttr(hero.imagePosition)};"`
     : '';
-
-  const captionLoc = hero.imageCaption
-    ? `<span class="blog-hero-media-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtmlText(hero.imageCaption)}</span></span>`
-    : '';
-
-  const captionHtml =
-    captionLoc || captionBadge
-      ? `<figcaption class="blog-hero-media-caption">
-                  ${captionLoc}
-                  ${captionBadge}
-                </figcaption>`
-      : '';
 
   const mediaColumn = `<aside class="blog-hero-aside" aria-label="Destination highlight">
             <figure class="blog-hero-media-card">
-              <img src="${imgSrc}" alt="" aria-hidden="true" class="blog-hero-media-backdrop"${dimAttrs} decoding="async">
-              <img src="${imgSrc}" alt="${escapeHtmlAttr(hero.imageAlt || meta.featuredImageAlt || meta.title)}" class="blog-hero-media-img"${dimAttrs} fetchpriority="high" decoding="async">
-              ${captionHtml}
+              <img src="${imgSrc}" alt="${escapeHtmlAttr(hero.imageAlt || meta.featuredImageAlt || meta.title)}" class="blog-hero-media-img"${dimAttrs}${posStyle} fetchpriority="high" decoding="async">
             </figure>
           </aside>`;
 

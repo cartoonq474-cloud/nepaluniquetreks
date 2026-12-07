@@ -95,7 +95,7 @@ export function renderSiteFooter(rootPrefix = '') {
       <div class="container footer-editorial-grid">
         <div class="footer-brand-col">
           <a class="footer-brand-logo-link" href="${p}index.html" aria-label="Nepal Unique Treks Home">
-            <img class="footer-brand-logo" src="${p}images/logo-white.png" alt="Nepal Unique Treks &amp; Expeditions Logo" width="160" height="105" loading="lazy">
+            <img class="footer-brand-logo" src="${p}images/logo.png" alt="Nepal Unique Treks &amp; Expeditions Logo" width="122" height="80" loading="lazy">
           </a>
           <p class="footer-brand-desc">Authentic, safety-first Himalayan trekking and cultural journeys operated directly from Kathmandu since 2014.</p>
           <ul class="footer-contact-stack">

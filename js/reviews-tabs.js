@@ -181,27 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const resourceData = {
     videos: [
       {
-        id: "AqQDNjisk8E",
-        title: "Kathmandu Valley Day Tour | Explore UNESCO World Heritage Sites in Nepal",
-        duration: "2:58",
-        img: "https://i.ytimg.com/vi/AqQDNjisk8E/hqdefault.jpg",
-        url: "https://www.youtube.com/watch?v=AqQDNjisk8E"
-      },
-      {
-        id: "Jbv_TNYCvdM",
-        title: "Ghorepani Ghandruk Jeep Tour",
-        duration: "4:17",
-        img: "https://i.ytimg.com/vi/Jbv_TNYCvdM/hqdefault.jpg",
-        url: "https://www.youtube.com/watch?v=Jbv_TNYCvdM"
-      },
-      {
-        id: "EPbjfpzW2HI",
-        title: "Lukla Airport, Nepal, The Gateway to Everest Base Camp & Ultimate Trekking Adventure in the Himalaya",
-        duration: "1:31",
-        img: "https://i.ytimg.com/vi/EPbjfpzW2HI/hqdefault.jpg",
-        url: "https://www.youtube.com/watch?v=EPbjfpzW2HI"
-      },
-      {
         id: "41yi1FgFRtY",
         title: "Everest Base Camp Helicopter Tour with Kalapatthar Landing",
         duration: "1:20",
