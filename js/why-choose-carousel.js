@@ -1,6 +1,6 @@
 /**
  * Why Choose Nepal Unique Treks — Carousel Controller
- * Displays 4 cards on desktop, 2 on tablet, and 1–1.2 on mobile in a single scrollable row.
+ * Displays 4 cards on desktop and 2 cards on tablet and mobile in a single scrollable row.
  * Handles prev/next arrow clicks, disabled states, mobile pagination dots, and keyboard navigation.
  */
 function initWhyChooseCarousel() {

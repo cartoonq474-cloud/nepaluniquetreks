@@ -115,51 +115,87 @@ export function renderSiteFooter(rootPrefix = '') {
         </div>
 
         <nav class="footer-links-col" aria-label="Explore Regions">
-          <h3 class="footer-col-heading">Explore Regions</h3>
-          <ul class="footer-links-menu">
-            <li><a href="${p}everest-region-treks/"><span>Everest Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}annapurna-region-treks/"><span>Annapurna Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}langtang-region-treks/"><span>Langtang Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}manaslu-region-treks/"><span>Manaslu Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}mustang-region-treks/"><span>Upper Mustang</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}nepal-trekking-packages/"><span>All Trekking Packages</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-          </ul>
+          <h3 class="footer-col-heading">
+            <button type="button" class="footer-col-toggle" aria-expanded="false" aria-controls="footer-menu-regions">
+              <span>Explore Regions</span>
+              <span class="footer-col-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="footer-links-panel" id="footer-menu-regions">
+            <ul class="footer-links-menu">
+              <li><a href="${p}everest-region-treks/"><span>Everest Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}annapurna-region-treks/"><span>Annapurna Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}langtang-region-treks/"><span>Langtang Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}manaslu-region-treks/"><span>Manaslu Region</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}mustang-region-treks/"><span>Upper Mustang</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}nepal-trekking-packages/"><span>All Trekking Packages</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+            </ul>
+          </div>
         </nav>
 
         <nav class="footer-links-col" aria-label="Popular Treks">
-          <h3 class="footer-col-heading">Popular Treks</h3>
-          <ul class="footer-links-menu">
-            <li><a href="${p}trek/everest-base-camp-trek/"><span>Everest Base Camp Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}trek/annapurna-circuit-trek/"><span>Annapurna Circuit Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}trek/annapurna-base-camp-trek/"><span>Annapurna Base Camp</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}trek/langtang-valley-trek/"><span>Langtang Valley Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}trek/manaslu-circuit-trek/"><span>Manaslu Circuit Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}peak-climbing-nepal/"><span>Peak Climbing Nepal</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-          </ul>
+          <h3 class="footer-col-heading">
+            <button type="button" class="footer-col-toggle" aria-expanded="false" aria-controls="footer-menu-treks">
+              <span>Popular Treks</span>
+              <span class="footer-col-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="footer-links-panel" id="footer-menu-treks">
+            <ul class="footer-links-menu">
+              <li><a href="${p}trek/everest-base-camp-trek/"><span>Everest Base Camp Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}trek/annapurna-circuit-trek/"><span>Annapurna Circuit Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}trek/annapurna-base-camp-trek/"><span>Annapurna Base Camp</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}trek/langtang-valley-trek/"><span>Langtang Valley Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}trek/manaslu-circuit-trek/"><span>Manaslu Circuit Trek</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}peak-climbing-nepal/"><span>Peak Climbing Nepal</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+            </ul>
+          </div>
         </nav>
 
         <nav class="footer-links-col" aria-label="Plan Your Trip">
-          <h3 class="footer-col-heading">Plan Your Trip</h3>
-          <ul class="footer-links-menu">
-            <li><a href="${p}nepal-travel-guide/"><span>Travel Guide &amp; Permits</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}nepal-visa/"><span>Nepal Visa Guide</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}travel-insurance/"><span>Travel Insurance</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}equipment-checklist/"><span>Equipment Checklist</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}recommended-medical-kit/"><span>Health &amp; Medical Kit</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}custom-plan.html"><span>Custom Trip Planner</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-          </ul>
+          <h3 class="footer-col-heading">
+            <button type="button" class="footer-col-toggle" aria-expanded="false" aria-controls="footer-menu-plan">
+              <span>Plan Your Trip</span>
+              <span class="footer-col-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="footer-links-panel" id="footer-menu-plan">
+            <ul class="footer-links-menu">
+              <li><a href="${p}nepal-travel-guide/"><span>Travel Guide &amp; Permits</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}nepal-visa/"><span>Nepal Visa Guide</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}travel-insurance/"><span>Travel Insurance</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}equipment-checklist/"><span>Equipment Checklist</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}recommended-medical-kit/"><span>Health &amp; Medical Kit</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}custom-plan.html"><span>Custom Trip Planner</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+            </ul>
+          </div>
         </nav>
 
         <nav class="footer-links-col" aria-label="Our Company">
-          <h3 class="footer-col-heading">Our Company</h3>
-          <ul class="footer-links-menu">
-            <li><a href="${p}about.html"><span>About Us</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}team.html"><span>Meet Our Team</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}reviews.html"><span>Guest Reviews</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}blogs.html"><span>Travel Blog</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}careers.html"><span>Careers</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-            <li><a href="${p}contact.html"><span>Contact Office</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
-          </ul>
+          <h3 class="footer-col-heading">
+            <button type="button" class="footer-col-toggle" aria-expanded="false" aria-controls="footer-menu-company">
+              <span>Our Company</span>
+              <span class="footer-col-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="footer-links-panel" id="footer-menu-company">
+            <ul class="footer-links-menu">
+              <li><a href="${p}about.html"><span>About Us</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}team.html"><span>Meet Our Team</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}reviews.html"><span>Guest Reviews</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}blogs.html"><span>Travel Blog</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}careers.html"><span>Careers</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}contact.html"><span>Contact Office</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+            </ul>
+          </div>
         </nav>
       </div>
     </div>
@@ -259,6 +295,7 @@ export function renderSiteFooter(rootPrefix = '') {
           </div>
           <button type="button" class="footer-back-to-top" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+            <span class="footer-back-to-top-label">Top</span>
           </button>
         </div>
       </div>

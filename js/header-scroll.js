@@ -212,3 +212,42 @@
     });
   }
 })();
+
+// 3. Mobile Footer Navigation Accordions
+(function () {
+  function initFooterAccordions() {
+    const footer = document.getElementById('site-footer');
+    if (!footer) return;
+
+    const cols = footer.querySelectorAll('.footer-links-col');
+    if (!cols.length) return;
+
+    cols.forEach(col => {
+      const toggle = col.querySelector('.footer-col-toggle');
+      if (!toggle) return;
+
+      toggle.addEventListener('click', () => {
+        if (window.innerWidth > 768) return;
+        const willOpen = !col.classList.contains('is-open');
+        col.classList.toggle('is-open', willOpen);
+        toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        cols.forEach(col => {
+          col.classList.remove('is-open');
+          const toggle = col.querySelector('.footer-col-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFooterAccordions);
+  } else {
+    initFooterAccordions();
+  }
+})();
