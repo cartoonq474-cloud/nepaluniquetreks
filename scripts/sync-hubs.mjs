@@ -508,6 +508,33 @@ for (const [rel, slugList] of Object.entries(HUB_SLUGS)) {
   })).join('\n\n') + '\n          </div>';
   html = html.slice(0, tgStart) + tgSlice + html.slice(tgEnd);
 
+  // Update static fallback cards in #act-packages-grid to match js/activity-packages.js
+  {
+    const actIdx = html.indexOf('id="act-packages-grid"');
+    if (actIdx !== -1) {
+      const actStart = html.lastIndexOf('<div', actIdx);
+      const actEnd = findBalancedEnd(html, actStart, 'div');
+      const actOpenEnd = html.indexOf('>', actStart) + 1;
+      const fallbackAct = [
+        { title: 'Everest Base Camp Trek', days: 15, price: 1395, reviews: 142, slug: 'everest-base-camp-trek', image: 'images/treks/everest-base-camp/everest-base-camp-trekkers-team-circle-02.jpg' },
+        { title: 'Annapurna Circuit Trek', days: 14, price: 1295, reviews: 118, slug: 'annapurna-circuit-trek', image: 'images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg' },
+        { title: 'Manaslu Circuit Trek', days: 15, price: 1050, reviews: 64, slug: 'manaslu-circuit-trek', image: 'images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg' }
+      ];
+      const actHtml = fallbackAct.map(a => renderPhotoPackageCard({
+        cardClasses: 'act-package-card pkg-photo-card',
+        image: a.image,
+        alt: a.title,
+        duration: a.days,
+        title: a.title,
+        href: `trek/${a.slug}/`,
+        reviews: a.reviews,
+        price: a.price,
+        indent: '              '
+      })).join('\n\n');
+      html = html.slice(0, actOpenEnd) + '\n' + actHtml + '\n            </div>' + html.slice(actEnd);
+    }
+  }
+
   fs.writeFileSync(full, html, 'utf8');
   console.log('SYNCED index.html carousels & fallback cards');
 }
