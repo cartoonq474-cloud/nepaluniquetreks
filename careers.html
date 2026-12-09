@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="index.css?v=85">
+  <link rel="stylesheet" href="index.css?v=121">
 
   <!-- Structured Data: JobPosting & Breadcrumb Schema -->
   <script type="application/ld+json">
@@ -1416,68 +1416,50 @@
     </section>
 
     <!-- Applicant FAQ Accordion -->
-    <section class="section-padding" style="background: #FFFFFF;">
+    <section id="faq" class="faq-reference-section" aria-labelledby="careers-faq-title">
       <div class="container">
-        <div class="text-center" style="margin-bottom: 40px;">
-          <span class="badge badge-alpine" style="margin-bottom: 10px; display: inline-block;">Applicant Information</span>
-          <h2 style="font-size: 2.35rem; color: #1F6B93; letter-spacing: -0.02em;">Frequently Asked Hiring Questions</h2>
-          <p style="color: #626563; max-width: 680px; margin: 10px auto 0 auto; font-size: 1.02rem;">
-            Everything you need to know about joining Nepal Unique Treks as a guide, coordinator, or creative.
-          </p>
-        </div>
+        <header class="faq-reference-heading">
+          <h2 id="careers-faq-title">Frequently Asked <span>Hiring Questions</span></h2>
+          <p>Everything you need to know about joining Nepal Unique Treks as a guide, coordinator, or creative.</p>
+        </header>
 
-        <div class="region-faq-list" style="max-width: 880px; margin: 0 auto;">
-          
-          <div class="faq-accordion-item open active">
-            <button class="faq-accordion-header">
-              <span>What qualifications are required to become a Lead Trekking Guide?</span>
-              <span>▾</span>
-            </button>
-            <div class="faq-accordion-body">
-              Lead guides must hold an official Nepal Government Trekking Guide License issued by the Nepal Academy of Tourism and Hotel Management (NATHM) or TAAN, have a minimum of 3 years of verified high-altitude expedition experience across 5,000m+ passes, and hold a valid Wilderness First Responder (WFR) or Advanced First Aid certificate.
-            </div>
+        <div class="faq-reference-frame">
+          <div class="faq-reference-list">
+            <details class="faq-reference-item" open>
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>What qualifications are required to become a Lead Trekking Guide?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Lead guides must hold an official Nepal Government Trekking Guide License issued by the Nepal Academy of Tourism and Hotel Management (NATHM) or TAAN, have a minimum of 3 years of verified high-altitude expedition experience across 5,000m+ passes, and hold a valid Wilderness First Responder (WFR) or Advanced First Aid certificate.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>How does Nepal Unique Treks protect porters and trail crew?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>We strictly enforce a maximum 20kg load limit checked on digital luggage scales before departing Lukla, Pokhara, or trailhead hubs. Every porter is supplied with alpine down clothing, warm technical boots, and sunglasses, covered under high-altitude medical and helicopter evacuation insurance, and guaranteed warm lodge sleeping berths and meals.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>Do you accept spontaneous applications for unlisted roles?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Yes! If you are a licensed mountain guide, expedition cook, wilderness photographer, drone videographer, or language specialist interested in working with us, click "General Application" and submit your credentials. We review unlisted applications weekly.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>How does the company handle off-season monsoon &amp; winter months?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>During monsoon (July–August) and mid-winter (January), we offer company-sponsored training workshops, equipment overhaul stipends, and active rain-shadow guiding opportunities in the arid northern regions of Upper Mustang and Dolpo where trekking remains dry and active.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>What is the application review and hiring timeline?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Our expedition recruitment team reviews submissions within 3 to 5 business days. Shortlisted candidates are invited for an interview at our Thamel headquarters or via WhatsApp video call, followed by a field safety assessment and a paid trail induction.</p>
+              </div>
+            </details>
           </div>
-
-          <div class="faq-accordion-item">
-            <button class="faq-accordion-header">
-              <span>How does Nepal Unique Treks protect porters and trail crew?</span>
-              <span>▾</span>
-            </button>
-            <div class="faq-accordion-body">
-              We strictly enforce a maximum 20kg load limit checked on digital luggage scales before departing Lukla, Pokhara, or trailhead hubs. Every porter is supplied with alpine down clothing, warm technical boots, and sunglasses, covered under high-altitude medical and helicopter evacuation insurance, and guaranteed warm lodge sleeping berths and meals.
-            </div>
-          </div>
-
-          <div class="faq-accordion-item">
-            <button class="faq-accordion-header">
-              <span>Do you accept spontaneous applications for unlisted roles?</span>
-              <span>▾</span>
-            </button>
-            <div class="faq-accordion-body">
-              Yes! If you are a licensed mountain guide, expedition cook, wilderness photographer, drone videographer, or language specialist interested in working with us, click "General Application" and submit your credentials. We review unlisted applications weekly.
-            </div>
-          </div>
-
-          <div class="faq-accordion-item">
-            <button class="faq-accordion-header">
-              <span>How does the company handle off-season monsoon & winter months?</span>
-              <span>▾</span>
-            </button>
-            <div class="faq-accordion-body">
-              During monsoon (July–August) and mid-winter (January), we offer company-sponsored training workshops, equipment overhaul stipends, and active rain-shadow guiding opportunities in the arid northern regions of Upper Mustang and Dolpo where trekking remains dry and active.
-            </div>
-          </div>
-
-          <div class="faq-accordion-item">
-            <button class="faq-accordion-header">
-              <span>What is the application review and hiring timeline?</span>
-              <span>▾</span>
-            </button>
-            <div class="faq-accordion-body">
-              Our expedition recruitment team reviews submissions within 3 to 5 business days. Shortlisted candidates are invited for an interview at our Thamel headquarters or via WhatsApp video call, followed by a field safety assessment and a paid trail induction.
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -1855,5 +1837,6 @@
   <script src="js/header-scroll.js"></script>
   <script src="js/mega-menu.js"></script>
   <script src="js/careers.js"></script>
+  <script type="module" src="js/home-faq.js"></script>
 </body>
 </html>

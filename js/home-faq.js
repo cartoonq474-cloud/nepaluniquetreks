@@ -1,8 +1,8 @@
-const faqSection = document.querySelector(".faq-reference-section");
-
-if (faqSection) {
+document.querySelectorAll(".faq-reference-section").forEach((faqSection) => {
   const tabs = Array.from(faqSection.querySelectorAll(".faq-reference-tab"));
   const panels = Array.from(faqSection.querySelectorAll(".faq-reference-panel"));
+  const items = Array.from(faqSection.querySelectorAll(".faq-reference-item"));
+  const isFilterMode = tabs.length > 0 && tabs.some((tab) => tab.hasAttribute("data-faq-filter"));
 
   const activateTab = (selectedTab, moveFocus = false) => {
     tabs.forEach((tab) => {
@@ -12,11 +12,28 @@ if (faqSection) {
       tab.tabIndex = isSelected ? 0 : -1;
     });
 
-    panels.forEach((panel) => {
-      const isSelected = panel.id === selectedTab.getAttribute("aria-controls");
-      panel.hidden = !isSelected;
-      panel.classList.toggle("active", isSelected);
-    });
+    if (isFilterMode) {
+      const filter = selectedTab.getAttribute("data-faq-filter") || "all";
+      let openedFirst = false;
+
+      items.forEach((item) => {
+        const categories = (item.getAttribute("data-faq-cat") || "").split(/\s+/).filter(Boolean);
+        const matches = filter === "all" || categories.includes(filter);
+        item.hidden = !matches;
+        if (matches && !openedFirst) {
+          item.open = true;
+          openedFirst = true;
+        } else {
+          item.open = false;
+        }
+      });
+    } else {
+      panels.forEach((panel) => {
+        const isSelected = panel.id === selectedTab.getAttribute("aria-controls");
+        panel.hidden = !isSelected;
+        panel.classList.toggle("active", isSelected);
+      });
+    }
 
     if (moveFocus) selectedTab.focus();
   };
@@ -36,7 +53,7 @@ if (faqSection) {
     });
   });
 
-  faqSection.querySelectorAll(".faq-reference-item").forEach((item) => {
+  items.forEach((item) => {
     item.addEventListener("toggle", () => {
       if (!item.open) return;
 
@@ -47,4 +64,4 @@ if (faqSection) {
         });
     });
   });
-}
+});

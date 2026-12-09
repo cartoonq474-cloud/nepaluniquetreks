@@ -30,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="../index.css?v=92">
+  <link rel="stylesheet" href="../index.css?v=121">
 
   <!-- Schema.org JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -1123,49 +1123,99 @@
     /* ==================== Trust Pillars Section ==================== */
     .why-book-section {
       background: #FFFFFF;
-      padding: 70px 0;
+      padding: 72px 0;
       border-top: 1px solid var(--cat-border-color);
       border-bottom: 1px solid var(--cat-border-color);
     }
-    .why-book-grid {
+    .why-book-section .why-book-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
       margin-top: 40px;
+      align-items: stretch;
     }
-    .why-book-card {
+    .why-book-section .why-book-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0;
       background: var(--cat-bg-tint);
       border: 1px solid var(--cat-border-soft);
+      border-top: 3px solid var(--cat-brand-green);
       border-radius: 18px;
-      padding: 26px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      padding: 24px 22px 22px;
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
     }
-    .why-book-card:hover {
+    .why-book-section .why-book-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(16, 39, 31, 0.08);
+      border-color: var(--cat-brand-green);
+      box-shadow: 0 14px 30px rgba(16, 39, 31, 0.08);
       background: #FFFFFF;
     }
     .why-card-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      align-self: center;
+      border-radius: 13px;
       background: rgba(34, 132, 95, 0.12);
+      border: 1px solid rgba(34, 132, 95, 0.16);
       color: var(--cat-brand-green);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin: 0 auto 18px auto;
     }
     .why-card-title {
-      font-size: 1.18rem;
-      font-weight: 700;
+      font-family: var(--font-heading);
+      font-size: 1.14rem;
+      font-weight: 800;
+      line-height: 1.3;
       color: var(--cat-brand-dark);
-      margin-bottom: 10px;
+      margin: 0 0 10px 0;
     }
     .why-card-desc {
       font-size: 0.9rem;
       color: var(--cat-text-muted);
-      line-height: 1.6;
+      line-height: 1.58;
+      margin: 0 0 18px 0;
+    }
+    .why-card-points {
+      list-style: none;
+      width: 100%;
+      margin: auto 0 0 0;
+      padding: 14px 0 0 0;
+      border-top: 1px solid var(--cat-border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 8px;
+    }
+    .why-card-points li {
+      position: relative;
+      padding-left: 20px;
+      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--cat-text-main);
+    }
+    .why-card-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(34, 132, 95, 0.14);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2322845F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3 4.8 8.6 9.5 3.6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 9px 9px;
     }
 
     /* ==================== Seasonal Guide Section ==================== */
@@ -1355,8 +1405,8 @@
       .regional-showcase-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .why-book-grid, .seasons-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .why-book-section .why-book-grid, .seasons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1382,7 +1432,7 @@
       .regional-showcase-grid {
         grid-template-columns: 1fr;
       }
-      .why-book-grid, .seasons-grid {
+      .why-book-section .why-book-grid, .seasons-grid {
         grid-template-columns: 1fr;
       }
       .card-img-wrapper {
@@ -4324,37 +4374,57 @@
         </div>
 
         <div class="why-book-grid">
-          
+
           <div class="why-book-card">
             <div class="why-card-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <h3 class="why-card-title">100% Native Sherpa Guides</h3>
-            <p class="why-card-desc">Led by government-certified local Sherpa guides born and raised in high Himalayan valleys, with deep cultural and trail knowledge.</p>
+            <p class="why-card-desc">Led by government-certified local Sherpa guides born and raised in Nepal's high Himalayan valleys.</p>
+            <ul class="why-card-points">
+              <li>Government-licensed mountain leaders</li>
+              <li>Deep cultural &amp; high-altitude trail knowledge</li>
+              <li>Direct, attentive care on every route</li>
+            </ul>
           </div>
 
           <div class="why-book-card">
             <div class="why-card-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
-            <h3 class="why-card-title">Altitude Safety & Oximetry</h3>
-            <p class="why-card-desc">Daily pulse oximeter monitoring, Gamow bag awareness, comprehensive medical kits, and 24/7 direct helicopter evacuation standby.</p>
+            <h3 class="why-card-title">Altitude Safety &amp; Oximetry</h3>
+            <p class="why-card-desc">Proactive mountain health monitoring and rapid emergency coordination throughout your trek.</p>
+            <ul class="why-card-points">
+              <li>Daily pulse oximeter saturation checks</li>
+              <li>Medical kits &amp; Gamow bag awareness</li>
+              <li>24/7 direct helicopter rescue standby</li>
+            </ul>
           </div>
 
           <div class="why-book-card">
             <div class="why-card-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
             <h3 class="why-card-title">Ethical Porter Treatment</h3>
-            <p class="why-card-desc">Strictly adhering to IPPG porter welfare standards with fair living wages, warm alpine gear, full medical insurance, and 20kg load limits.</p>
+            <p class="why-card-desc">Strictly adhering to international IPPG porter welfare standards across every expedition crew.</p>
+            <ul class="why-card-points">
+              <li>Fair living wages &amp; full medical insurance</li>
+              <li>Warm alpine clothing &amp; proper shelter</li>
+              <li>Strict 20kg maximum load limits</li>
+            </ul>
           </div>
 
           <div class="why-book-card">
             <div class="why-card-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             </div>
             <h3 class="why-card-title">All-Inclusive Transparent Pricing</h3>
-            <p class="why-card-desc">All permits, conservation fees, teahouse accommodation, 3 daily meals, and ground transportation included with zero hidden surprises.</p>
+            <p class="why-card-desc">Every core mountain logistic is bundled clearly upfront with zero hidden trail surprises.</p>
+            <ul class="why-card-points">
+              <li>All trekking permits &amp; conservation fees</li>
+              <li>Teahouse lodging &amp; 3 daily meals</li>
+              <li>Ground transportation included upfront</li>
+            </ul>
           </div>
 
         </div>
@@ -4405,94 +4475,57 @@
     </section>
 
     <!-- Interactive FAQ Section -->
-    <section class="catalog-faq-section" id="faq">
+    <section id="faq" class="faq-reference-section" aria-labelledby="trekking-faq-title">
       <div class="container">
-        <div class="showcase-header">
-          <span class="pill pill-alpine">HIMALAYAN KNOWLEDGE BASE</span>
-          <h2>Frequently Asked Questions</h2>
+        <header class="faq-reference-heading">
+          <h2 id="trekking-faq-title">Frequently Asked <span>Questions</span></h2>
           <p>Everything you need to know about choosing, booking, and preparing for your Nepal trek.</p>
-        </div>
+        </header>
 
-        <div class="faq-container">
-          
-          <!-- FAQ 1 -->
-          <div class="faq-accordion-item active">
-            <button type="button" class="faq-trigger" aria-expanded="true">
-              <span>What is the best Nepal trekking package for beginners?</span>
-              <span class="faq-chevron">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </button>
-            <div class="faq-panel">
-              <p>For first-time trekkers or travelers seeking gentle mountain adventures, Ghorepani Poon Hill (5 Days), Mardi Himal Ridge Trek (6 Days), and Langtang Valley Trek (8 Days) are ideal. They offer stunning mountain vistas, comfortable teahouses, well-graded stone trails, and safe maximum elevations below 4,500m.</p>
-            </div>
+        <div class="faq-reference-frame">
+          <div class="faq-reference-list">
+            <details class="faq-reference-item" open>
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>What is the best Nepal trekking package for beginners?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>For first-time trekkers or travelers seeking gentle mountain adventures, Ghorepani Poon Hill (5 Days), Mardi Himal Ridge Trek (6 Days), and Langtang Valley Trek (8 Days) are ideal. They offer stunning mountain vistas, comfortable teahouses, well-graded stone trails, and safe maximum elevations below 4,500m.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>When is the best season to trek in Nepal?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>The two primary trekking seasons in Nepal are Autumn (September to November) with crystal clear skies and stable temperatures, and Spring (March to May) known for blooming rhododendron forests and warm hiking weather. Trans-Himalayan rain-shadow regions like Upper Mustang and Dolpo are also fantastic during summer/monsoon (June to August).</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>What is typically included in Nepal Unique Treks package prices?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>All our packages include government-licensed Sherpa guide leadership, ethical porter service (1 porter per 2 trekkers, 20kg weight limit), all mandatory national park and TIMS permits, comfortable teahouse accommodation throughout the route, 3 wholesome daily meals with hot drinks, airport transfers, and first-aid medical support including daily pulse oximetry monitoring.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>How physically fit do I need to be for high-altitude treks?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>For challenging routes like Everest Base Camp, Annapurna Circuit, or Manaslu Circuit, you should be comfortable hiking 5 to 7 hours daily with a daypack. Regular cardiovascular exercise (running, swimming, stair climbing) 6-8 weeks prior to departure ensures optimal stamina and acclimatization.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>Are national park permits and restricted area permits included?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Yes, 100%. All required permits—such as Sagarmatha National Park, Annapurna Conservation Area Project (ACAP), Manaslu Restricted Area Permit (RAP), Upper Mustang Special Permit, and TIMS cards—are fully handled and included in your package with zero hidden charges.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>Can any of these 91 trekking packages be customized?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Absolutely. Every itinerary can be customized for private departures, additional rest/acclimatization days, luxury lodge upgrades, side-excursions, or helicopter return transfers. Contact our team to tailor an expedition to your exact preferences.</p>
+              </div>
+            </details>
           </div>
-
-          <!-- FAQ 2 -->
-          <div class="faq-accordion-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>When is the best season to trek in Nepal?</span>
-              <span class="faq-chevron">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </button>
-            <div class="faq-panel">
-              <p>The two primary trekking seasons in Nepal are Autumn (September to November) with crystal clear skies and stable temperatures, and Spring (March to May) known for blooming rhododendron forests and warm hiking weather. Trans-Himalayan rain-shadow regions like Upper Mustang and Dolpo are also fantastic during summer/monsoon (June to August).</p>
-            </div>
-          </div>
-
-          <!-- FAQ 3 -->
-          <div class="faq-accordion-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>What is typically included in Nepal Unique Treks package prices?</span>
-              <span class="faq-chevron">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </button>
-            <div class="faq-panel">
-              <p>All our packages include government-licensed Sherpa guide leadership, ethical porter service (1 porter per 2 trekkers, 20kg weight limit), all mandatory national park and TIMS permits, comfortable teahouse accommodation throughout the route, 3 wholesome daily meals with hot drinks, airport transfers, and first-aid medical support including daily pulse oximetry monitoring.</p>
-            </div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="faq-accordion-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>How physically fit do I need to be for high-altitude treks?</span>
-              <span class="faq-chevron">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </button>
-            <div class="faq-panel">
-              <p>For challenging routes like Everest Base Camp, Annapurna Circuit, or Manaslu Circuit, you should be comfortable hiking 5 to 7 hours daily with a daypack. Regular cardiovascular exercise (running, swimming, stair climbing) 6-8 weeks prior to departure ensures optimal stamina and acclimatization.</p>
-            </div>
-          </div>
-
-          <!-- FAQ 5 -->
-          <div class="faq-accordion-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Are national park permits and restricted area permits included?</span>
-              <span class="faq-chevron">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </button>
-            <div class="faq-panel">
-              <p>Yes, 100%. All required permits—such as Sagarmatha National Park, Annapurna Conservation Area Project (ACAP), Manaslu Restricted Area Permit (RAP), Upper Mustang Special Permit, and TIMS cards—are fully handled and included in your package with zero hidden charges.</p>
-            </div>
-          </div>
-
-          <!-- FAQ 6 -->
-          <div class="faq-accordion-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Can any of these 91 trekking packages be customized?</span>
-              <span class="faq-chevron">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </button>
-            <div class="faq-panel">
-              <p>Absolutely. Every itinerary can be customized for private departures, additional rest/acclimatization days, luxury lodge upgrades, side-excursions, or helicopter return transfers. Contact our team to tailor an expedition to your exact preferences.</p>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -4824,5 +4857,6 @@
   <script type="module" src="../js/mega-menu.js"></script>
   <script type="module" src="../js/inquiry-modal.js"></script>
   <script type="module" src="../js/nepal-trekking-packages.js"></script>
+  <script type="module" src="../js/home-faq.js"></script>
 </body>
 </html>

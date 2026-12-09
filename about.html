@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://namastehikingtrek.com/images/hero-home.jpg">
 
   <!-- Master Stylesheet -->
-  <link rel="stylesheet" href="index.css?v=50">
+  <link rel="stylesheet" href="index.css?v=121">
 
   <!-- Schema.org JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -2319,104 +2319,68 @@
     </section>
 
     <!-- Section 9: Frequently Asked Questions -->
-    <section class="about-section" id="about-faqs" aria-labelledby="about-faq-heading">
+    <section id="about-faqs" class="faq-reference-section" aria-labelledby="about-faq-heading">
       <div class="container">
-        <div class="section-header-block">
-          <span class="section-pill">Got Questions?</span>
-          <h2 id="about-faq-heading">Frequently Asked <span class="highlight">Questions</span></h2>
-          <p>
-            Clear answers about Nepal Unique Treks, our safety policies, booking with Dil Gurung, and what sets our team apart.
-          </p>
+        <header class="faq-reference-heading">
+          <h2 id="about-faq-heading">Frequently Asked <span>Questions</span></h2>
+          <p>Clear answers about Nepal Unique Treks, our safety policies, booking with Dil Gurung, and what sets our team apart.</p>
+        </header>
+
+        <div class="faq-reference-tabs" role="tablist" aria-label="About FAQ categories">
+          <button class="faq-reference-tab active" id="about-faq-tab-all" type="button" role="tab" aria-selected="true"
+            data-faq-filter="all" tabindex="0">All FAQs</button>
+          <button class="faq-reference-tab" id="about-faq-tab-safety" type="button" role="tab" aria-selected="false"
+            data-faq-filter="safety" tabindex="-1">Safety &amp; Vitals</button>
+          <button class="faq-reference-tab" id="about-faq-tab-welfare" type="button" role="tab" aria-selected="false"
+            data-faq-filter="welfare" tabindex="-1">Porter Care &amp; Crew</button>
+          <button class="faq-reference-tab" id="about-faq-tab-booking" type="button" role="tab" aria-selected="false"
+            data-faq-filter="booking" tabindex="-1">Booking &amp; Private Trips</button>
         </div>
 
-        <div class="about-faq-container">
-          
-          <!-- Category Tabs -->
-          <div class="about-faq-tabs" role="tablist">
-            <button class="about-faq-tab-btn active" data-filter="all">All FAQs</button>
-            <button class="about-faq-tab-btn" data-filter="safety">Safety &amp; Vitals</button>
-            <button class="about-faq-tab-btn" data-filter="welfare">Porter Care &amp; Crew</button>
-            <button class="about-faq-tab-btn" data-filter="booking">Booking &amp; Private Trips</button>
+        <div class="faq-reference-frame">
+          <div class="faq-reference-list">
+            <details class="faq-reference-item" data-faq-cat="booking" open>
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>How does booking directly with Nepal Unique Treks compare to international agencies?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>When you book with Nepal Unique Treks, you are communicating directly with Founder Dil Gurung and our local operations team in Kathmandu with <strong>zero middlemen commissions</strong>. Overseas travel agencies often outsource operations to third-party local operators like us while adding a 30% to 50% markup. Booking directly with us ensures 100% of your payment supports local guides, porters, and high-quality teahouses, while giving you complete flexibility to tailor your dates, rest days, and pacing.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item" data-faq-cat="safety">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>What specific training do your trekking guides possess?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>All Nepal Unique Treks lead guides are officially licensed by the Government of Nepal Ministry of Tourism and certified by the Nepal Academy of Tourism and Hotel Management (NATHM). Furthermore, they undergo regular certifications in <strong>Wilderness First Aid (WFR/WFA)</strong>, high-altitude acute mountain sickness (AMS) diagnosis, pulse oximetry tracking, and environmental Leave No Trace protocols. Our peak climbing leaders also hold specialized technical climbing credentials from the Nepal Mountaineering Association (NMA).</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item" data-faq-cat="safety">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>How do you handle acute altitude sickness (AMS) and emergency evacuations?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Prevention is always our primary line of defense: we design generous acclimatization schedules, monitor twice-daily biometric pulse oximeter saturation, and pace ascents deliberately. If a trekker develops moderate to severe AMS symptoms, the rule is immediate descent. Our guides carry satellite communication devices (Garmin inReach) connected directly to our Kathmandu command desk, allowing us to initiate priority emergency helicopter evacuations with pre-cleared charter operators within minutes, directly admitting patients to Kathmandu's specialized CIWEC Hospital.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item" data-faq-cat="welfare">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>What is your policy regarding porter welfare and fair working conditions?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Because our founder Dil Gurung began his career as an expedition porter, our company has one of the strictest porter welfare charters in Nepal. We enforce a <strong>strict 20kg maximum load cap</strong> per porter, pay wages significantly higher than statutory minimums, provide warm technical mountain gear (down jackets, alpine boots, thermal layers, UV sunglasses), provide comprehensive medical insurance, and ensure that our porters receive the exact same quality of food and warm lodge bedding as our guests.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item" data-faq-cat="booking">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>Can I customize my trek dates, itinerary pacing, or request a private trip?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Absolutely. Over 70% of our expeditions are private tailor-made journeys. Whether you are traveling solo, as a couple on a honeymoon, with family, or in a private club, Dil Gurung will collaborate directly with you to craft an itinerary suited to your specific fitness, available calendar days, and comfort preferences — including luxury lodge upgrades, helicopter return flights, or side acclimatization hikes.</p>
+              </div>
+            </details>
+
+            <details class="faq-reference-item" data-faq-cat="booking">
+              <summary><span class="faq-reference-icon" aria-hidden="true"></span><span>Where is your Kathmandu office located and can we meet before our trek?</span><span class="faq-reference-chevron" aria-hidden="true">▼</span></summary>
+              <div class="faq-reference-answer">
+                <p>Our head office is conveniently located at <strong>16 - Sorhakhutte, Thamel, Kathmandu</strong>, right in the heart of the main trekking district. We encourage all travelers to visit our office upon arrival in Kathmandu for a warm cup of Himalayan tea, in-person gear inspection, route briefing, and a chance to meet your lead guide and Dil Gurung before heading to the trailhead.</p>
+              </div>
+            </details>
           </div>
-
-          <!-- FAQ Item 1 -->
-          <details class="about-faq-item" data-category="booking" open>
-            <summary class="about-faq-summary">
-              <span>How does booking directly with Nepal Unique Treks compare to international agencies?</span>
-              <span class="about-faq-chevron">▼</span>
-            </summary>
-            <div class="about-faq-content">
-              <p>
-                When you book with Nepal Unique Treks, you are communicating directly with Founder Dil Gurung and our local operations team in Kathmandu with <strong>zero middlemen commissions</strong>. Overseas travel agencies often outsource operations to third-party local operators like us while adding a 30% to 50% markup. Booking directly with us ensures 100% of your payment supports local guides, porters, and high-quality teahouses, while giving you complete flexibility to tailor your dates, rest days, and pacing.
-              </p>
-            </div>
-          </details>
-
-          <!-- FAQ Item 2 -->
-          <details class="about-faq-item" data-category="safety">
-            <summary class="about-faq-summary">
-              <span>What specific training do your trekking guides possess?</span>
-              <span class="about-faq-chevron">▼</span>
-            </summary>
-            <div class="about-faq-content">
-              <p>
-                All Nepal Unique Treks lead guides are officially licensed by the Government of Nepal Ministry of Tourism and certified by the Nepal Academy of Tourism and Hotel Management (NATHM). Furthermore, they undergo regular certifications in <strong>Wilderness First Aid (WFR/WFA)</strong>, high-altitude acute mountain sickness (AMS) diagnosis, pulse oximetry tracking, and environmental Leave No Trace protocols. Our peak climbing leaders also hold specialized technical climbing credentials from the Nepal Mountaineering Association (NMA).
-              </p>
-            </div>
-          </details>
-
-          <!-- FAQ Item 3 -->
-          <details class="about-faq-item" data-category="safety">
-            <summary class="about-faq-summary">
-              <span>How do you handle acute altitude sickness (AMS) and emergency evacuations?</span>
-              <span class="about-faq-chevron">▼</span>
-            </summary>
-            <div class="about-faq-content">
-              <p>
-                Prevention is always our primary line of defense: we design generous acclimatization schedules, monitor twice-daily biometric pulse oximeter saturation, and pace ascents deliberately. If a trekker develops moderate to severe AMS symptoms, the rule is immediate descent. Our guides carry satellite communication devices (Garmin inReach) connected directly to our Kathmandu command desk, allowing us to initiate priority emergency helicopter evacuations with pre-cleared charter operators within minutes, directly admitting patients to Kathmandu's specialized CIWEC Hospital.
-              </p>
-            </div>
-          </details>
-
-          <!-- FAQ Item 4 -->
-          <details class="about-faq-item" data-category="welfare">
-            <summary class="about-faq-summary">
-              <span>What is your policy regarding porter welfare and fair working conditions?</span>
-              <span class="about-faq-chevron">▼</span>
-            </summary>
-            <div class="about-faq-content">
-              <p>
-                Because our founder Dil Gurung began his career as an expedition porter, our company has one of the strictest porter welfare charters in Nepal. We enforce a <strong>strict 20kg maximum load cap</strong> per porter, pay wages significantly higher than statutory minimums, provide warm technical mountain gear (down jackets, alpine boots, thermal layers, UV sunglasses), provide comprehensive medical insurance, and ensure that our porters receive the exact same quality of food and warm lodge bedding as our guests.
-              </p>
-            </div>
-          </details>
-
-          <!-- FAQ Item 5 -->
-          <details class="about-faq-item" data-category="booking">
-            <summary class="about-faq-summary">
-              <span>Can I customize my trek dates, itinerary pacing, or request a private trip?</span>
-              <span class="about-faq-chevron">▼</span>
-            </summary>
-            <div class="about-faq-content">
-              <p>
-                Absolutely. Over 70% of our expeditions are private tailor-made journeys. Whether you are traveling solo, as a couple on a honeymoon, with family, or in a private club, Dil Gurung will collaborate directly with you to craft an itinerary suited to your specific fitness, available calendar days, and comfort preferences — including luxury lodge upgrades, helicopter return flights, or side acclimatization hikes.
-              </p>
-            </div>
-          </details>
-
-          <!-- FAQ Item 6 -->
-          <details class="about-faq-item" data-category="booking">
-            <summary class="about-faq-summary">
-              <span>Where is your Kathmandu office located and can we meet before our trek?</span>
-              <span class="about-faq-chevron">▼</span>
-            </summary>
-            <div class="about-faq-content">
-              <p>
-                Our head office is conveniently located at <strong>16 - Sorhakhutte, Thamel, Kathmandu</strong>, right in the heart of the main trekking district. We encourage all travelers to visit our office upon arrival in Kathmandu for a warm cup of Himalayan tea, in-person gear inspection, route briefing, and a chance to meet your lead guide and Dil Gurung before heading to the trailhead.
-              </p>
-            </div>
-          </details>
-
         </div>
       </div>
     </section>
@@ -2814,30 +2778,6 @@
   <script type="module" src="js/inquiry-modal.js"></script>
   <script src="js/header-scroll.js"></script>
   <script src="js/mega-menu.js"></script>
-
-  <!-- Interactive FAQ Tabs Script -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const tabBtns = document.querySelectorAll('.about-faq-tab-btn');
-      const faqItems = document.querySelectorAll('.about-faq-item');
-
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          tabBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          const filter = btn.getAttribute('data-filter');
-          faqItems.forEach(item => {
-            const cat = item.getAttribute('data-category');
-            if (filter === 'all' || cat === filter) {
-              item.style.display = 'block';
-            } else {
-              item.style.display = 'none';
-            }
-          });
-        });
-      });
-    });
-  </script>
+  <script type="module" src="js/home-faq.js"></script>
 </body>
 </html>

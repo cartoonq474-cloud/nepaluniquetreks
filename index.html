@@ -128,10 +128,10 @@
     rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="index.css?v=101">
+  <link rel="stylesheet" href="index.css?v=121">
 </head>
 
-<body>
+<body class="home-page">
 
   <!-- Noscript Fallback: Core content is static HTML; JS enhances interactivity -->
   <noscript>
@@ -874,7 +874,7 @@
 
             <!-- Left Floating Navigation Arrow Button (←) -->
             <button type="button" id="regions-prev-btn" class="peak-carousel-arrow arrow-left"
-              aria-label="Previous Trekking Region">
+              aria-label="Previous Trekking Region" disabled>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -893,7 +893,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="everest-region-treks/" class="dest-card-title-link">Everest Region</a>
+                    <a href="everest-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Everest Region</span></a>
                   </h3>
                 </div>
               </article>
@@ -907,7 +907,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="annapurna-region-treks/" class="dest-card-title-link">Annapurna Region</a>
+                    <a href="annapurna-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Annapurna Region</span></a>
                   </h3>
                 </div>
               </article>
@@ -921,7 +921,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="langtang-region-treks/" class="dest-card-title-link">Langtang Region</a>
+                    <a href="langtang-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Langtang Region</span></a>
                   </h3>
                 </div>
               </article>
@@ -935,7 +935,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="manaslu-region-treks/" class="dest-card-title-link">Manaslu Region</a>
+                    <a href="manaslu-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Manaslu Region</span></a>
                   </h3>
                 </div>
               </article>
@@ -949,7 +949,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="kanchenjunga-region-treks/" class="dest-card-title-link">Kanchenjunga Region</a>
+                    <a href="kanchenjunga-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Kanchenjunga Region</span></a>
                   </h3>
                 </div>
               </article>
@@ -963,7 +963,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="mustang-region-treks/" class="dest-card-title-link">Upper Mustang</a>
+                    <a href="mustang-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Upper Mustang</span></a>
                   </h3>
                 </div>
               </article>
@@ -977,7 +977,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="dolpo-region-treks/" class="dest-card-title-link">Dolpo Region</a>
+                    <a href="dolpo-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Dolpo Region</span></a>
                   </h3>
                 </div>
               </article>
@@ -991,7 +991,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="rolwaling-region-treks/" class="dest-card-title-link">Rolwaling Valley</a>
+                    <a href="rolwaling-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Rolwaling Valley</span></a>
                   </h3>
                 </div>
               </article>
@@ -1005,7 +1005,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="makalu-region-treks/" class="dest-card-title-link">Makalu Barun</a>
+                    <a href="makalu-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Makalu Barun</span></a>
                   </h3>
                 </div>
               </article>
@@ -1019,7 +1019,7 @@
                 </div>
                 <div class="dest-card-content">
                   <h3 class="dest-card-title">
-                    <a href="ganesh-himal-region-treks/" class="dest-card-title-link">Ganesh Himal Region</a>
+                    <a href="ganesh-himal-region-treks/" class="dest-card-title-link"><span class="dest-card-title-text">Ganesh Himal Region</span></a>
                   </h3>
                 </div>
               </article>
@@ -1037,23 +1037,25 @@
 
           </div>
 
-          <!-- Carousel Track Dots -->
-          <div class="peak-carousel-dots regions-carousel-dots" aria-label="Trekking regions pagination"
-            style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 36px;">
-            <button type="button" class="carousel-dot active" aria-label="Show trekking regions 1"
-              style="width: 48px; height: 6px; padding: 0; border: none; background: #087F52; border-radius: 10px; display: inline-block; cursor: pointer;"></button>
-            <button type="button" class="carousel-dot" aria-label="Show trekking regions 2"
-              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
-            <button type="button" class="carousel-dot" aria-label="Show trekking regions 3"
-              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
-            <button type="button" class="carousel-dot" aria-label="Show trekking regions 4"
-              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
-            <button type="button" class="carousel-dot" aria-label="Show trekking regions 5"
-              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
-            <button type="button" class="carousel-dot" aria-label="Show trekking regions 6"
-              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
-            <button type="button" class="carousel-dot" aria-label="Show trekking regions 7"
-              style="width: 8px; height: 6px; padding: 0; border: none; background: #C7D3CB; border-radius: 50%; display: inline-block; cursor: pointer;"></button>
+          <!-- Carousel Track Dots & Mobile Controls -->
+          <div class="peak-mobile-controls">
+            <button type="button" id="regions-mobile-prev-btn" class="peak-mobile-btn peak-mobile-btn--prev"
+              aria-label="Previous Trekking Region" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <div class="peak-carousel-dots regions-carousel-dots" aria-label="Trekking regions pagination">
+              <button type="button" class="carousel-dot active" aria-label="Show trekking regions 1" aria-current="true"></button>
+            </div>
+            <button type="button" id="regions-mobile-next-btn" class="peak-mobile-btn peak-mobile-btn--next"
+              aria-label="Next Trekking Region">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
 
         </div><!-- /.container -->
@@ -1224,6 +1226,28 @@
               </article>
             </div>
 
+            <!-- Carousel Scroll Controls (Mobile & Tablet) -->
+            <div class="act-carousel-controls">
+              <button type="button" id="act-prev-btn" class="act-mobile-btn act-mobile-btn--prev"
+                aria-label="Previous Activity Package" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <div class="act-carousel-dots" aria-label="Activity packages pagination">
+                <button type="button" class="carousel-dot active" aria-label="Show activity packages 1 of 2" aria-current="true"></button>
+                <button type="button" class="carousel-dot" aria-label="Show activity packages 2 of 2" aria-current="false"></button>
+              </div>
+              <button type="button" id="act-next-btn" class="act-mobile-btn act-mobile-btn--next"
+                aria-label="Next Activity Package">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+
             <!-- Bottom Trust & Explore All Strip -->
             <div class="act-bottom-footer-bar">
               <div class="act-trust-indicators">
@@ -1264,7 +1288,7 @@
 
           <!-- Header matching Screenshot -->
           <div class="section-header text-center" style="margin-bottom: 12px;">
-            <h2 class="section-title" style="font-size: 2.5rem; font-weight: 800; color: #1F6B93;">Explore Himalayan
+            <h2 class="section-title" style="font-weight: 800; color: #1F6B93;">Explore Himalayan
               Destinations</h2>
             <p class="section-desc"
               style="max-width: 680px; margin: 12px auto 0 auto; color: #65736B; font-size: 1.05rem;">
@@ -1458,7 +1482,7 @@
           <div class="peak-carousel-wrapper">
 
             <!-- Left Floating Navigation Arrow Button (←) -->
-            <button id="peak-prev-btn" class="peak-carousel-arrow arrow-left" aria-label="Previous Peak Package">
+            <button type="button" id="peak-prev-btn" class="peak-carousel-arrow arrow-left" aria-label="Previous Peak Package" disabled>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -1591,7 +1615,7 @@
             </div>
 
             <!-- Right Floating Navigation Arrow Button (→) -->
-            <button id="peak-next-btn" class="peak-carousel-arrow arrow-right" aria-label="Next Peak Package">
+            <button type="button" id="peak-next-btn" class="peak-carousel-arrow arrow-right" aria-label="Next Peak Package">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1601,19 +1625,27 @@
 
           </div>
 
-          <!-- Carousel Track Dots -->
-          <div class="peak-carousel-dots"
-            style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 36px;">
-            <span class="carousel-dot active"
-              style="width: 48px; height: 6px; background: #087F52; border-radius: 10px; display: inline-block;"></span>
-            <span class="carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
-            <span class="carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
-            <span class="carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
-            <span class="carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
+          <!-- Carousel Track Dots & Mobile Controls -->
+          <div class="peak-mobile-controls">
+            <button type="button" id="peak-mobile-prev-btn" class="peak-mobile-btn peak-mobile-btn--prev"
+              aria-label="Previous Peak Package" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <div class="peak-carousel-dots" aria-label="Peak climbing packages pagination">
+              <button type="button" class="carousel-dot active" aria-label="Show peak climbing packages 1" aria-current="true"></button>
+              <button type="button" class="carousel-dot" aria-label="Show peak climbing packages 2" aria-current="false"></button>
+              <button type="button" class="carousel-dot" aria-label="Show peak climbing packages 3" aria-current="false"></button>
+            </div>
+            <button type="button" id="peak-mobile-next-btn" class="peak-mobile-btn peak-mobile-btn--next"
+              aria-label="Next Peak Package">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
 
         </div>
@@ -1640,7 +1672,7 @@
           <div class="peak-carousel-wrapper">
 
             <!-- Left Floating Navigation Arrow Button (←) -->
-            <button id="tour-prev-btn" class="peak-carousel-arrow arrow-left" aria-label="Previous Tour Package">
+            <button type="button" id="tour-prev-btn" class="peak-carousel-arrow arrow-left" aria-label="Previous Tour Package" disabled>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -1773,7 +1805,7 @@
             </div>
 
             <!-- Right Floating Navigation Arrow Button (→) -->
-            <button id="tour-next-btn" class="peak-carousel-arrow arrow-right" aria-label="Next Tour Package">
+            <button type="button" id="tour-next-btn" class="peak-carousel-arrow arrow-right" aria-label="Next Tour Package">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1783,19 +1815,27 @@
 
           </div>
 
-          <!-- Carousel Track Dots -->
-          <div class="tour-carousel-dots"
-            style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 36px;">
-            <span class="tour-carousel-dot active"
-              style="width: 48px; height: 6px; background: #087F52; border-radius: 10px; display: inline-block;"></span>
-            <span class="tour-carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
-            <span class="tour-carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
-            <span class="tour-carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
-            <span class="tour-carousel-dot"
-              style="width: 8px; height: 6px; background: #C7D3CB; border-radius: 50%; display: inline-block;"></span>
+          <!-- Carousel Track Dots & Mobile Controls -->
+          <div class="peak-mobile-controls">
+            <button type="button" id="tour-mobile-prev-btn" class="peak-mobile-btn peak-mobile-btn--prev"
+              aria-label="Previous Tour Package" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <div class="peak-carousel-dots tour-carousel-dots" aria-label="Tour packages pagination">
+              <button type="button" class="carousel-dot tour-carousel-dot active" aria-label="Show tour packages 1" aria-current="true"></button>
+              <button type="button" class="carousel-dot tour-carousel-dot" aria-label="Show tour packages 2" aria-current="false"></button>
+              <button type="button" class="carousel-dot tour-carousel-dot" aria-label="Show tour packages 3" aria-current="false"></button>
+            </div>
+            <button type="button" id="tour-mobile-next-btn" class="peak-mobile-btn peak-mobile-btn--next"
+              aria-label="Next Tour Package">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
 
         </div>
@@ -1918,13 +1958,13 @@
           <!-- Bottom Controls & Progress Track -->
           <div class="how-works-bottom-bar">
             <div class="how-nav-btns">
-              <button class="how-nav-btn prev-btn" aria-label="Previous Step">
+              <button type="button" class="how-nav-btn prev-btn" aria-label="Previous Step" disabled aria-disabled="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="m15 18-6-6 6-6" />
                 </svg>
               </button>
-              <button class="how-nav-btn next-btn" aria-label="Next Step">
+              <button type="button" class="how-nav-btn next-btn" aria-label="Next Step" aria-disabled="false">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="m9 18 6-6-6-6" />
@@ -2784,23 +2824,22 @@
                   <img loading="lazy"
                     src="images/blog-live/best-time-everest-base-camp.jpg"
                     alt="Best Time for Everest Base Camp Trek">
-                  <div class="res-blog-hero-overlay"></div>
-                </div>
-                <div class="res-blog-hero-badges">
-                  <span class="res-hero-badge-tag">★ FEATURED STORY</span>
-                  <span class="res-hero-badge-read">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                      aria-hidden="true">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                    10 MIN READ
-                  </span>
+                  <div class="res-blog-hero-badges">
+                    <span class="res-hero-badge-tag">★ FEATURED STORY</span>
+                    <span class="res-hero-badge-read">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      10 MIN READ
+                    </span>
+                  </div>
                 </div>
                 <div class="res-blog-hero-content">
                   <div class="res-blog-meta">
                     <span class="res-blog-meta-icon" aria-hidden="true">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.5"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                         <circle cx="12" cy="10" r="3" />
@@ -3615,12 +3654,12 @@
   <script type="module" src="js/hero-expand.js"></script>
   <script type="module" src="js/hero-video.js"></script>
   <script type="module" src="js/activity-packages.js"></script>
-  <script type="module" src="js/peak-climbing-carousel.js"></script>
-  <script type="module" src="js/tour-packages-carousel.js"></script>
-  <script type="module" src="js/how-it-works-carousel.js"></script>
-  <script type="module" src="js/excellence-carousel.js"></script>
-  <script type="module" src="js/why-choose-carousel.js"></script>
-  <script type="module" src="js/regions-carousel.js?v=2"></script>
+  <script type="module" src="js/peak-climbing-carousel.js?v=2"></script>
+  <script type="module" src="js/tour-packages-carousel.js?v=2"></script>
+  <script type="module" src="js/how-it-works-carousel.js?v=3"></script>
+  <script type="module" src="js/excellence-carousel.js?v=2"></script>
+  <script type="module" src="js/why-choose-carousel.js?v=2"></script>
+  <script type="module" src="js/regions-carousel.js?v=7"></script>
   <script type="module" src="js/mega-menu.js"></script>
 </body>
 

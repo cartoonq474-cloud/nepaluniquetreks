@@ -1,13 +1,24 @@
 import { renderPhotoPackageCard } from './package-card.js';
+import { initTrackCarousel } from './track-carousel.js';
 
 // Activity Packages Category Switcher with Full-Bleed Photo Cards
-document.addEventListener('DOMContentLoaded', () => {
+function initActivityPackages() {
   const categoryBtns = document.querySelectorAll('.act-category-btn');
   const packagesContainer = document.getElementById('act-packages-grid');
   const exploreLink = document.getElementById('act-category-all-link');
   const exploreText = document.getElementById('act-explore-link-text');
 
   if (!categoryBtns.length || !packagesContainer) return;
+
+  const carousel = initTrackCarousel({
+    container: packagesContainer,
+    prevBtns: [document.getElementById('act-prev-btn')],
+    nextBtns: [document.getElementById('act-next-btn')],
+    dotsWrap: document.querySelector('#activity-packages .act-carousel-dots'),
+    cardSelector: '.act-package-card',
+    dotClass: 'carousel-dot',
+    dotLabelPrefix: 'Show activity package',
+  });
 
   const categoryExploreLinks = {
     trekking: {
@@ -267,6 +278,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       packagesContainer.style.opacity = '1';
       packagesContainer.style.transform = 'translateY(0)';
+
+      if (carousel) {
+        carousel.refresh({ resetScroll: true });
+        window.requestAnimationFrame(() => carousel.syncScrollUI());
+      }
     }, 180);
   }
 
@@ -286,4 +302,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial render
   renderCategoryPackages('trekking');
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initActivityPackages);
+} else {
+  initActivityPackages();
+}
