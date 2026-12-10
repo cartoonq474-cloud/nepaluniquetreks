@@ -198,89 +198,375 @@ function buildHeroHtml(trip) {
       </div>
     </section>
 
-    <!-- Multi-Image Collage Gallery -->
-    <div class="container" style="margin-bottom: 24px;">
-      <div class="trek-gallery-collage">
-        <div class="trek-gallery-main">
-          <img src="${imgSrc(0)}" alt="${escapeHtmlAttr(trip.title)} Main Panoramic View">
+${renderCollageHtml(trip)}`;
+}
+
+function buildGalleryPhotosMeta(trip) {
+  const isTour = trip.templateType === 'tour';
+  const region = trip.regionLabel || (isTour ? 'Nepal' : 'Nepal Himalayas');
+  const altStr = trip.maxElevationM ? `${Number(trip.maxElevationM).toLocaleString()}m` : '';
+  const imgs = (trip.galleryImages || []).slice(0, 6);
+  const cats = isTour
+    ? [
+        { key: 'highlights', label: 'Highlights & Views' },
+        { key: 'heritage', label: 'Heritage & Culture' },
+        { key: 'scenery', label: 'Scenery & Journeys' }
+      ]
+    : [
+        { key: 'peaks', label: 'Peaks & Panoramas' },
+        { key: 'trails', label: 'Trails & Landscapes' },
+        { key: 'experience', label: 'Camp & Culture' }
+      ];
+
+  const templates = isTour
+    ? [
+        { title: `${trip.title} — Panoramic Highlight`, badge: 'Featured', catIdx: 0, caption: `Signature scenic viewpoint and iconic highlight along the ${trip.title} route in ${region}.` },
+        { title: 'Cultural Heritage & Architecture', badge: region, catIdx: 1, caption: `Timeless cultural landmarks, historic squares, and local traditions encountered during ${trip.title}.` },
+        { title: 'Guided Journey & Local Experience', badge: 'Guided Tour', catIdx: 2, caption: `Relaxed guided exploration with local specialists showcasing the finest vistas and hidden corners of ${region}.` },
+        { title: 'Golden Light Over the Himalayas', badge: altStr || 'Scenic View', catIdx: 0, caption: `Crisp morning and evening light sweeping across the valleys and mountain horizons on ${trip.title}.` },
+        { title: 'Living Traditions & Village Life', badge: 'Culture', catIdx: 1, caption: `Authentic encounters with local artisans, monasteries, and welcoming Nepalese communities.` },
+        { title: 'Curated Stops & Memorable Vistas', badge: 'Panorama', catIdx: 2, caption: `Carefully paced sightseeing stops and photography viewpoints curated throughout your Nepal journey.` }
+      ]
+    : [
+        { title: `${trip.title} — Panoramic Vista`, badge: altStr || 'Featured', catIdx: 0, caption: `Sweeping Himalayan panorama along the ${trip.title} corridor in the ${region} region.` },
+        { title: 'High-Altitude Trail & Valley Approach', badge: region, catIdx: 1, caption: `Well-paced mountain walking trail winding through terraced valleys, alpine forests, and dramatic ridges.` },
+        { title: 'Mountain Lodges & Local Hospitality', badge: 'Trail Life', catIdx: 2, caption: `Authentic Himalayan teahouse hospitality and guided trekking support along the ${region} route.` },
+        { title: 'Alpenglow & Himalayan Horizons', badge: 'Sunrise View', catIdx: 0, caption: `Clear golden light illuminating towering snow peaks and glacier walls above the valley floor.` },
+        { title: 'Scenic Ridges & Prayer-Flag Passes', badge: 'Alpine Trail', catIdx: 1, caption: `Iconic trail viewpoints adorned with prayer flags overlooking sweeping glacial basins and mountain valleys.` },
+        { title: 'Expedition Moments Along the Route', badge: 'Highlight', catIdx: 2, caption: `Unforgettable moments with our licensed local Sherpa guides on the ${trip.title} journey.` }
+      ];
+
+  return {
+    cats,
+    photos: imgs.map((relPath, i) => {
+      const tpl = templates[i % templates.length];
+      const cat = cats[tpl.catIdx];
+      return {
+        index: i,
+        src: `../../${relPath}`,
+        alt: `${trip.title} — ${tpl.title}`,
+        title: tpl.title,
+        shortTitle: i === 0 ? `${trip.title} Panorama` : tpl.title,
+        location: region,
+        altitude: i === 0 ? altStr : '',
+        badge: tpl.badge,
+        category: cat.key,
+        categoryLabel: cat.label,
+        caption: tpl.caption
+      };
+    })
+  };
+}
+
+function buildMediaModalHtml(trip) {
+  const { cats, photos } = buildGalleryPhotosMeta(trip);
+  const total = photos.length;
+  const first = photos[0] || { title: trip.title, location: 'Nepal', altitude: '', categoryLabel: 'Highlights' };
+
+  const filterBtnsHtml = [
+    `          <button type="button" class="tpg-filter-pill active" data-tpg-filter="all" aria-pressed="true">All Photos <span>${total}</span></button>`,
+    ...cats.map(cat => {
+      const cnt = photos.filter(p => p.category === cat.key).length;
+      if (!cnt) return '';
+      return `          <button type="button" class="tpg-filter-pill" data-tpg-filter="${cat.key}" aria-pressed="false">${escapeHtmlText(cat.label)} <span>${cnt}</span></button>`;
+    }).filter(Boolean)
+  ].join('\n');
+
+  const cardsHtml = photos.map(p => `          <figure class="tpg-card" role="button" tabindex="0"
+            data-category="${p.category}" data-category-label="${escapeHtmlAttr(p.categoryLabel)}"
+            data-title="${escapeHtmlAttr(p.title)}"
+            data-location="${escapeHtmlAttr(p.location)}" data-altitude="${escapeHtmlAttr(p.altitude)}"
+            data-caption="${escapeHtmlAttr(p.caption)}">
+            <span class="tpg-card-badge">${escapeHtmlText(p.badge)}</span>
+            <img src="${escapeHtmlAttr(p.src)}" alt="${escapeHtmlAttr(p.alt)}" loading="lazy">
+            <figcaption class="tpg-card-caption">
+              <div>
+                <p class="tpg-card-title">${escapeHtmlText(p.title)}</p>
+                <span class="tpg-card-loc">${escapeHtmlText(p.location)} • ${escapeHtmlText(p.categoryLabel)}</span>
+              </div>
+              <span class="tpg-card-zoom-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
+            </figcaption>
+          </figure>`).join('\n\n');
+
+  const firstMeta = first.altitude ? `${first.location} • ${first.altitude}` : first.location;
+
+  return `<div id="media-modal" class="tpg-modal" data-view="grid" role="dialog" aria-modal="true" aria-labelledby="tpg-modal-title" aria-hidden="true">
+    <!-- Mode A: Editorial Photo Grid Overview -->
+    <div class="tpg-grid-shell">
+      <div class="tpg-grid-header">
+        <div class="tpg-grid-header-top">
+          <div>
+            <div class="tpg-eyebrow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              ${escapeHtmlText(trip.title)}
+            </div>
+            <div class="tpg-heading-row">
+              <h2 id="tpg-modal-title" class="tpg-title">Trip Photo Gallery</h2>
+              <span class="tpg-count-pill" data-tpg-grid-count>${total} photos</span>
+            </div>
+          </div>
+
+          <div class="tpg-header-actions">
+            <button type="button" class="tpg-slideshow-btn" data-tpg-open-slideshow>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Slideshow</span>
+            </button>
+            <button type="button" class="tpg-close-btn" data-tpg-close aria-label="Close Trip Photo Gallery">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="trek-gallery-sub">
-          <img src="${imgSrc(1)}" alt="${escapeHtmlAttr(trip.title)} Trail View 1" loading="lazy">
+
+        <div class="tpg-filters" role="group" aria-label="Filter trip photos by category">
+${filterBtnsHtml}
         </div>
-        <div class="trek-gallery-sub trek-gallery-sub-top-right">
-          <img src="${imgSrc(2)}" alt="${escapeHtmlAttr(trip.title)} Trail View 2" loading="lazy">
-          <button type="button" class="trek-gallery-see-all-btn">
-            <span><svg class="icon-svg icon-xs icon-margin-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>See all photos</span>
+      </div>
+
+      <div class="tpg-grid-body">
+        <div class="tpg-grid" data-tpg-grid>
+${cardsHtml}
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode B: Fullscreen Cinema Lightbox -->
+    <div class="tpg-lightbox-shell">
+      <div class="tpg-lb-topbar">
+        <button type="button" class="tpg-lb-back-btn" data-tpg-back-grid>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>All Photos</span>
+        </button>
+
+        <div class="tpg-lb-status">
+          <span class="tpg-lb-counter" data-tpg-counter>1 / ${total}</span>
+          <span class="tpg-lb-cat-pill" data-tpg-lb-category>${escapeHtmlText(first.categoryLabel)}</span>
+        </div>
+
+        <div class="tpg-lb-top-actions">
+          <button type="button" class="tpg-lb-icon-btn" data-tpg-zoom aria-label="Zoom in photo" aria-pressed="false" title="Zoom in">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button type="button" class="tpg-lb-icon-btn" data-tpg-close aria-label="Close Lightbox" title="Close (Esc)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <div class="trek-gallery-sub">
-          <img src="${imgSrc(3)}" alt="${escapeHtmlAttr(trip.title)} Landscape View 3" loading="lazy">
+      </div>
+
+      <div class="tpg-lb-stage-wrap" data-tpg-stage-wrap>
+        <button type="button" class="tpg-lb-nav tpg-lb-nav--prev" data-tpg-prev aria-label="Previous photo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="tpg-lb-loader" data-tpg-loader aria-hidden="true"></div>
+        <img class="tpg-lb-img" data-tpg-stage-img src="" alt="">
+
+        <button type="button" class="tpg-lb-nav tpg-lb-nav--next" data-tpg-next aria-label="Next photo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="tpg-lb-footer">
+        <div class="tpg-lb-info">
+          <div class="tpg-lb-title-row">
+            <h3 class="tpg-lb-title" data-tpg-lb-title>${escapeHtmlText(first.title)}</h3>
+            <span class="tpg-lb-meta" data-tpg-lb-meta>${escapeHtmlText(firstMeta)}</span>
+          </div>
+          <p class="tpg-lb-caption" data-tpg-lb-caption></p>
         </div>
-        <div class="trek-gallery-sub trek-gallery-sub-bottom-right">
-          <img src="${imgSrc(4)}" alt="${escapeHtmlAttr(trip.title)} Scenery View 4" loading="lazy">
-        </div>
+        <div class="tpg-filmstrip" data-tpg-filmstrip role="list" aria-label="Gallery thumbnails"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCollageHtml(trip) {
+  const { photos } = buildGalleryPhotosMeta(trip);
+  const total = photos.length;
+  const tileClasses = [
+    'trek-gallery-main',
+    'trek-gallery-sub',
+    'trek-gallery-sub trek-gallery-sub-top-right',
+    'trek-gallery-sub',
+    'trek-gallery-sub trek-gallery-sub-bottom-right'
+  ];
+
+  const tilesHtml = tileClasses.map((cls, i) => {
+    const p = photos[i] || photos[0];
+    const iconSize = i === 0 ? 15 : 14;
+    const loadingAttr = i === 0 ? '' : ' loading="lazy"';
+    const subMeta = p.altitude ? `${p.location} • ${p.altitude}` : p.location;
+    return `        <div class="${cls}" role="button" tabindex="0" data-gallery-index="${i}" aria-label="Open photo: ${escapeHtmlAttr(p.title)}">
+          <img src="${escapeHtmlAttr(p.src)}" alt="${escapeHtmlAttr(p.alt)}"${loadingAttr}>
+          <div class="trek-gallery-tile-overlay" aria-hidden="true">
+            <span class="trek-gallery-tile-caption">
+              ${escapeHtmlText(p.shortTitle)}
+              <small>${escapeHtmlText(subMeta)}</small>
+            </span>
+            <span class="trek-gallery-tile-expand">
+              <svg width="${iconSize}" height="${iconSize}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </span>
+          </div>
+        </div>`;
+  }).join('\n');
+
+  return `    <!-- 5-Photo Hero Collage -->
+    <div class="container" style="margin-bottom: 24px;">
+      <div class="trek-gallery-collage" aria-label="${escapeHtmlAttr(trip.title)} Photo Collage">
+${tilesHtml}
+
+        <!-- Always-visible "See all photos" trigger (works on desktop and mobile) -->
+        <button type="button" class="trek-gallery-see-all-btn" aria-haspopup="dialog" aria-controls="media-modal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>See all photos</span>
+          <span class="trek-gallery-see-all-count">${total}</span>
+        </button>
       </div>
     </div>`;
 }
 
-function factCard(label, value, iconSvg, extraAttrs = '') {
-  return `<div class="trip-fact-item">
-            <div style="width: 42px; height: 42px; background: #EAF4ED; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+const FACTS_ICONS = {
+  heading: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>',
+  star: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  clock: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  mountain: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>',
+  pulse: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  route: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
+  compass: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  bed: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>',
+  utensils: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+  travel: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/></svg>',
+  pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  globe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  home: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  guide: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
+  permit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/></svg>',
+  peak: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>'
+};
+
+function getFactsEditionPill(trip) {
+  const hay = `${trip.sourceSlug || ''} ${trip.title || ''} ${trip.regionLabel || ''}`.toLowerCase();
+  if (trip.templateType === 'tour') {
+    if (hay.includes('luxury') && (hay.includes('heli') || hay.includes('helicopter'))) return 'Luxury Helicopter Edition';
+    if (hay.includes('heli') || hay.includes('helicopter')) return 'Himalayan Helicopter Edition';
+    if (hay.includes('luxury')) return 'Luxury Nepal Tour Edition';
+    if (hay.includes('safari') || hay.includes('national-park')) return 'Wildlife Safari Edition';
+    return 'Guided Nepal Tour Edition';
+  }
+  if (hay.includes('luxury')) return 'Luxury Lodge Edition';
+  if (hay.includes('peak') || hay.includes('climbing') || hay.includes('expedition')) return 'Peak Climbing Expedition';
+  if (/dolpo|mustang|manaslu|tsum|nar-phu|kanchenjunga|makalu|rolwaling|dhaulagiri/.test(hay)) return 'Himalayan Expedition Edition';
+  return 'Guided Himalayan Trek';
+}
+
+function getDifficultySub(diff, isTour) {
+  const d = String(diff || '').toLowerCase();
+  if (d.includes('easy')) return isTour ? 'Relaxed sightseeing pace' : 'Beginner-friendly trail';
+  if (d.includes('strenuous') || d.includes('challenging') || d.includes('hard') || d.includes('demanding')) return 'High altitude & steady climbs';
+  return isTour ? 'Comfortable guided pace' : 'Balanced trail & scenic pace';
+}
+
+function spotlightTile(label, valueHtml, sub, iconSvg) {
+  return `          <div class="abc-spotlight-tile">
+            <div class="abc-spotlight-icon" aria-hidden="true">
               ${iconSvg}
             </div>
-            <div style="display: flex; flex-direction: column;">
-              <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-neutral-500); font-weight: 700;">${escapeHtmlText(label)}</span>
-              <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;" ${extraAttrs}>${escapeHtmlText(value)}</span>
+            <div class="abc-fact-body">
+              <span class="abc-fact-label">${escapeHtmlText(label)}</span>
+              <span class="abc-spotlight-value">${valueHtml}</span>
+              <span class="abc-fact-sub">${escapeHtmlText(sub)}</span>
+            </div>
+          </div>`;
+}
+
+function specTile(label, value, sub, iconSvg) {
+  return `          <div class="abc-fact-tile">
+            <div class="abc-fact-icon" aria-hidden="true">
+              ${iconSvg}
+            </div>
+            <div class="abc-fact-body">
+              <span class="abc-fact-label">${escapeHtmlText(label)}</span>
+              <span class="abc-fact-value">${escapeHtmlText(value)}</span>
+              ${sub ? `<span class="abc-fact-sub">${escapeHtmlText(sub)}</span>` : ''}
             </div>
           </div>`;
 }
 
 function buildFactsGrid(trip) {
   const f = cleanFactsMap(trip);
+  const isTour = trip.templateType === 'tour';
   const firstDaySpot = trip.itinerary?.[0]?.title?.split(/[–:\-(]/)[0]?.trim() || 'Kathmandu';
   const lastDaySpot = trip.itinerary?.[trip.itinerary.length - 1]?.title?.split(/[–:\-(]/)[0]?.trim() || 'Kathmandu';
   const trekStartPoint = trip.itinerary?.[1]?.title?.split(/\bto\b/i)?.[1]?.split(/[–(\[]/)[0]?.trim() || firstDaySpot;
 
-  const ICONS = {
-    clock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-    pulse: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
-    peak: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22L12 2l8 20H4z"/><path d="M9 22l3-7 3 7H9z" fill="#087F52"/></svg>`,
-    pin: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-    compass: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
-    home: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
-    car: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM3 10h18M7 15h.01M11 15h.01"/></svg>`,
-    cup: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>`,
-    cal: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-    globe: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
-  };
+  const rawDur = String(trip.durationDisplay || '').trim();
+  const durationVal = (!rawDur || /not listed/i.test(rawDur)) ? '1 Day' : rawDur.replace(/^0+(\d)/, '$1');
+  const durationSub = /^1\s*day/i.test(durationVal) ? 'Guided full-day program' : 'Kathmandu to departure';
+  const difficultyVal = f.grade || (isTour ? 'Easy' : 'Moderate');
+  const altVal = f['max elevation'] || `${trip.maxElevationM.toLocaleString()} m`;
+  const altHtml = `<span data-altitude-m="${trip.maxElevationM}">${escapeHtmlText(altVal)}</span>`;
+  const seasonVal = f['best season'] || (isTour ? 'Year-Round' : 'Spring & Autumn');
+  const seasonSub = /year/i.test(seasonVal) ? 'All seasons welcome' : 'Mar–May & Sep–Nov';
+  const editionPill = getFactsEditionPill(trip);
 
-  const baseItems = [
-    factCard('Duration', trip.durationDisplay, ICONS.clock),
-    factCard(trip.templateType === 'tour' ? 'Tour Difficulty' : 'Difficulty', f.grade || 'Moderate', ICONS.pulse),
-    factCard('Max Altitude', f['max elevation'] || `${trip.maxElevationM.toLocaleString()} m`, ICONS.peak, `data-altitude-m="${trip.maxElevationM}"`),
-    factCard('Destination', 'Nepal', ICONS.pin),
-    factCard('Activity', f.activity || (trip.templateType === 'tour' ? 'Sightseeing & Tour' : 'Trekking'), ICONS.compass),
-    factCard('Accommodation', f.accommodation || 'Hotel, Lodge & Teahouse', ICONS.home),
-    factCard('Transport', f.transportation || 'Private Tourist Vehicle / Flight', ICONS.car),
-    factCard('Meals', trip.templateType === 'tour' ? 'Breakfast & Package Meals' : 'B.L.D. during trek', ICONS.cup)
+  const spotlightItems = [
+    spotlightTile('Duration', escapeHtmlText(durationVal), durationSub, FACTS_ICONS.clock),
+    spotlightTile('Max Altitude', altHtml, isTour ? 'Highest tour elevation' : 'Highest trail elevation', FACTS_ICONS.mountain),
+    spotlightTile(isTour ? 'Tour Difficulty' : 'Trekking Difficulty', escapeHtmlText(difficultyVal), getDifficultySub(difficultyVal, isTour), FACTS_ICONS.pulse),
+    spotlightTile('Best Season', escapeHtmlText(seasonVal), seasonSub, FACTS_ICONS.sun)
   ];
 
-  if (trip.templateType === 'trek') {
-    baseItems.push(
-      factCard('Season', f['best season'] || 'Spring & Autumn', ICONS.cal),
-      factCard('Trek Type', f['treks type'] || 'Teahouse Trek', ICONS.home),
-      factCard('Trek Region', trip.regionLabel, ICONS.globe),
-      factCard('Route Start Point', smartTruncate(trekStartPoint, 36), ICONS.pin),
-      factCard('Package Start Point', 'Kathmandu', ICONS.pin),
-      factCard('Package End Point', /departure|kathmandu/i.test(lastDaySpot) ? 'Kathmandu' : smartTruncate(lastDaySpot, 36), ICONS.pin)
-    );
-  }
+  const specItems = isTour
+    ? [
+        specTile('Destination', 'Nepal', 'Curated cultural & nature route', FACTS_ICONS.pin),
+        specTile('Activity', f.activity || 'Sightseeing & Tour', 'Guided experiences', FACTS_ICONS.compass),
+        specTile('Accommodation', f.accommodation || 'Boutique & Star Hotels', 'Comfortable city stays', FACTS_ICONS.bed),
+        specTile('Transport', f.transportation || 'Private Tourist Vehicle', 'Door-to-door transfers', FACTS_ICONS.travel),
+        specTile('Meals', 'Breakfast & Package Meals', 'Selected local dining', FACTS_ICONS.utensils),
+        specTile('Group Size', '1–12 Travelers', 'Private departures available', FACTS_ICONS.users),
+        specTile('Guide Support', 'Licensed Local Guide', 'English-speaking specialist', FACTS_ICONS.guide),
+        specTile('Start / End Point', 'Kathmandu', 'Airport pick-up & drop', FACTS_ICONS.route)
+      ]
+    : [
+        specTile('Destination', 'Nepal', 'Himalayan trekking corridor', FACTS_ICONS.pin),
+        specTile('Activity', f.activity || 'Trekking', 'Guided alpine route', FACTS_ICONS.compass),
+        specTile('Accommodation', f.accommodation || 'Hotel, Lodge & Teahouse', 'City hotels & mountain lodges', FACTS_ICONS.bed),
+        specTile('Transport', f.transportation || 'Private Vehicle / Flight', 'All ground transfers included', FACTS_ICONS.travel),
+        specTile('Meals', 'B.L.D. during trek', 'Trek meals + city breakfasts', FACTS_ICONS.utensils),
+        specTile('Trek Type', f['treks type'] || 'Teahouse Trek', 'Lodge-to-lodge support', FACTS_ICONS.home),
+        specTile('Trek Region', trip.regionLabel || 'Nepal Himalayas', 'Conservation area route', FACTS_ICONS.globe),
+        specTile('Route Start Point', smartTruncate(trekStartPoint, 36), 'Trailhead entry point', FACTS_ICONS.route),
+        specTile('Package Start Point', 'Kathmandu', 'Airport arrival welcome', FACTS_ICONS.pin),
+        specTile('Package End Point', /departure|kathmandu/i.test(lastDaySpot) ? 'Kathmandu' : smartTruncate(lastDaySpot, 36), 'Departure transfer included', FACTS_ICONS.pin),
+        specTile('Group Size', '1–12 Trekkers', 'Private departures available', FACTS_ICONS.users),
+        specTile('Crew Support', 'English Guide + Porter', 'Licensed guide, 1:2 porter', FACTS_ICONS.guide)
+      ];
 
-  return `<div class="container" style="margin-bottom: 30px;">
-      <div style="background: #ffffff; border: 1px solid var(--color-neutral-100); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 24px 30px;">
-        <h2 style="font-size: 1.3rem; margin-bottom: 24px; color: var(--color-primary-navy); display: flex; align-items: center; gap: 8px; font-weight: 700;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary-navy);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg> ${trip.templateType === 'tour' ? 'Key Tour Facts' : 'Key Trip Facts'}</h2>
-        <div class="trek-facts-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 20px;">
-          ${baseItems.join('\n          ')}
+  return `<div class="container" style="margin-bottom: 24px;">
+      <div class="abc-facts-card">
+        <div class="abc-facts-header">
+          <div class="abc-facts-heading-group">
+            <div class="abc-facts-heading-icon" aria-hidden="true">
+              ${FACTS_ICONS.heading}
+            </div>
+            <h2 class="abc-facts-title">Key Trip Facts</h2>
+            <p class="abc-facts-subtitle">&bull; ${escapeHtmlText(trip.title)}</p>
+          </div>
+          <span class="abc-facts-pill">
+            ${FACTS_ICONS.star}
+            ${escapeHtmlText(editionPill)}
+          </span>
+        </div>
+
+        <!-- Tier 1: 4 Primary Headline Metrics -->
+        <div class="abc-facts-spotlight">
+${spotlightItems.join('\n')}
+        </div>
+
+        <!-- Tier 2: Structured Operational & Experience Details -->
+        <div class="abc-facts-grid">
+${specItems.join('\n')}
         </div>
       </div>
     </div>`;
@@ -1124,43 +1410,162 @@ function buildFaqsHtml(trip) {
           </section>`;
 }
 
+function formatSidebarDuration(raw) {
+  const s = String(raw || '').trim();
+  if (!s || /not listed/i.test(s)) return '1 day trip';
+  if (/days?\s+(trip|expedition)/i.test(s)) return s;
+  const m = s.match(/^0*(\d+)\s*days?$/i);
+  if (m) {
+    const n = Number(m[1]);
+    return `${n} ${n === 1 ? 'day' : 'days'} trip`;
+  }
+  return s;
+}
+
+function getSidebarRibbonLabel(trip) {
+  const hay = `${trip.sourceSlug || ''} ${trip.title || ''}`.toLowerCase();
+  const isTour = trip.templateType === 'tour';
+  if (hay.includes('luxury')) {
+    if (isTour && (hay.includes('heli') || hay.includes('helicopter'))) return 'LUXURY HELI TOUR';
+    return isTour ? 'LUXURY TOUR' : 'LUXURY EXPEDITION';
+  }
+  if (isTour && (hay.includes('heli') || hay.includes('helicopter'))) return 'HELI TOUR';
+  if (!isTour && (hay.includes('peak') || hay.includes('climbing') || hay.includes('expedition'))) return 'PEAK EXPEDITION';
+  return 'BEST SELLER';
+}
+
 function buildBookingSidebarHtml(trip) {
   const p = trip.pricing || {};
   const isPor = p.priceOnRequest || !p.primaryPriceUsd;
-  const priceBlock = isPor
-    ? `<div style="margin-bottom: 16px;">
-              <span class="trip-price-request-badge">Price on Request</span>
-              <div style="font-size: 0.92rem; color: #4B5951; margin-top: 8px; font-weight: 600;">${escapeHtmlText(trip.durationDisplay)} • Custom / Private Group</div>
-            </div>`
-    : `<span style="font-size: 0.75rem; font-weight: 800; color: #4B5951; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">FROM</span>
-            <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;">
-              <span style="font-size: 2.5rem; font-weight: 800; color: #1B2921; line-height: 1;">$${p.primaryPriceUsd.toLocaleString()}</span>
-              <span style="font-size: 0.92rem; color: #65736B; font-weight: 500;">/ person</span>
-              <a href="#section-itinerary" style="font-size: 0.92rem; color: #4B5951; font-weight: 600; text-decoration: underline; margin-left: 4px;">${escapeHtmlText(trip.durationDisplay)}</a>
-            </div>
-            ${p.luxuryPriceUsd ? `<div style="font-size: 0.85rem; color: #176B4B; font-weight: 700; margin-bottom: 14px;">Luxury Package option: US$${p.luxuryPriceUsd.toLocaleString()} pp</div>` : ''}
-            ${p.groupTiers?.length ? `<div style="margin-bottom: 16px; background: #F7FAF7; border-radius: 10px; padding: 12px; font-size: 0.85rem; border: 1px solid #DDE6DF;">
-              ${p.groupTiers.map(t => `<div style="display: flex; justify-content: space-between; padding: 4px 0;"><span style="color: #65736B;">${escapeHtmlText(t.label)}</span><strong style="color: #1B2921;">$${t.priceUsd.toLocaleString()} / pp</strong></div>`).join('')}
-            </div>` : ''}`;
+  const isTour = trip.templateType === 'tour';
+  const durationLabel = formatSidebarDuration(trip.durationDisplay);
+  const ribbonLabel = getSidebarRibbonLabel(trip);
+  const leadBullet = isTour ? 'Tour Leading by well trained Team' : 'Trek Leading by well trained Team';
 
-  const primaryBtnText = isPor ? 'Request Custom Quote' : 'Book Now';
+  const priceBlock = isPor
+    ? `<!-- Pricing Header -->
+              <span style="font-size: 0.75rem; font-weight: 800; color: #4B5951; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">CUSTOM QUOTE</span>
+              <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+                <span style="font-size: 1.75rem; font-weight: 800; color: #1B2921; line-height: 1.15;">Price on Request</span>
+                <a href="#section-itinerary" style="font-size: 0.92rem; color: #4B5951; font-weight: 600; text-decoration: underline;">${escapeHtmlText(durationLabel)}</a>
+              </div>`
+    : `<!-- Pricing Header -->
+              <span style="font-size: 0.75rem; font-weight: 800; color: #4B5951; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">FROM</span>
+              <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;">
+                <span style="font-size: 2.5rem; font-weight: 800; color: #1B2921; line-height: 1;">$${p.primaryPriceUsd.toLocaleString()}</span>
+                <span style="font-size: 0.92rem; color: #65736B; font-weight: 500;">/ person</span>
+                <a href="#section-itinerary" style="font-size: 0.92rem; color: #4B5951; font-weight: 600; text-decoration: underline; margin-left: 4px;">${escapeHtmlText(durationLabel)}</a>
+              </div>`;
+
+  let tierRows = [];
+  if (isPor) {
+    tierRows = [
+      { label: '2 - 4 Persons', value: '5% Group Discount' },
+      { label: '5 - 8 Persons', value: '10% Group Discount' },
+      { label: '9+ Persons', value: '15% Off (Best Deal)', best: true }
+    ];
+  } else if (p.groupTiers?.length > 1) {
+    tierRows = p.groupTiers.map((t, i) => {
+      const isLast = i === p.groupTiers.length - 1;
+      const val = `$${t.priceUsd.toLocaleString()} / person${isLast ? ' (Best Deal)' : ''}`;
+      return { label: t.label, value: val, best: isLast };
+    });
+  } else {
+    const base = p.primaryPriceUsd;
+    tierRows = [
+      { label: '2 - 4 Persons', value: `$${Math.round(base * 0.95).toLocaleString()} / person` },
+      { label: '5 - 8 Persons', value: `$${Math.round(base * 0.9).toLocaleString()} / person` },
+      { label: '9+ Persons', value: `$${Math.round(base * 0.85).toLocaleString()} / person (Best Deal)`, best: true }
+    ];
+  }
+
+  const groupRowsHtml = tierRows.map((row, idx) => {
+    const isLast = idx === tierRows.length - 1;
+    const rowStyle = isLast
+      ? 'display: flex; justify-content: space-between; padding: 4px 0;'
+      : 'display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #DDE6DF;';
+    const valColor = row.best ? '#066A45' : '#1B2921';
+    return `                <div style="${rowStyle}">
+                  <span style="color: #65736B;">${escapeHtmlText(row.label)}</span>
+                  <strong style="color: ${valColor};">${escapeHtmlText(row.value)}</strong>
+                </div>`;
+  }).join('\n');
 
   return `<div class="sidebar-booking-card">
-            ${priceBlock}
-            <button type="button" class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(trip.title)}" style="width: 100%; padding: 14px; background: #087F52; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px;">${primaryBtnText}</button>
-            <button type="button" class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(trip.title)} Inquiry" style="width: 100%; padding: 12px; background: #FFFFFF; color: #1B2921; border: 1px solid #C7D3CB; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">Make an Enquiry</button>
-            <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 11px;">
-              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Licensed Local Himalayan Guides</span></li>
-              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Customizable Dates &amp; Group Pricing</span></li>
-              <li style="font-size: 0.9rem; font-weight: 600; color: #34463C; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>No Hidden Fees &amp; Transparent Terms</span></li>
-            </ul>
-            <div style="border-top: 1px dashed #C7D3CB; padding-top: 16px; display: flex; align-items: center; justify-content: space-between;">
-              <div>
-                <span style="font-size: 0.72rem; font-weight: 800; color: #65736B; text-transform: uppercase; display: block;">INSTANT HELP</span>
-                <strong style="font-size: 1.05rem; font-weight: 800; color: #1B2921;">+977 9851023285</strong>
+              <!-- Top Right Ribbon Badge -->
+              <div style="position: absolute; top: 18px; right: 0; background: #087F52; color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(8, 127, 82, 0.3);">
+                ${escapeHtmlText(ribbonLabel)}
               </div>
-              <a href="https://wa.me/9779851023285" target="_blank" rel="noopener" style="padding: 8px 14px; border-radius: 999px; background: #25D366; color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 0.85rem;">WhatsApp</a>
-            </div>
+
+              ${priceBlock}
+
+              <!-- Group Discount Accordion Toggle -->
+              <div class="group-discount-toggle" onclick="const table = this.nextElementSibling; const arrow = this.querySelector('.gd-arrow'); if (table.style.display === 'none') { table.style.display = 'block'; arrow.style.transform = 'rotate(180deg)'; } else { table.style.display = 'none'; arrow.style.transform = 'rotate(0deg)'; }" style="border-top: 1px dashed #C7D3CB; border-bottom: 1px dashed #C7D3CB; padding: 10px 0; margin-bottom: 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+                <span style="font-size: 0.78rem; font-weight: 800; color: #1B2921; text-transform: uppercase; letter-spacing: 0.04em;">WE OFFER GROUP DISCOUNT</span>
+                <span class="gd-arrow" style="font-size: 0.85rem; color: #1B2921; transition: transform 0.2s ease;">▼</span>
+              </div>
+
+              <!-- Group Discount Table (Hidden by default, expandable) -->
+              <div class="group-discount-content" style="display: none; margin-bottom: 18px; background: #F7FAF7; border-radius: 10px; padding: 12px; font-size: 0.85rem; border: 1px solid #DDE6DF;">
+${groupRowsHtml}
+              </div>
+
+              <!-- Action Buttons -->
+              <button type="button" class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(trip.title)}" style="width: 100%; padding: 14px; background: #087F52; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(8, 127, 82, 0.25); transition: background 0.2s;">
+                Book Now
+              </button>
+              <button type="button" class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(trip.title)}" style="width: 100%; padding: 12px; background: #FFFFFF; color: #1B2921; border: 1px solid #C7D3CB; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
+                Make an Enquiry
+              </button>
+
+              <!-- 5 Bullet Features with Emerald Sparkles -->
+              <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 11px;">
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #34463C;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#087F52" style="flex-shrink: 0;" aria-hidden="true"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>${leadBullet}</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #34463C;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#087F52" style="flex-shrink: 0;" aria-hidden="true"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>Hassle-Free &amp; Instant Booking</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #34463C;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#087F52" style="flex-shrink: 0;" aria-hidden="true"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>100% Customers Satisfaction</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #34463C;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#087F52" style="flex-shrink: 0;" aria-hidden="true"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>Reasonable Price &amp; Best Service</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #34463C;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#087F52" style="flex-shrink: 0;" aria-hidden="true"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>No Hidden Cost &amp; Secure Payment</span>
+                </li>
+              </ul>
+
+              <!-- Bottom Instant Help Footer Section -->
+              <div style="border-top: 1px dashed #C7D3CB; padding-top: 18px; display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                  <span style="font-size: 0.72rem; font-weight: 800; color: #65736B; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">INSTANT HELP</span>
+                  <strong style="font-size: 1.05rem; font-weight: 800; color: #1B2921;">Call or WhatsApp</strong>
+                </div>
+
+                <!-- Phone & WhatsApp Round Buttons -->
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <!-- Phone Call Button -->
+                  <a href="tel:+9779851023285" aria-label="Call Us" class="sidebar-contact-btn sidebar-contact-btn--call">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </a>
+
+                  <!-- WhatsApp Button -->
+                  <a href="https://wa.me/9779851023285" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Us" class="sidebar-contact-btn sidebar-contact-btn--whatsapp">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
           </div>`;
 }
 
@@ -1944,6 +2349,7 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
     '{{REVIEWS_SECTION}}': buildReviewsSectionHtml(trip, manifest),
     '{{FAQS_SECTION}}': buildFaqsHtml(trip),
     '{{BOOKING_SIDEBAR}}': buildBookingSidebarHtml(trip),
+    '{{MEDIA_MODAL}}': buildMediaModalHtml(trip),
     '{{INQUIRY_MODAL}}': inquiryModalHtml,
     '{{YML_SECTION}}': buildYmlHtml(trip, manifest),
     '{{TRIP_CHART_JSON}}': chartJson.replace(/</g, '\\u003c'),
