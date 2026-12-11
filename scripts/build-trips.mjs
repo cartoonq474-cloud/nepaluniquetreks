@@ -10,6 +10,14 @@ import {
   loadTripManifest,
   parseTripFilterArgs
 } from './lib/trip-utils.mjs';
+import { buildPackingSectionHtml } from './lib/packing-template.mjs';
+import { buildDetailsSectionHtml } from './lib/details-template.mjs';
+import { renderIncludesSection } from './lib/includes-template.mjs';
+import {
+  deriveSixHighlightCards,
+  getHighlightsShowcaseHeading,
+  renderHighlightsShowcaseHtml
+} from './lib/highlights-showcase.mjs';
 
 function smartTruncate(str = '', maxLen = 36) {
   const s = cleanSourceCopy(str);
@@ -77,19 +85,6 @@ function rewriteInternalLinksAndHighlights(overviewHtml, trip, manifest) {
 
 function cleanAssetUrl(relPath) {
   return `../../${encodeAssetPath(relPath)}`;
-}
-
-function selectGearProfileKey(trip) {
-  const cat = (trip.sourceCategory || '').toLowerCase();
-  const alt = Number(trip.maxElevationM || 1400);
-  const type = (trip.facts?.['treks type'] || '').toLowerCase();
-
-  if (cat.includes('expedition') || alt >= 6800) return 'expedition';
-  if (cat.includes('peak') || type.includes('climbing') || alt >= 5800) return 'peak-climbing';
-  if (cat.includes('off the beaten') || type.includes('camping')) return 'restricted-camping';
-  if (trip.durationDays <= 2) return 'day-hike';
-  if (alt >= 4000) return 'teahouse-high-pass';
-  return 'teahouse-low';
 }
 
 function deriveHighlights(trip, extractedHighlights = []) {
@@ -167,13 +162,9 @@ function buildHeroHtml(trip) {
   while (imgs.length < 5 && imgs.length > 0) imgs.push(imgs[0]);
 
   const imgSrc = i => cleanAssetUrl(imgs[i] || 'images/logo.png');
-  const pillText = `${trip.regionLabel} • ${trip.facts?.grade || trip.sourceCategory}`;
 
   return `    <section style="padding: 30px 0 10px 0; background: var(--color-neutral-50);">
       <div class="container">
-        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-          <span class="pill pill-copper" style="margin-bottom: 0;">${escapeHtmlText(pillText)}</span>
-        </div>
         <h1 class="trek-hero-title" style="font-size: 2.8rem; margin-top: 6px; margin-bottom: 8px; color: var(--color-primary-navy);">${escapeHtmlText(trip.title)}</h1>
         <p style="font-size: 1.15rem; color: var(--color-neutral-600); line-height: 1.7; margin-top: 12px; margin-bottom: 0;">
           ${escapeHtmlText(trip.heroLead)}
@@ -442,22 +433,57 @@ const FACTS_ICONS = {
   users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   guide: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
   permit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/></svg>',
+  calendar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
   peak: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>'
 };
 
-function getFactsEditionPill(trip) {
+function getTourExtraFacts(trip, f) {
   const hay = `${trip.sourceSlug || ''} ${trip.title || ''} ${trip.regionLabel || ''}`.toLowerCase();
-  if (trip.templateType === 'tour') {
-    if (hay.includes('luxury') && (hay.includes('heli') || hay.includes('helicopter'))) return 'Luxury Helicopter Edition';
-    if (hay.includes('heli') || hay.includes('helicopter')) return 'Himalayan Helicopter Edition';
-    if (hay.includes('luxury')) return 'Luxury Nepal Tour Edition';
-    if (hay.includes('safari') || hay.includes('national-park')) return 'Wildlife Safari Edition';
-    return 'Guided Nepal Tour Edition';
+
+  let tourStyle = f['treks type'] ? smartTruncate(f['treks type'], 30) : '';
+  if (!tourStyle || /^tour$/i.test(tourStyle)) {
+    if (hay.includes('heli') || hay.includes('helicopter')) tourStyle = 'Helicopter Sightseeing';
+    else if (hay.includes('safari') || hay.includes('bardiya') || hay.includes('chitwan')) tourStyle = 'Wildlife Safari Tour';
+    else if (hay.includes('jeep') || hay.includes('overland')) tourStyle = 'Overland 4WD Tour';
+    else if (hay.includes('homestay') || hay.includes('village')) tourStyle = 'Village Homestay Tour';
+    else if (hay.includes('honeymoon')) tourStyle = 'Private Romantic Tour';
+    else if (hay.includes('luxury')) tourStyle = 'Luxury Private Tour';
+    else if (hay.includes('buddhist') || hay.includes('vesak') || hay.includes('lumbini')) tourStyle = 'Spiritual Heritage Tour';
+    else tourStyle = 'Private Cultural Tour';
   }
-  if (hay.includes('luxury')) return 'Luxury Lodge Edition';
-  if (hay.includes('peak') || hay.includes('climbing') || hay.includes('expedition')) return 'Peak Climbing Expedition';
-  if (/dolpo|mustang|manaslu|tsum|nar-phu|kanchenjunga|makalu|rolwaling|dhaulagiri/.test(hay)) return 'Himalayan Expedition Edition';
-  return 'Guided Himalayan Trek';
+
+  let tourRegion = trip.regionLabel && !/^nepal$/i.test(trip.regionLabel) ? trip.regionLabel : '';
+  if (!tourRegion) {
+    if (hay.includes('mustang')) tourRegion = 'Upper Mustang';
+    else if (hay.includes('everest')) tourRegion = 'Everest Region';
+    else if (hay.includes('bardiya')) tourRegion = 'Bardiya National Park';
+    else if (hay.includes('chitwan') && hay.includes('pokhara')) tourRegion = 'KTM, Pokhara & Chitwan';
+    else if (hay.includes('chitwan') || hay.includes('safari')) tourRegion = 'Chitwan National Park';
+    else if (hay.includes('lumbini') && hay.includes('pokhara')) tourRegion = 'KTM, Pokhara & Lumbini';
+    else if (hay.includes('lumbini') || hay.includes('vesak')) tourRegion = 'Kathmandu & Lumbini';
+    else if (hay.includes('pokhara') && hay.includes('kathmandu')) tourRegion = 'Kathmandu & Pokhara';
+    else if (hay.includes('pokhara')) tourRegion = 'Pokhara Valley';
+    else if (hay.includes('nagarkot') || hay.includes('kathmandu')) tourRegion = 'Kathmandu Valley';
+    else tourRegion = 'Nepal Heritage Circuit';
+  }
+
+  let permitsVal = 'Monument & Park Access';
+  let permitsSub = 'Coordinated site entry';
+  if (hay.includes('mustang')) {
+    permitsVal = 'RAP & ACAP Permits';
+    permitsSub = 'Restricted area permits handled';
+  } else if (hay.includes('everest') && hay.includes('heli')) {
+    permitsVal = 'Sagarmatha Entry Permit';
+    permitsSub = 'Park & heli permits arranged';
+  } else if (hay.includes('safari') || hay.includes('chitwan') || hay.includes('bardiya')) {
+    permitsVal = 'National Park Entry';
+    permitsSub = 'Jungle & park permits included';
+  } else if (hay.includes('annapurna') || hay.includes('ghandruk') || hay.includes('ghale') || hay.includes('sirubari')) {
+    permitsVal = 'ACAP & Site Permits';
+    permitsSub = 'Conservation & village entry';
+  }
+
+  return { tourStyle, tourRegion, permitsVal, permitsSub };
 }
 
 function getDifficultySub(diff, isTour) {
@@ -508,7 +534,7 @@ function buildFactsGrid(trip) {
   const altHtml = `<span data-altitude-m="${trip.maxElevationM}">${escapeHtmlText(altVal)}</span>`;
   const seasonVal = f['best season'] || (isTour ? 'Year-Round' : 'Spring & Autumn');
   const seasonSub = /year/i.test(seasonVal) ? 'All seasons welcome' : 'Mar–May & Sep–Nov';
-  const editionPill = getFactsEditionPill(trip);
+  const tourExtra = isTour ? getTourExtraFacts(trip, f) : null;
 
   const spotlightItems = [
     spotlightTile('Duration', escapeHtmlText(durationVal), durationSub, FACTS_ICONS.clock),
@@ -521,12 +547,16 @@ function buildFactsGrid(trip) {
     ? [
         specTile('Destination', 'Nepal', 'Curated cultural & nature route', FACTS_ICONS.pin),
         specTile('Activity', f.activity || 'Sightseeing & Tour', 'Guided experiences', FACTS_ICONS.compass),
+        specTile('Tour Style', tourExtra.tourStyle, 'Private & customizable pace', FACTS_ICONS.home),
+        specTile('Tour Region', tourExtra.tourRegion, 'Curated regional itinerary', FACTS_ICONS.globe),
         specTile('Accommodation', f.accommodation || 'Boutique & Star Hotels', 'Comfortable city stays', FACTS_ICONS.bed),
         specTile('Transport', f.transportation || 'Private Tourist Vehicle', 'Door-to-door transfers', FACTS_ICONS.travel),
         specTile('Meals', 'Breakfast & Package Meals', 'Selected local dining', FACTS_ICONS.utensils),
         specTile('Group Size', '1–12 Travelers', 'Private departures available', FACTS_ICONS.users),
         specTile('Guide Support', 'Licensed Local Guide', 'English-speaking specialist', FACTS_ICONS.guide),
-        specTile('Start / End Point', 'Kathmandu', 'Airport pick-up & drop', FACTS_ICONS.route)
+        specTile('Start / End Point', 'Kathmandu', 'Airport pick-up & drop', FACTS_ICONS.route),
+        specTile('Departure Style', 'Private & Small Group', 'Daily flexible start dates', FACTS_ICONS.calendar),
+        specTile('Permits & Entry', tourExtra.permitsVal, tourExtra.permitsSub, FACTS_ICONS.permit)
       ]
     : [
         specTile('Destination', 'Nepal', 'Himalayan trekking corridor', FACTS_ICONS.pin),
@@ -553,10 +583,6 @@ function buildFactsGrid(trip) {
             <h2 class="abc-facts-title">Key Trip Facts</h2>
             <p class="abc-facts-subtitle">&bull; ${escapeHtmlText(trip.title)}</p>
           </div>
-          <span class="abc-facts-pill">
-            ${FACTS_ICONS.star}
-            ${escapeHtmlText(editionPill)}
-          </span>
         </div>
 
         <!-- Tier 1: 4 Primary Headline Metrics -->
@@ -564,7 +590,7 @@ function buildFactsGrid(trip) {
 ${spotlightItems.join('\n')}
         </div>
 
-        <!-- Tier 2: Structured Operational & Experience Details -->
+        <!-- Tier 2: 12 Structured Operational & Experience Details (4x3 Compact Grid) -->
         <div class="abc-facts-grid">
 ${specItems.join('\n')}
         </div>
@@ -744,56 +770,73 @@ function buildWhyBookHtml(trip) {
 
 function buildOverviewHtml(trip, manifest) {
   const { cleanedOverviewHtml, extractedHighlights } = rewriteInternalLinksAndHighlights(trip.overviewHtml, trip, manifest);
-  const highlights = deriveHighlights(trip, extractedHighlights);
-  const cards = highlights.map(h => `<div style="display: flex; gap: 12px; align-items: flex-start;">
-              <div style="color: #087F52; flex-shrink: 0; margin-top: 2px;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-              <div>
-                ${h.title ? `<strong style="color: #1B2921; font-size: 0.98rem; display: block;">${escapeHtmlText(h.title)}</strong>
-                <span style="font-size: 0.88rem; color: #65736B; line-height: 1.5;">${escapeHtmlText(h.desc)}</span>` : `<span style="font-size: 0.92rem; font-weight: 500; color: #1B2921; line-height: 1.55; display: block;">${escapeHtmlText(h.desc)}</span>`}
-              </div>
-            </div>`).join('\n            ');
+  const cards = deriveSixHighlightCards(trip, extractedHighlights);
+  const { title, subtitle } = getHighlightsShowcaseHeading(trip);
+  const highlightsShowcaseHtml = renderHighlightsShowcaseHtml({ title, subtitle, cards, indent: '            ' });
 
   return `<section id="section-overview" class="trek-detail-section">
             <h2 class="trek-section-title">${trip.templateType === 'tour' ? 'Tour Overview' : 'Trek Overview'}</h2>
-            <div style="background: #F7FAF7; border: 1px solid #DDE6DF; border-radius: 16px; padding: 26px; margin: 18px 0 28px;">
-              <h3 style="font-size: 1.25rem; color: #1B2921; margin: 0 0 18px 0;">${trip.templateType === 'tour' ? 'Tour Highlights' : 'Trip Highlights'}</h3>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;">
-                ${cards}
-              </div>
-            </div>
             <div class="trip-overview-prose">
               ${cleanedOverviewHtml || `<p>${escapeHtmlText(cleanSourceCopy(trip.heroLead))}</p>`}
             </div>
-            ${buildWhyBookHtml(trip)}
+
+${highlightsShowcaseHtml}
+${buildWhyBookHtml(trip)}
           </section>`;
 }
 
 function buildItineraryHtml(trip) {
-  const dayCards = (trip.itinerary || []).map((d, idx) => {
+  const days = trip.itinerary || [];
+  const DAY_PIN_SVG = '<svg class="abc-itin-day-pin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+  const CLOCK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+  const ROUTE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>';
+  const HOME_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
+  const MEALS_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>';
+
+  // Identify peak/highest-altitude day on multi-day treks
+  let peakIdx = -1;
+  if (trip.templateType !== 'tour' && days.length >= 3) {
+    let maxAlt = 0;
+    const day1Alt = Number(days[0]?.altitudeM || 0);
+    days.forEach((d, idx) => {
+      const alt = Number(d.altitudeM || 0);
+      if (alt > maxAlt) {
+        maxAlt = alt;
+        peakIdx = idx;
+      } else if (alt === maxAlt && maxAlt >= 2500 && /base camp|summit|pass|peak|lake|viewpoint|sanctuary/i.test(d.title || '')) {
+        peakIdx = idx;
+      }
+    });
+    if (maxAlt < 2500 || maxAlt <= day1Alt) peakIdx = -1;
+  }
+
+  const dayCards = days.map((d, idx) => {
     const altHtml = d.altitudeM
       ? `Approx. <span data-altitude-m="${d.altitudeM}">${d.altitudeM.toLocaleString()} m / ${Math.round(d.altitudeM * 3.28084).toLocaleString()} ft</span>`
       : escapeHtmlText(trip.regionLabel);
     const metrics = [];
-    if (d.walkingTime) metrics.push(`<div class="itinerary-metric-item"><span>Duration: ${escapeHtmlText(d.walkingTime)}</span></div>`);
-    if (d.distanceKm) metrics.push(`<div class="itinerary-metric-item"><span>Distance: ${escapeHtmlText(d.distanceKm)}</span></div>`);
-    if (d.accommodation) metrics.push(`<div class="itinerary-metric-item"><span>Accommodation: ${escapeHtmlText(d.accommodation)}</span></div>`);
+    if (d.walkingTime) metrics.push(`<div class="itinerary-metric-item">${CLOCK_SVG}<span><strong>Duration:</strong> ${escapeHtmlText(d.walkingTime)}</span></div>`);
+    if (d.distanceKm) metrics.push(`<div class="itinerary-metric-item">${ROUTE_SVG}<span><strong>Distance:</strong> ${escapeHtmlText(d.distanceKm)}</span></div>`);
+    if (d.accommodation) metrics.push(`<div class="itinerary-metric-item">${HOME_SVG}<span><strong>Accommodation:</strong> ${escapeHtmlText(d.accommodation)}</span></div>`);
+    const isPeak = idx === peakIdx;
+    const cardClasses = ['itinerary-card', idx === 0 ? 'active' : '', isPeak ? 'abc-itin-card--peak' : ''].filter(Boolean).join(' ');
 
-    return `<div class="itinerary-card${idx === 0 ? ' active' : ''}">
+    return `<div id="itin-day-${d.day}" class="${cardClasses}">
                 <div class="itinerary-header">
                   <div class="itinerary-header-left">
-                    <h4 class="itinerary-day-title-new"><span class="day-label">Day ${d.day}:</span> ${escapeHtmlText(d.title)}</h4>
+                    <h4 class="itinerary-day-title-new"><span class="day-label">${DAY_PIN_SVG}Day ${d.day}</span> ${escapeHtmlText(d.title)}</h4>
                     <p class="itinerary-day-subtitle-new">${altHtml}</p>
                   </div>
                   <div class="itinerary-header-right">
-                    <div class="itinerary-toggle-btn-new">
+                    <div class="itinerary-toggle-btn-new" aria-hidden="true">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </div>
                   </div>
                 </div>
-                <div class="itinerary-content"${idx === 0 ? ' style="max-height: 1200px;"' : ''}>
+                <div class="itinerary-content"${idx === 0 ? ' style="max-height: 2000px;"' : ''}>
                   <div class="itinerary-content-inner">
                     ${metrics.length ? `<div class="itinerary-metrics-list">${metrics.join('')}</div>` : ''}
-                    ${d.meals ? `<div class="itinerary-meta-box"><div class="itinerary-meta-box-item"><span>Meals: ${escapeHtmlText(d.meals)}</span></div></div>` : ''}
+                    ${d.meals ? `<div class="itinerary-meta-box"><div class="itinerary-meta-box-item">${MEALS_SVG}<span>Meals: ${escapeHtmlText(d.meals)}</span></div></div>` : ''}
                     <div class="itinerary-description">
                       <p>${escapeHtmlText(d.description)}</p>
                     </div>
@@ -803,26 +846,25 @@ function buildItineraryHtml(trip) {
   }).join('\n              ');
 
   return `<section id="section-itinerary" class="trek-detail-section">
-            <h2 class="trek-section-title">${escapeHtmlText(trip.title)} Itinerary: Day by Day</h2>
-            <p style="color: var(--color-neutral-700); font-size: 1.05rem; margin: 14px 0 24px; line-height: 1.7;">
+            <div class="abc-itin-header">
+              <div>
+                <h2 class="trek-section-title" style="margin: 0;">${escapeHtmlText(trip.title)} Itinerary: Day by Day</h2>
+                <div class="abc-itin-title-accent" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p class="abc-itin-intro">
               ${escapeHtmlText(trip.durationDisplay)} program for ${escapeHtmlText(trip.title)}. Daily timings and sequences remain flexible according to weather, flight operations, and group pace.
             </p>
+            <div class="abc-itin-controls">
+              <button type="button" id="toggle-all-itinerary" class="abc-itin-expand-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                <span>Expand All</span>
+              </button>
+            </div>
             <div class="itinerary-timeline">
               ${dayCards}
             </div>
           </section>`;
-}
-
-function renderIncExcCards(items, isInclude) {
-  const iconSvg = isInclude
-    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="16 10 11 15 8 12"></polyline></svg>`
-    : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
-  return items.map(item => `<div class="inc-exc-card${isInclude ? '' : ' exclude-card'}">
-                  <div class="inc-exc-icon-box">${iconSvg}</div>
-                  <div class="inc-exc-card-content">
-                    <div class="inc-exc-card-title">${escapeHtmlText(item)}</div>
-                  </div>
-                </div>`).join('\n                ');
 }
 
 function sanitizePkgItems(items = [], trip) {
@@ -876,35 +918,40 @@ function buildIncludesHtml(trip) {
           'Personal equipment, snacks, drinks, and crew tips'
         ]
       }];
-  const pkgs = rawPkgs.map(p => ({
-    ...p,
-    includes: sanitizePkgItems(p.includes, trip),
-    excludes: sanitizePkgItems(p.excludes, trip)
-  }));
+  const defaultExcludes = trip.templateType === 'tour'
+    ? [
+        'International airfare and Nepal entry visa fees',
+        'Comprehensive personal travel and medical insurance',
+        'Meals not specified in the itinerary, drinks, and bar bills',
+        'Personal expenses, souvenirs, and customary tips for guide and driver'
+      ]
+    : [
+        'International airfare and Nepal entry visa fees',
+        'Comprehensive travel and high-altitude emergency evacuation insurance',
+        'Personal trekking equipment, beverages, snacks, hot showers, Wi-Fi, and battery charging',
+        'Customary tips and gratuities for guide and support crew'
+      ];
 
-  const tabBar = pkgs.length > 1
-    ? `<div class="pkg-cost-tabs">${pkgs.map((p, i) => `<button type="button" class="pkg-cost-tab-btn${i === 0 ? ' active' : ''}" data-pkg-tab="${escapeHtmlAttr(p.key)}">${escapeHtmlText(p.title)}</button>`).join('')}</div>`
-    : '';
+  const pkgs = rawPkgs.map(p => {
+    const cleanInc = sanitizePkgItems(p.includes, trip);
+    const cleanExc = sanitizePkgItems(p.excludes, trip);
+    return {
+      ...p,
+      title: cleanSourceCopy(p.title || 'Regular Package').replace(/\bPackage\s+Package\b/gi, 'Package'),
+      includes: cleanInc,
+      excludes: cleanExc.length ? cleanExc : defaultExcludes
+    };
+  });
 
-  const panels = pkgs.map((p, i) => `<div class="pkg-cost-panel${i === 0 ? ' active' : ''}" data-pkg-panel="${escapeHtmlAttr(p.key)}">
-              <div class="inc-exc-section-title-wrapper">
-                <h2 class="inc-exc-section-title">What is Included (${escapeHtmlText(p.title)})</h2>
-                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
-              </div>
-              <div class="inc-exc-grid">${renderIncExcCards(p.includes, true)}</div>
-              <div class="inc-exc-section-title-wrapper">
-                <h2 class="inc-exc-section-title">What is Excluded</h2>
-                <div style="width: 48px; height: 4px; background: #ef4444; border-radius: 2px; margin-top: 8px;"></div>
-              </div>
-              <div class="inc-exc-grid">${renderIncExcCards(p.excludes, false)}</div>
-            </div>`).join('\n');
-
-  return `<section id="section-includes" class="trek-detail-section">
-            <div class="inc-exc-container">
-              ${tabBar}
-              ${panels}
-            </div>
-          </section>`;
+  const slugTitle = `${trip.sourceSlug || ''} ${trip.title || ''}`;
+  return renderIncludesSection({
+    title: trip.title,
+    templateType: trip.templateType || 'trek',
+    isLuxury: /luxury/i.test(slugTitle),
+    isHeli: /\bheli(?:copter)?\b/i.test(slugTitle),
+    packages: pkgs,
+    hasBookingSection: trip.templateType !== 'tour'
+  });
 }
 
 function buildDatesHtml(trip) {
@@ -1010,82 +1057,11 @@ function buildDatesHtml(trip) {
 }
 
 function buildPackingHtml(trip, gearProfiles) {
-  const key = selectGearProfileKey(trip);
-  const profile = gearProfiles[key] || gearProfiles['teahouse-low'];
-  const totalCount = profile.categories.reduce((sum, c) => sum + c.items.length, 0);
-
-  const sections = profile.categories.map(cat => `<div class="gear-section">
-              <h3 class="gear-section-title">${escapeHtmlText(cat.title)} <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(${cat.items.length} items)</span></h3>
-              <div class="gear-grid">
-                ${cat.items.map(item => `<div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="${escapeHtmlAttr(item.id)}" class="gear-item-checkbox" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">${escapeHtmlText(item.name)}</span>
-                  <span class="gear-item-desc">${escapeHtmlText(item.desc)} • <strong>${escapeHtmlText(item.qty)}</strong></span>
-                </div>`).join('')}
-              </div>
-            </div>`).join('\n');
-
-  return `<section id="section-packing" class="trek-detail-section">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 16px; flex-wrap: wrap;">
-              <div>
-                <h2 class="trek-section-title" style="margin-bottom: 8px;">Packing List for ${escapeHtmlText(trip.title)}</h2>
-                <span style="font-size: 0.95rem; color: var(--color-neutral-600); font-weight: 500;">${escapeHtmlText(profile.rentalNote)}</span>
-              </div>
-              <div class="itinerary-meta-pill" style="font-size: 1rem; padding: 8px 18px; background: var(--color-glacier-bg); color: var(--color-primary-navy); border-radius: 12px; font-weight: 700;">
-                Packed: <strong><span class="gear-checked-count">0</span> / <span class="gear-total-count">${totalCount}</span></strong>
-              </div>
-            </div>
-            ${sections}
-          </section>`;
+  return buildPackingSectionHtml(trip, gearProfiles);
 }
 
-function buildDetailsHtml(trip) {
-  const f = trip.facts || {};
-  const cards = [
-    {
-      id: 'accommodation',
-      title: `Accommodation & Meals (${f.accommodation || 'Hotel & Teahouse'})`,
-      body: `<p>Accommodation follows the package grade (${escapeHtmlText(f.accommodation || 'Hotel, Lodge & Teahouse')}) in Kathmandu and along the ${escapeHtmlText(trip.regionLabel)} route. Check your package Includes section for included meals and Kathmandu hotel nights.</p>`
-    },
-    {
-      id: 'permits',
-      title: 'Permits & Local Logistics',
-      body: `<p>Transportation is arranged via ${escapeHtmlText(f.transportation || 'private vehicle / scheduled domestic transport')}. Applicable permits listed in the package inclusions are arranged by Nepal Unique Treks prior to departure.</p>`
-    },
-    {
-      id: 'difficulty',
-      title: `Route Difficulty & Elevation (${f['max elevation'] || `${trip.maxElevationM} m`})`,
-      body: `<p>${escapeHtmlText(trip.title)} is rated <strong>${escapeHtmlText(f.grade || 'Moderate')}</strong> with a maximum elevation of <strong>${escapeHtmlText(f['max elevation'] || `${trip.maxElevationM} m`)}</strong>. Follow your guide's pacing and stay hydrated throughout the ${escapeHtmlText(trip.durationDisplay)} itinerary.</p>`
-    },
-    {
-      id: 'season',
-      title: `Best Time to Visit (${f['best season'] || 'Spring & Autumn'})`,
-      body: `<p>Recommended operating season on the source page: <strong>${escapeHtmlText(f['best season'] || 'Spring & Autumn')}</strong>. ${trip.usefulInfoHtml ? 'Additional official notes from the source page follow below.' : ''}</p>${trip.usefulInfoHtml ? `<div class="trip-overview-prose">${trip.usefulInfoHtml}</div>` : ''}`
-    }
-  ];
-
-  const cardsHtml = cards.map((c, idx) => `<div class="detail-accordion-card${idx === 0 ? ' active' : ''}" data-detail-id="${c.id}">
-                  <div class="detail-accordion-header">
-                    <div class="detail-accordion-header-left">
-                      <h3 class="detail-accordion-title">${escapeHtmlText(c.title)}</h3>
-                    </div>
-                    <div class="detail-accordion-chevron">∨</div>
-                  </div>
-                  <div class="detail-accordion-content"${idx === 0 ? ' style="max-height: 1200px;"' : ''}>
-                    <div class="detail-accordion-content-inner">${c.body}</div>
-                  </div>
-                </div>`).join('\n                ');
-
-  return `<section id="section-details" class="trek-detail-section">
-            <div class="details-section-container">
-              <div class="details-title-wrapper">
-                <h2 class="details-main-title">Read before you book: ${escapeHtmlText(trip.title)}</h2>
-                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
-              </div>
-              <p class="details-subtitle-text">Practical logistics derived directly from this package's route facts, inclusions, and elevation profile.</p>
-              <div class="detail-accordion-list">${cardsHtml}</div>
-            </div>
-          </section>`;
+function buildDetailsHtml(trip, manifest) {
+  return buildDetailsSectionHtml(trip, manifest);
 }
 
 function buildMapHtml(trip) {
@@ -1432,6 +1408,55 @@ function getSidebarRibbonLabel(trip) {
   if (isTour && (hay.includes('heli') || hay.includes('helicopter'))) return 'HELI TOUR';
   if (!isTour && (hay.includes('peak') || hay.includes('climbing') || hay.includes('expedition'))) return 'PEAK EXPEDITION';
   return 'BEST SELLER';
+}
+
+// Shared Expedition Booking CTA (#section-booking) — styled by `.exp-booking-cta*` rules in index.css
+function buildBookingCtaHtml(trip) {
+  const isTour = trip.templateType === 'tour';
+  const noun = isTour ? 'tour' : 'trek';
+  const suitability = isTour ? 'travel style or schedule' : 'fitness or schedule';
+  const guideTrust = isTour ? 'Licensed Local Nepal Tour Guides' : 'Certified High-Altitude Sherpa Guides';
+  const tripName = String(trip.title || '').trim();
+  const heading = /^The\s+/i.test(tripName) ? `Book ${tripName}` : `Book the ${tripName}`;
+  const daysNum = Number(trip.durationDays) || 0;
+  const durPhrase = daysNum ? `${daysNum}-day itinerary` : 'itinerary';
+  const inquiryTitle = daysNum ? `${tripName} (${daysNum} ${daysNum === 1 ? 'Day' : 'Days'})` : tripName;
+  const waText = encodeURIComponent(`Hello Nepal Unique Treks, I am inquiring about the ${tripName}`);
+  const checkSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const trustItem = (label) => `<span class="exp-booking-cta-trust-item">
+                    ${checkSvg}
+                    ${label}
+                  </span>`;
+
+  return `<!-- Section: Booking CTA -->
+          <section id="section-booking" class="trek-detail-section">
+            <div class="exp-booking-cta">
+              <div class="exp-booking-cta-inner">
+                <h2 class="exp-booking-cta-title">${escapeHtmlText(heading)}</h2>
+                <p class="exp-booking-cta-desc">
+                  Send us your preferred travel dates, number of travellers and any questions about the ${noun}. We&rsquo;ll check availability and confirm the price and arrangements for your group. If you are unsure whether the ${durPhrase} suits your ${suitability}, tell us what you have in mind so we can help you plan.
+                </p>
+
+                <div class="exp-booking-cta-actions">
+                  <button type="button" class="exp-booking-cta-btn exp-booking-cta-btn--enquire open-inquiry-btn" data-trek-title="${escapeHtmlAttr(inquiryTitle)}">
+                    Enquire Now
+                  </button>
+                  <a href="https://wa.me/9779851023285?text=${waText}" target="_blank" rel="noopener noreferrer" class="exp-booking-cta-btn exp-booking-cta-btn--whatsapp">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: block; flex-shrink: 0;"><path d="M12 3C6.9 3 2.8 6.8 2.8 11.5c0 1.8.6 3.5 1.7 4.9L3.2 21l4.8-1.3c1.2.5 2.6.8 4 .8 5.1 0 9.2-3.8 9.2-8.5S17.1 3 12 3z"/></svg>
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                </div>
+
+                <div class="exp-booking-cta-divider" aria-hidden="true"></div>
+
+                <div class="exp-booking-cta-trust">
+                  ${trustItem('100% Guaranteed Departures')}
+                  ${trustItem('2&ndash;4 Hr Response Time')}
+                  ${trustItem(guideTrust)}
+                </div>
+              </div>
+            </div>
+          </section>`;
 }
 
 function buildBookingSidebarHtml(trip) {
@@ -1887,8 +1912,8 @@ const VERIFIED_CUSTOMER_REVIEWS = [
     country: 'Verified Guest',
     date: 'January 2026',
     title: 'Best guide team, cultural sightseeing & scenic Himalayan sunrise views',
-    trekLabel: 'Kathmandu & Chitwan Heritage Tour',
-    trekPath: 'tour/kathmandu-pokhara-chitwan-tour/',
+    trekLabel: 'Nepal Tours Package',
+    trekPath: 'tour/nepal-tours-package/',
     body: 'Every transfer, boutique hotel, UNESCO Durbar Square tour, and sunrise viewpoint worked like clockwork. Our guide explained centuries of Newari architecture with warmth and ensured every family member enjoyed both cultural depth and mountain vistas without rushing.',
     photos: [
       { src: 'images/packages/tours/nepal-tours-package-basantapur.jpg', alt: 'Basantapur Durbar Square heritage courtyard' },
@@ -2322,7 +2347,7 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
     '{{INCLUDES_SECTION}}': buildIncludesHtml(trip),
     '{{DATES_SECTION}}': buildDatesHtml(trip),
     '{{PACKING_SECTION}}': buildPackingHtml(trip, gearProfiles),
-    '{{DETAILS_SECTION}}': buildDetailsHtml(trip),
+    '{{DETAILS_SECTION}}': buildDetailsHtml(trip, manifest),
     '{{ALTITUDE_SECTION}}': `<section id="section-altitude-profile" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Altitude Profile of ${escapeHtmlText(trip.title)}</h2>
@@ -2342,10 +2367,7 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
             </div>
           </section>`,
     '{{MAP_SECTION}}': buildMapHtml(trip),
-    '{{BOOKING_SECTION}}': `<section id="section-booking" class="trek-detail-section">
-            <h2 class="trek-section-title">${trip.templateType === 'tour' ? 'Book This Tour' : 'Book This Trek'}</h2>
-            <p style="color: var(--color-neutral-700); font-size: 1.05rem; line-height: 1.7;">Contact our Kathmandu coordinators using the booking panel for private or fixed-group departures.</p>
-          </section>`,
+    '{{BOOKING_SECTION}}': buildBookingCtaHtml(trip),
     '{{REVIEWS_SECTION}}': buildReviewsSectionHtml(trip, manifest),
     '{{FAQS_SECTION}}': buildFaqsHtml(trip),
     '{{BOOKING_SIDEBAR}}': buildBookingSidebarHtml(trip),

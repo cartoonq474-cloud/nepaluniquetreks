@@ -1,191 +1,711 @@
 {
   "profiles": {
     "day-hike": {
-      "rentalNote": "Light day-hike gear available to rent or arrange through our Kathmandu office.",
+      "rentalNote": "Need poles, a daypack, or rain shell for your day hike? Top-grade gear is available in Kathmandu (Thamel) and Pokhara (Lakeside), and your guide checks your essentials at pick-up.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Hotel Storage Luggage",
+          "pill": "Left at hotel",
+          "desc": "Leave main suitcases safely with your Kathmandu or Pokhara hotel concierge and travel light along the ridge."
+        },
+        {
+          "type": "daypack",
+          "title": "Hiking Daypack (20–30L)",
+          "pill": "3–5 kg max",
+          "desc": "Carried by you during the hike: 1.5–2L water, rain jacket, fleece, sunscreen, snacks, camera, and cash."
+        }
+      ],
       "categories": [
         {
-          "title": "Hiking Essentials",
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Breathable Trail Layers",
           "items": [
-            { "id": "gear-daypack", "name": "Daypack (20–30L)", "desc": "Comfortable shoulder straps and rain cover", "qty": "1" },
-            { "id": "gear-boots", "name": "Trail Shoes / Hiking Boots", "desc": "Broken-in footwear with good trail grip", "qty": "1 pair" },
-            { "id": "gear-poles", "name": "Trekking Poles", "desc": "Helpful for steep stone staircases and descents", "qty": "1 pair" },
-            { "id": "gear-bottles", "name": "Reusable Water Bottles (1.5–2L)", "desc": "Stay hydrated along valley ridges", "qty": "2" }
+            { "id": "gear-shirts", "name": "Moisture-wicking hiking t-shirt", "desc": "Lightweight synthetic or merino wool — dries quickly on steep climbs", "qty": "1–2 pcs" },
+            { "id": "gear-longsleeve", "name": "Lightweight long-sleeve sun shirt", "desc": "UPF protection and warmth for shaded forest trails or breezy ridges", "qty": "1 pc" },
+            { "id": "gear-fleece", "name": "Light fleece or packable insulated vest", "desc": "Extra core warmth for crisp early-morning sunrise viewpoints", "qty": "1 pc" },
+            { "id": "gear-windshell", "name": "Packable windproof & waterproof jacket", "desc": "Compact rain shell for sudden afternoon valley showers and ridgeline wind", "qty": "1 pc" },
+            { "id": "gear-pants", "name": "Stretchable quick-dry hiking trousers", "desc": "Comfortable nylon trail pants or convertible zip-off trousers", "qty": "1 pair" },
+            { "id": "gear-socks-spare", "name": "Breathable merino or synthetic hiking socks", "desc": "Cushioned trail pair plus a spare dry pair in your daypack", "qty": "2 pairs" }
           ]
         },
         {
-          "title": "Clothing & Sun Protection",
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Footwear & Sun Protection",
           "items": [
-            { "id": "gear-base", "name": "Moisture-Wicking Base Layer", "desc": "Breathable hiking shirt for steady climbs", "qty": "1" },
-            { "id": "gear-windjacket", "name": "Light Wind/Rain Shell", "desc": "Packable layer for sudden afternoon breezes", "qty": "1" },
-            { "id": "gear-pants", "name": "Light Trekking Trousers", "desc": "Stretchable outdoor pants", "qty": "1 pair" },
-            { "id": "gear-sunhat", "name": "Sun Hat, Sunglasses & Sunscreen", "desc": "UV protection on exposed hilltops", "qty": "1 set" }
+            { "id": "gear-boots", "name": "Broken-in trail shoes or hiking boots", "desc": "Grippy lugged sole for stone steps, forest roots, and uneven dirt paths", "qty": "1 pair" },
+            { "id": "gear-sunhat", "name": "Wide-brim sun hat or breathable cap", "desc": "Shields face and neck across open hilltops and terraced viewpoints", "qty": "1 pc" },
+            { "id": "gear-sunglasses", "name": "UV400 polarized sunglasses", "desc": "Reduces glare during bright Himalayan sunrise and valley panoramas", "qty": "1 pair" },
+            { "id": "gear-buff", "name": "Lightweight neck gaiter or buff", "desc": "Protects against trail dust on dry jeep tracks and chilly morning breezes", "qty": "1 pc" },
+            { "id": "gear-gloves-light", "name": "Light fleece liner gloves (winter/dawn)", "desc": "Helpful for pre-dawn viewpoint hikes between November and February", "qty": "1 pair" },
+            { "id": "gear-rain-poncho", "name": "Emergency packable poncho (monsoon)", "desc": "Light backup layer for June–September valley showers", "qty": "1 pc" }
           ]
         },
         {
-          "title": "Personal & Documents",
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Daypack, Hydration & Trail Gear",
           "items": [
-            { "id": "gear-firstaid", "name": "Basic First-Aid & Blister Plasters", "desc": "Personal medication and blister care", "qty": "1 kit" },
-            { "id": "gear-cash", "name": "Cash (NPR) & Trail Snacks", "desc": "For local teashops and park entry fees where applicable", "qty": "1" }
+            { "id": "gear-daypack", "name": "20–30L daypack with rain cover", "desc": "Breathable back panel for water, layers, snacks, and camera", "qty": "1 pack" },
+            { "id": "gear-poles", "name": "Telescopic trekking poles", "desc": "Optional knee support on steep stone staircases and descents", "qty": "1 pair" },
+            { "id": "gear-bottles", "name": "Reusable water bottles (1.5–2L total)", "desc": "Stay hydrated along exposed valley ridges without single-use plastic", "qty": "2 bottles" },
+            { "id": "gear-camera", "name": "Camera or smartphone with dry pouch", "desc": "Ziplock or dry sleeve protects electronics from mist and sudden rain", "qty": "1 set" },
+            { "id": "gear-powerbank", "name": "Compact 10,000 mAh power bank", "desc": "Keeps phone and navigation apps charged through full-day excursions", "qty": "1 unit" },
+            { "id": "gear-snacks", "name": "Trail snacks & electrolyte sachets", "desc": "Nuts, energy bars, and ORS packets for steady climbing energy", "qty": "1 day set" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. First Aid, Hygiene & Documents",
+          "items": [
+            { "id": "gear-sunscreen", "name": "SPF 50+ sunscreen & UV lip balm", "desc": "Reapply midday on exposed hillcrests and terraced ridges", "qty": "1 set" },
+            { "id": "gear-firstaid", "name": "Compact blister & personal first-aid kit", "desc": "Bandages, blister plasters, antiseptic wipes, and personal meds", "qty": "1 kit" },
+            { "id": "gear-repellent", "name": "Insect repellent & hand sanitizer", "desc": "Useful in lower forest corridors, rural villages, and teashop stops", "qty": "1 set" },
+            { "id": "gear-wipes", "name": "Pocket tissues & biodegradable wet wipes", "desc": "Essential for trailside rest stops and rural teahouse restrooms", "qty": "1 pack" },
+            { "id": "gear-cash", "name": "Local cash in small NPR notes", "desc": "For teashop lunches, temple donations, and monument entry tickets", "qty": "Personal" },
+            { "id": "gear-id", "name": "Passport copy & hotel contact card", "desc": "Keep a photo on your phone plus emergency guide contact details", "qty": "1 set" }
           ]
         }
       ]
     },
     "teahouse-low": {
-      "rentalNote": "Don't have it? Rent sleeping bags, down jackets, or poles in Kathmandu or arrange with us.",
+      "rentalNote": "Need to rent or pick up last-minute items in Nepal? Kathmandu (Thamel) and Pokhara (Lakeside) offer top-grade mountain gear shops, and our lead guide reviews your kit at the pre-trek briefing.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Porter Expedition Duffel",
+          "pill": "10–12 kg max",
+          "desc": "Carried by your dedicated porter between lodges. Pack spare layers, evening footwear, toiletries, and your complimentary down jacket & sleeping bag."
+        },
+        {
+          "type": "daypack",
+          "title": "Trail Daypack (25–35L)",
+          "pill": "3–5 kg max",
+          "desc": "Carried by you during walking hours: water bottles, rain shell, fleece, sunscreen, passport, and camera. Extra city luggage stays free at your hotel."
+        }
+      ],
       "categories": [
         {
-          "title": "Hiking Gear",
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Moisture-Wicking & Insulating Layers",
           "items": [
-            { "id": "gear-poles", "name": "Trekking Poles", "desc": "Supports knees on stone steps and river crossings", "qty": "1 pair" },
-            { "id": "gear-backpack", "name": "Daypack & Duffel Bag", "desc": "25–35L daypack for trail essentials plus porter duffel", "qty": "1 set" },
-            { "id": "gear-boots", "name": "Broken-In Trekking Boots", "desc": "Ankle support with Vibram or rugged lug soles", "qty": "1 pair" },
-            { "id": "gear-bottles", "name": "Reusable Water Bottles & Purification", "desc": "2L capacity plus filter/tablets for safe hydration", "qty": "2" },
-            { "id": "gear-headlamp", "name": "Headlamp (with spare batteries)", "desc": "For early sunrise viewpoint hikes and lodge corridors", "qty": "1" }
+            { "id": "gear-shirts", "name": "Moisture-wicking trekking t-shirts", "desc": "Breathable synthetic or merino wool — avoid cotton on the trail", "qty": "2–3 pcs" },
+            { "id": "gear-thermals", "name": "Thermal base-layer tops & bottoms", "desc": "Light-to-midweight merino (180–220 gsm) for cool teahouse evenings", "qty": "1–2 sets" },
+            { "id": "gear-fleece", "name": "Mid-weight fleece jacket or pullover", "desc": "Breathable active warmth for shaded forest trails and morning starts", "qty": "1 pc" },
+            { "id": "gear-down", "name": "Packable down jacket (-10°C rated)", "desc": "Complimentary loan provided by Nepal Unique Treks for crisp ridge mornings", "qty": "1 pc", "loan": true },
+            { "id": "gear-shell", "name": "Windproof & waterproof outer jacket", "desc": "Breathable hooded rain shell with taped seams for mountain showers", "qty": "1 pc" },
+            { "id": "gear-pants", "name": "Quick-dry trekking pants + rain trousers", "desc": "Flexible nylon trail trousers plus light packable over-trousers", "qty": "2 + 1 pairs" }
           ]
         },
         {
-          "title": "Layering & Clothing",
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Footwear, Gloves & Headwear",
           "items": [
-            { "id": "gear-bases", "name": "Moisture-Wicking Base Layers", "desc": "Merino or synthetic tops and thermals for cool evenings", "qty": "3–4" },
-            { "id": "gear-fleece", "name": "Mid-Layer Fleece / Light Down", "desc": "Warm evening insulation in mountain teahouses", "qty": "1" },
-            { "id": "gear-shell", "name": "Waterproof Breathable Jacket", "desc": "Wind and rain outer protection", "qty": "1" },
-            { "id": "gear-pants", "name": "Trekking Pants & Camp Trousers", "desc": "Convertible or stretchable hiking trousers", "qty": "2 pairs" },
-            { "id": "gear-socks", "name": "Wool Trekking Socks", "desc": "Cushioned moisture-control socks plus liner pairs", "qty": "4 pairs" }
+            { "id": "gear-boots", "name": "Waterproof mid/high-ankle hiking boots", "desc": "Well broken-in with grippy lugged soles for stone staircases & forest trails", "qty": "1 pair" },
+            { "id": "gear-socks", "name": "Cushioned merino wool trekking socks", "desc": "Medium-weight trail pairs plus 1 warmer pair for lodge nights", "qty": "4 pairs" },
+            { "id": "gear-camp-shoes", "name": "Light lodge shoes or camp sandals", "desc": "Rest your feet comfortably during teahouse and village evenings", "qty": "1 pair" },
+            { "id": "gear-gloves", "name": "Lightweight windproof fleece gloves", "desc": "Keeps hands comfortable during early-morning sunrise viewpoint walks", "qty": "1 pair" },
+            { "id": "gear-headwear", "name": "Wide-brim sun hat + warm wool beanie", "desc": "Sun protection on open ridges and warmth around teahouse dining rooms", "qty": "1 + 1 pc" },
+            { "id": "gear-buff", "name": "UV neck gaiter or merino buff", "desc": "Shields throat and face against morning chill and dusty lower tracks", "qty": "1 pc" }
           ]
         },
         {
-          "title": "Sleep, Toiletries & Documents",
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Packs, Sleep & Trekking Equipment",
           "items": [
-            { "id": "gear-sleepbag", "name": "3-Season Sleeping Bag (-5°C / 0°C)", "desc": "Warm comfort for unheated teahouse rooms", "qty": "1" },
-            { "id": "gear-firstaid", "name": "Personal First Aid & Blister Kit", "desc": "Personal prescriptions, ORS, and blister tape", "qty": "1" },
-            { "id": "gear-docs", "name": "Passport, Photos & Insurance Copy", "desc": "Needed for national park permits and TIMS checkposts", "qty": "1 folder" }
+            { "id": "gear-daypack", "name": "25–35L daypack with rain cover", "desc": "Supportive hip belt for daily water, layers, camera, and permit folder", "qty": "1 pack" },
+            { "id": "gear-duffel", "name": "Waterproof expedition duffel bag", "desc": "Provided complimentary by us and carried lodge-to-lodge by your porter", "qty": "80L", "loan": true },
+            { "id": "gear-sleepbag", "name": "3-season sleeping bag (-5°C / 0°C rated)", "desc": "Complimentary loan from Nepal Unique Treks for extra warmth in teahouses", "qty": "1 pc", "loan": true },
+            { "id": "gear-poles", "name": "Telescopic trekking poles", "desc": "Protects knees on steep stone steps and long valley descents", "qty": "1 pair" },
+            { "id": "gear-sunglasses", "name": "UV400 polarized sunglasses", "desc": "Reduces glare along high viewpoints and open ridgeline trails", "qty": "1 pair" },
+            { "id": "gear-bottles", "name": "Reusable water bottles (1L each)", "desc": "Handles boiled lodge refill water safely while cutting plastic waste", "qty": "2 × 1L" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Medical, Hygiene & Electronics",
+          "items": [
+            { "id": "gear-headlamp", "name": "LED headlamp + spare batteries", "desc": "Essential for early sunrise viewpoint hikes and dim lodge corridors", "qty": "1 set" },
+            { "id": "gear-powerbank", "name": "10,000–20,000 mAh power bank", "desc": "Reliable backup for phones and cameras between village charging stops", "qty": "1 unit" },
+            { "id": "gear-water-purify", "name": "Water purification tablets or filter", "desc": "Aquatabs / Sawyer backup alongside boiled teahouse water refills", "qty": "1 kit" },
+            { "id": "gear-blister", "name": "Personal blister & foot-care kit", "desc": "Moleskin, hydrocolloid patches, and zinc-oxide tape for stone steps", "qty": "1 kit" },
+            { "id": "gear-sunscreen", "name": "SPF 50+ sunscreen, lip balm & wipes", "desc": "High-UV protection plus biodegradable wipes and quick-dry travel towel", "qty": "1 set" },
+            { "id": "gear-docs", "name": "Passport, photos, cash & personal meds", "desc": "Needed for TIMS/park checkpoints, ORS electrolytes, and lodge extras", "qty": "1 folder" }
           ]
         }
       ]
     },
     "teahouse-high-pass": {
-      "rentalNote": "Essential Info: Down jackets and sleeping bags can be rented/arranged per package inclusions.",
+      "rentalNote": "Need to rent or pick up last-minute items in Nepal? Kathmandu (Thamel) and Pokhara (Lakeside) offer top-grade mountain gear shops, and our lead guide reviews your kit at the pre-trek briefing.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Porter Expedition Duffel",
+          "pill": "10–12 kg max",
+          "desc": "Carried by your dedicated porter between lodges. Pack spare layers, evening footwear, toiletries, and your complimentary down jacket & sleeping bag."
+        },
+        {
+          "type": "daypack",
+          "title": "Trail Daypack (28–35L)",
+          "pill": "3–5 kg max",
+          "desc": "Carried by you during walking hours: water bottles, hardshell, fleece, sunscreen, passport, and camera. Extra city luggage stays free at your hotel."
+        }
+      ],
       "categories": [
         {
-          "title": "High-Altitude Trail Gear",
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Moisture-Wicking & Insulating Layers",
           "items": [
-            { "id": "gear-poles", "name": "Trekking Poles", "desc": "Essential stability on moraine, scree, and steep passes", "qty": "1 pair" },
-            { "id": "gear-backpack", "name": "Daypack (30–35L) + Rain Cover", "desc": "Carry water, layers, camera, and documents", "qty": "1" },
-            { "id": "gear-boots", "name": "Waterproof Trekking Boots", "desc": "Stiff-soled, broken-in ankle-high mountain boots", "qty": "1 pair" },
-            { "id": "gear-spikes", "name": "MicroSpikes / Light Crampons", "desc": "Extra traction over icy high-pass sections", "qty": "1 pair" },
-            { "id": "gear-bottles", "name": "Insulated Water Bottles / Thermos", "desc": "Prevents drinking water from freezing above 4,000m", "qty": "2" },
-            { "id": "gear-headlamp", "name": "Headlamp + Extra Batteries", "desc": "Essential for pre-dawn pass crossings and viewpoint walks", "qty": "1" }
+            { "id": "gear-shirts", "name": "Moisture-wicking trekking t-shirts", "desc": "Breathable synthetic or merino wool — avoid cotton on the trail", "qty": "2–3 pcs" },
+            { "id": "gear-thermals", "name": "Thermal base-layer tops & bottoms", "desc": "Merino 200–260 gsm; keep one dry set reserved for high-camp nights", "qty": "2 sets" },
+            { "id": "gear-fleece", "name": "Mid-weight fleece jacket or Polartec pullover", "desc": "Breathable active warmth for shaded valleys and brisk morning starts", "qty": "1 pc" },
+            { "id": "gear-down", "name": "Heavyweight down jacket (-15°C rated)", "desc": "Complimentary loan provided by Nepal Unique Treks for alpine evenings", "qty": "1 pc", "loan": true },
+            { "id": "gear-shell", "name": "Windproof & waterproof hardshell jacket", "desc": "GORE-TEX or equivalent breathable shell with hood & taped seams", "qty": "1 pc" },
+            { "id": "gear-pants", "name": "Quick-dry trekking pants + waterproof rain pants", "desc": "Flexible nylon trail trousers plus packable over-trousers for squalls", "qty": "2 + 1 pairs" }
           ]
         },
         {
-          "title": "Cold-Weather Layering System",
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Footwear, Gloves & Headwear",
           "items": [
-            { "id": "gear-down", "name": "Warm Down Jacket (-15°C rated)", "desc": "Provided/arranged per package or bring personal baffle down", "qty": "1" },
-            { "id": "gear-thermals", "name": "Merino Thermal Base Top & Bottom", "desc": "200–250gsm weight for chilly high-camp nights", "qty": "2 sets" },
-            { "id": "gear-shell", "name": "Waterproof / Windproof Hard Shell", "desc": "Gore-Tex or equivalent breathable outer layer + pants", "qty": "1 set" },
-            { "id": "gear-gloves", "name": "Liner Gloves + Insulated Summit Mitts", "desc": "Dual-layer hand warmth on windy high passes", "qty": "2 pairs" },
-            { "id": "gear-headwear", "name": "Warm Beanie, Neck Gaiter & UV Glasses", "desc": "Polarized Category 3–4 sunglasses + high-SPF lip balm", "qty": "1 set" }
+            { "id": "gear-boots", "name": "Waterproof high-ankle hiking boots", "desc": "Well broken-in with grippy Vibram sole for stone staircases & moraine", "qty": "1 pair" },
+            { "id": "gear-socks", "name": "Cushioned merino wool trekking socks", "desc": "Medium-weight trail pairs plus 1 thick thermal pair for high-altitude sleep", "qty": "4–5 pairs" },
+            { "id": "gear-camp-shoes", "name": "Light lodge shoes or camp sandals", "desc": "Rest your feet comfortably during teahouse & mountain lodge evenings", "qty": "1 pair" },
+            { "id": "gear-gloves", "name": "Windproof fleece + heavy insulated gloves", "desc": "Two-tier hand system for cool ridge walks and sub-zero pass sunrises", "qty": "2 pairs" },
+            { "id": "gear-headwear", "name": "Wide-brim UV sun hat + warm wool beanie", "desc": "Strong midday sun protection below and heat retention above 3,500 m", "qty": "1 + 1 pc" },
+            { "id": "gear-buff", "name": "UV neck gaiter or merino buff", "desc": "Shields throat and face against dry alpine wind, cold air, and trail dust", "qty": "1 pc" }
           ]
         },
         {
-          "title": "Sleep, Health & Permits",
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Packs, Sleep & Trekking Equipment",
           "items": [
-            { "id": "gear-sleepbag", "name": "4-Season Sleeping Bag (-15°C to -20°C)", "desc": "Sub-zero insulation for high-elevation lodges", "qty": "1" },
-            { "id": "gear-powerbank", "name": "10,000–20,000mAh Power Bank", "desc": "Keep batteries warm inside sleeping bag overnight", "qty": "1" },
-            { "id": "gear-firstaid", "name": "Altitude Medical & Water Treatment", "desc": "Aquatabs/filter, pulse oximeter, and personal altitude kit", "qty": "1 kit" }
+            { "id": "gear-daypack", "name": "28–35L daypack with rain cover", "desc": "Supportive padded hip belt for daily water, layers, camera, and documents", "qty": "1 pack" },
+            { "id": "gear-duffel", "name": "Heavy-duty waterproof expedition duffel", "desc": "Provided complimentary by us and carried lodge-to-lodge by your porter", "qty": "80L", "loan": true },
+            { "id": "gear-sleepbag", "name": "4-season sleeping bag (-15°C rated)", "desc": "Complimentary loan from Nepal Unique Treks for high-altitude teahouses", "qty": "1 pc", "loan": true },
+            { "id": "gear-poles", "name": "Telescopic trekking poles + seasonal microspikes", "desc": "Protects knees on steep descents; add light microspikes in winter/spring", "qty": "1 pair" },
+            { "id": "gear-sunglasses", "name": "Category 3 or 4 UV glacier sunglasses", "desc": "Polarized lenses to cut intense high-altitude snow & glacier glare", "qty": "1 pair" },
+            { "id": "gear-bottles", "name": "Wide-mouth Nalgene bottles + insulated sleeves", "desc": "Handles boiled refill water safely & doubles as a sleeping-bag warmer", "qty": "2 × 1L" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Medical, Hygiene & Electronics",
+          "items": [
+            { "id": "gear-headlamp", "name": "High-output LED headlamp + spare batteries", "desc": "Essential for pre-dawn pass or viewpoint starts and dim lodge corridors", "qty": "1 set" },
+            { "id": "gear-powerbank", "name": "10,000–20,000 mAh power bank", "desc": "Store inside your sleeping bag at night to prevent cold battery drain", "qty": "1 unit" },
+            { "id": "gear-water-purify", "name": "Water purification tablets or UV SteriPEN", "desc": "Aquatabs / Katadyn backup alongside safe boiled lodge water refills", "qty": "1 kit" },
+            { "id": "gear-blister", "name": "Personal blister & foot-care kit", "desc": "Moleskin, Compeed hydrocolloid patches, and zinc-oxide leukotape", "qty": "1 kit" },
+            { "id": "gear-sunscreen", "name": "SPF 50+ sunscreen, zinc lip balm & wipes", "desc": "High-UV alpine mineral sunscreen plus biodegradable refresher wipes", "qty": "1 set" },
+            { "id": "gear-meds", "name": "Personal meds, electrolytes & Diamox", "desc": "Prescription meds, oral rehydration salts, and Diamox if physician-advised", "qty": "Personal" }
           ]
         }
       ]
     },
     "restricted-camping": {
-      "rentalNote": "Tents, kitchen equipment, dining crew, and porters are handled by our logistics team on restricted/remote camping routes.",
+      "rentalNote": "Tents, dining shelter, kitchen gear, and group porters/pack animals are managed by our expedition crew. Personal cold-weather kit is reviewed at your Kathmandu briefing.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Porter / Yak Expedition Duffel",
+          "pill": "12–15 kg max",
+          "desc": "Waterproof duffel carried by our porter or mule team between remote camps. Pack dry sleep layers, down parka, and sub-zero sleeping bag."
+        },
+        {
+          "type": "daypack",
+          "title": "Wilderness Daypack (30–40L)",
+          "pill": "4–6 kg max",
+          "desc": "Carried by you on long off-grid stages: 2L insulated water, storm shell, extra fleece, headlamp, trail snacks, and restricted-area passport."
+        }
+      ],
       "categories": [
         {
-          "title": "Expedition Duffel & Trail Hardware",
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Severe-Weather & Expedition Layers",
           "items": [
-            { "id": "gear-duffel", "name": "Waterproof Duffel Bag (70–90L)", "desc": "Carried by porter/yak team between remote camps", "qty": "1" },
-            { "id": "gear-daypack", "name": "Trekking Daypack (30–40L)", "desc": "For daily trail layers, lunch, and 2L hydration", "qty": "1" },
-            { "id": "gear-boots", "name": "Rugged High-Altitude Boots + Gaiters", "desc": "Protects ankles over riverbeds, snow, and mud", "qty": "1 pair" },
-            { "id": "gear-poles", "name": "Collapsible Trekking Poles", "desc": "Crucial balance for long off-the-beaten-path stages", "qty": "1 pair" },
-            { "id": "gear-microspikes", "name": "Traction MicroSpikes & Headlamp", "desc": "For high remote passes and camp nights", "qty": "1 set" }
+            { "id": "gear-shirts", "name": "Merino wool trekking shirts", "desc": "Odor-resistant merino for multi-day remote stretches without laundry", "qty": "3 pcs" },
+            { "id": "gear-thermals", "name": "Heavyweight merino thermal sets (250+ gsm)", "desc": "Keep one dry set dedicated strictly for high-altitude tent nights", "qty": "2–3 sets" },
+            { "id": "gear-fleece", "name": "Mid-weight grid fleece or softshell hoody", "desc": "Breathable active insulation across long trans-Himalayan valleys", "qty": "1 pc" },
+            { "id": "gear-down", "name": "Heavy expedition down parka (-20°C rated)", "desc": "Complimentary loan provided by Nepal Unique Treks for exposed camps", "qty": "1 pc", "loan": true },
+            { "id": "gear-shell", "name": "3-layer waterproof hardshell jacket", "desc": "Storm-grade GORE-TEX shell for snow squalls and high-pass wind", "qty": "1 pc" },
+            { "id": "gear-pants", "name": "Reinforced trekking pants + full-zip rain pants", "desc": "Side-zip waterproof trousers pull on easily without removing boots", "qty": "2 + 1 pairs" }
           ]
         },
         {
-          "title": "Severe Weather Apparel",
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Footwear, Gaiters & Cold Headwear",
           "items": [
-            { "id": "gear-down", "name": "Expedition Down Parka", "desc": "Heavy baffle down for high campsites and passes", "qty": "1" },
-            { "id": "gear-shell", "name": "3-Layer Hardshell Jacket & Rain Pants", "desc": "Full protection in exposed trans-Himalayan valleys", "qty": "1 set" },
-            { "id": "gear-thermals", "name": "Heavy Merino Base Layers & Mid Fleece", "desc": "Dry sleep set dedicated strictly for tent nights", "qty": "2–3 sets" },
-            { "id": "gear-socks", "name": "Thermal Mountaineering & Liner Socks", "desc": "Extra dry pairs for multi-day remote stretches", "qty": "5 pairs" }
+            { "id": "gear-boots", "name": "Rugged high-altitude boots + ankle gaiters", "desc": "Stiff Vibram sole with gaiters to block snow, scree, and river mud", "qty": "1 set" },
+            { "id": "gear-socks", "name": "Thermal mountaineering & liner socks", "desc": "Extra dry pairs rotated daily across remote multi-week itineraries", "qty": "5 pairs" },
+            { "id": "gear-camp-booties", "name": "Insulated camp shoes or down booties", "desc": "Essential foot warmth around frozen camp dining tents at night", "qty": "1 pair" },
+            { "id": "gear-gloves", "name": "Thermal liners + waterproof expedition mitts", "desc": "Redundant hand protection for 5,000m+ windy passes", "qty": "2–3 pairs" },
+            { "id": "gear-headwear", "name": "Wide-brim sun hat + fleece-lined beanie", "desc": "Shields intense plateau sun by day and traps heat after dusk", "qty": "1 + 1 pc" },
+            { "id": "gear-balaclava", "name": "Windproof balaclava or heavy merino buff", "desc": "Protects cheeks and airway in freezing trans-Himalayan winds", "qty": "1 pc" }
           ]
         },
         {
-          "title": "Camping Comfort & Power",
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Wilderness Packs, Sleep & Hardware",
           "items": [
-            { "id": "gear-sleepbag", "name": "Zero/Sub-Zero Sleeping Bag (-20°C)", "desc": "Paired with insulated sleeping liner in tented camps", "qty": "1" },
-            { "id": "gear-solar", "name": "High-Capacity Power Bank / Solar Panel", "desc": "Limited grid power in Dolpo/Kanchenjunga/Rolwaling", "qty": "1" },
-            { "id": "gear-documents", "name": "Original Passport (Restricted Permit Check)", "desc": "Checked at special RAP/immigration checkpoints", "qty": "1" }
+            { "id": "gear-daypack", "name": "30–40L wilderness daypack + rain cover", "desc": "Extra volume for storm layers, packed lunch, and insulated bottles", "qty": "1 pack" },
+            { "id": "gear-duffel", "name": "Waterproof expedition duffel bag (80–90L)", "desc": "Provided complimentary by us and lined internally with dry sacks", "qty": "80–90L", "loan": true },
+            { "id": "gear-sleepbag", "name": "Sub-zero sleeping bag (-20°C) + liner", "desc": "Complimentary loan from Nepal Unique Treks for cold tented camps", "qty": "1 set", "loan": true },
+            { "id": "gear-poles", "name": "Collapsible trekking poles + microspikes", "desc": "Stability across river crossings, scree slopes, and icy pass approaches", "qty": "1 set" },
+            { "id": "gear-sunglasses", "name": "Category 4 glacier sunglasses + spare", "desc": "Side-shielded UV400 eyewear for prolonged high-plateau glare", "qty": "1–2 pairs" },
+            { "id": "gear-bottles", "name": "Wide-mouth Nalgene bottles + thermos", "desc": "1L insulated flask keeps tea hot plus 2× 1L heat-safe bottles", "qty": "3 pcs" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Remote Medical, Solar & Permits",
+          "items": [
+            { "id": "gear-headlamp", "name": "High-lumen LED headlamp + lithium batteries", "desc": "Lithium cells hold charge reliably in sub-zero camp temperatures", "qty": "1 set" },
+            { "id": "gear-solar", "name": "20,000 mAh power bank / compact solar panel", "desc": "Grid electricity is scarce in remote Dolpo, Kanchenjunga & Rolwaling", "qty": "1 set" },
+            { "id": "gear-water-purify", "name": "Aquatabs / SteriPEN & backup filter", "desc": "Backcountry stream treatment alongside boiled camp water", "qty": "1 kit" },
+            { "id": "gear-blister", "name": "Comprehensive blister, tape & camp med kit", "desc": "Hydrocolloid dressings, leukotape, antibiotics, and ORS sachets", "qty": "1 kit" },
+            { "id": "gear-hygiene", "name": "SPF 50+ sunblock, zinc balm & wet wipes", "desc": "Essential personal hygiene between rare hot-shower opportunities", "qty": "1 set" },
+            { "id": "gear-permits", "name": "Original passport + Restricted Area Permit docs", "desc": "Checked repeatedly at immigration & army RAP checkposts", "qty": "1 folder" }
           ]
         }
       ]
     },
     "peak-climbing": {
-      "rentalNote": "Fixed ropes, ice bars, and group climbing hardware are arranged by our Sherpa climbing crew; personal technical gear can be checked in Kathmandu.",
+      "rentalNote": "Fixed ropes, ice screws, snow bars, and high-camp tents are managed by our IFMGA/NMA Sherpa climbing guides; personal technical hardware can be checked or rented in Kathmandu.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Porter Expedition Duffel",
+          "pill": "12–15 kg max",
+          "desc": "Carried to Base Camp by porters/yaks. Pack climbing boots, crampons, harness, summit down jacket, and -20°C sleeping bag."
+        },
+        {
+          "type": "daypack",
+          "title": "Alpine Summit Pack (35–40L)",
+          "pill": "5–7 kg max",
+          "desc": "Carried on approach and summit push: 1L thermos, crampons/ice axe straps, summit mitts, goggles, headlamp, and energy gels."
+        }
+      ],
       "categories": [
         {
-          "title": "Technical Mountaineering Hardware",
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Alpine Approach & Summit Layering",
           "items": [
-            { "id": "gear-boots-peak", "name": "Double / Insulated B2–B3 Mountaineering Boots", "desc": "Stiff crampon-compatible boots for summit push", "qty": "1 pair" },
-            { "id": "gear-crampons", "name": "12-Point Steel Crampons", "desc": "Fitted to your mountaineering boots prior to High Camp", "qty": "1 pair" },
-            { "id": "gear-iceaxe", "name": "Mountaineering Ice Axe", "desc": "General walking/climbing axe (60–65cm typ.)", "qty": "1" },
-            { "id": "gear-harness", "name": "Climbing Harness, Jumar & Descender", "desc": "Ascender, Figure-8/ATC, 2 locking + 2 non-locking carabiners", "qty": "1 set" },
-            { "id": "gear-helmet", "name": "Climbing Helmet & Headlamp", "desc": "Essential for alpine starts and ice/rock pitches", "qty": "1 set" }
+            { "id": "gear-thermals", "name": "Merino wool thermal tops & bottoms", "desc": "Midweight for valley approach + heavyweight reserved for High Camp", "qty": "2–3 sets" },
+            { "id": "gear-softshell", "name": "Breathable softshell climbing jacket & pants", "desc": "Wind-resistant active layer for steep glacier and fixed-rope ascents", "qty": "1 set" },
+            { "id": "gear-down-summit", "name": "800-fill expedition down jacket (-20°C)", "desc": "Complimentary loan provided by Nepal Unique Treks for summit push", "qty": "1 pc", "loan": true },
+            { "id": "gear-hardshell", "name": "3-layer GORE-TEX jacket & full-zip bib pants", "desc": "Spindrift-proof storm shell for exposed 6,000m summit ridges", "qty": "1 set" },
+            { "id": "gear-fleece", "name": "Polartec fleece mid-layer pullover", "desc": "Versatile mid-weight insulation beneath your shell on pre-dawn starts", "qty": "1 pc" },
+            { "id": "gear-shirts", "name": "Moisture-wicking base shirts", "desc": "Quick-dry trail tops for lower valley approaches to Base Camp", "qty": "3 pcs" }
           ]
         },
         {
-          "title": "Summit Apparel & Protection",
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Mountaineering Boots, Gloves & Headwear",
           "items": [
-            { "id": "gear-down-summit", "name": "800-Fill Down Summit Jacket", "desc": "Critical warmth on exposed 6,000m+ glacier ridges", "qty": "1" },
-            { "id": "gear-gaiters", "name": "Waterproof Ankle Gaiters", "desc": "Keeps snow out of boots above Base Camp", "qty": "1 pair" },
-            { "id": "gear-gloves-peak", "name": "Liner + Softshell + Expedition Mitts", "desc": "Warm dexterity when clipping fixed ropes", "qty": "3 pairs" },
-            { "id": "gear-goggles", "name": "Category 4 Glacier Glasses & Goggles", "desc": "Protects eyes against intense snow glare and spindrift", "qty": "1 set" }
+            { "id": "gear-boots-peak", "name": "Double B2/B3 mountaineering boots", "desc": "Insulated crampon-compatible boots for High Camp & summit push", "qty": "1 pair" },
+            { "id": "gear-boots-approach", "name": "Approach trekking boots + waterproof gaiters", "desc": "Broken-in trail boots for multi-day valley trek to Base Camp", "qty": "1 set" },
+            { "id": "gear-socks", "name": "Summit thermal socks + trekking pairs", "desc": "Thick merino summit socks plus 4 pairs for the approach trail", "qty": "5 pairs" },
+            { "id": "gear-gloves-peak", "name": "Liners + softshell climbing gloves + down mitts", "desc": "Dexterous rope-handling gloves paired with warm summit mitts", "qty": "3 pairs" },
+            { "id": "gear-headwear", "name": "Warm wool beanie, sun hat & windproof balaclava", "desc": "Fits smoothly under your climbing helmet during midnight alpine starts", "qty": "1 set" },
+            { "id": "gear-goggles", "name": "Category 4 glacier glasses + storm ski goggles", "desc": "Dual eye protection against intense snow reflection and spindrift", "qty": "1 set" }
           ]
         },
         {
-          "title": "High-Camp Sleep & Approach",
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Technical Climbing Hardware & Sleep",
           "items": [
-            { "id": "gear-sleepbag-peak", "name": "Expedition Sleeping Bag (-20°C to -25°C)", "desc": "For snowy High Camp tent nights before summit day", "qty": "1" },
-            { "id": "gear-thermos", "name": "1L Insulated Vacuum Flask", "desc": "Carries warm drinks above 5,500m without freezing", "qty": "1" },
-            { "id": "gear-approach-boots", "name": "Approach Trekking Boots & Poles", "desc": "For the multi-day trail approach to Base Camp", "qty": "1 set" }
+            { "id": "gear-crampons", "name": "12-point steel crampons (fitted to boots)", "desc": "Tested and fitted to your mountaineering boots prior to High Camp", "qty": "1 pair" },
+            { "id": "gear-iceaxe", "name": "General mountaineering ice axe (60–65 cm)", "desc": "Equipped with wrist leash for glacier travel and snow slopes", "qty": "1 pc" },
+            { "id": "gear-harness", "name": "UIAA harness, ascender (Jumar) & descender", "desc": "Include figure-8/ATC, 2 locking + 2 non-locking carabiners & sling", "qty": "1 kit" },
+            { "id": "gear-helmet", "name": "UIAA climbing helmet & telescopic poles", "desc": "Lightweight adjustable helmet plus poles for approach & descent", "qty": "1 set" },
+            { "id": "gear-duffel-sleep", "name": "80L waterproof duffel + -20°C sleeping bag", "desc": "Complimentary loan from Nepal Unique Treks for Base & High Camp", "qty": "1 set", "loan": true },
+            { "id": "gear-thermos", "name": "1L vacuum thermos + 2× insulated Nalgene bottles", "desc": "Keeps liquids unfrozen above 5,500 m during summit day", "qty": "3 pcs" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Alpine Safety, Power & Altitude Kit",
+          "items": [
+            { "id": "gear-headlamp", "name": "350+ lumen headlamp + cold-weather lithium cells", "desc": "Critical for 1:00 AM–2:00 AM summit pushes on steep snow slopes", "qty": "1 set" },
+            { "id": "gear-powerbank", "name": "20,000 mAh power bank (kept warm)", "desc": "Store inside sleeping bag to preserve charge at High Camp", "qty": "1 unit" },
+            { "id": "gear-water-purify", "name": "Aquatabs / UV purifier & high-camp snacks", "desc": "Energy gels, chocolate, and ORS electrolytes easy to eat in cold air", "qty": "1 kit" },
+            { "id": "gear-blister", "name": "Foot-care, tape & hand-warmer packets", "desc": "Moleskin, leukotape, and chemical toe/hand warmers for summit dawn", "qty": "1 kit" },
+            { "id": "gear-sunscreen", "name": "SPF 50+ glacier sunblock & SPF lip balm", "desc": "Extreme UV reflection off snowfields above 5,500 m", "qty": "1 set" },
+            { "id": "gear-insurance", "name": "6,000m+ heli-evacuation insurance & meds", "desc": "Carry policy details, passport, pulse oximeter & personal meds", "qty": "1 folder" }
           ]
         }
       ]
     },
     "expedition": {
-      "rentalNote": "High-altitude Base Camp kitchens, tents, Sherpa support, oxygen/regulatory logistics included per expedition package.",
+      "rentalNote": "Base Camp kitchens, mess tents, Sherpa climbing support, high-camp tents, and expedition permits are handled by our team; all personal 7,000m–8,000m gear is inspected in Kathmandu.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "2× Expedition Duffels (100L)",
+          "pill": "25–30 kg total",
+          "desc": "Split between Base Camp living gear and high-camp climbing hardware carried by our porter/yak logistics team."
+        },
+        {
+          "type": "daypack",
+          "title": "Summit & High-Camp Pack (45–55L)",
+          "pill": "6–10 kg load",
+          "desc": "Carried between Camps I–IV and summit push: down suit/layering, oxygen mask/regulator if used, thermos, mitts, and spare headlamp."
+        }
+      ],
       "categories": [
         {
-          "title": "8,000m / 7,000m Climbing Systems",
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. 7,000m / 8,000m Suit & Extreme Layering",
           "items": [
-            { "id": "gear-exp-suit", "name": "Full Down Expedition Suit (-40°C rated)", "desc": "Essential protection for high camps and summit ridge", "qty": "1" },
-            { "id": "gear-exp-boots", "name": "Triple-Layer / 8,000m High-Altitude Boots", "desc": "Warmth and full crampon rigidity above 7,000m", "qty": "1 pair" },
-            { "id": "gear-exp-hardware", "name": "Crampons, Technical Ice Axe, Harness & Jumar", "desc": "UIAA-certified alpine hardware checked at Base Camp", "qty": "1 complete kit" },
-            { "id": "gear-exp-helmet", "name": "Climbing Helmet & High-Lumen Headlamp", "desc": "Spare lithium batteries for sub-zero summit pushes", "qty": "1 set" }
+            { "id": "gear-exp-suit", "name": "Full 800+ fill down expedition suit (-40°C)", "desc": "One-piece baffle down suit for Camps III–IV and summit ridge", "qty": "1 pc" },
+            { "id": "gear-exp-down-parka", "name": "Base Camp & lower-camp down parka", "desc": "Complimentary loan option or personal heavyweight parka for Base Camp", "qty": "1 pc", "loan": true },
+            { "id": "gear-exp-thermals", "name": "Merino wool thermal base sets (200–260 gsm)", "desc": "Multiple sets for Base Camp acclimatization rotations and summit bid", "qty": "3–4 sets" },
+            { "id": "gear-exp-shell", "name": "3-layer expedition hardshell jacket & bibs", "desc": "Breathable GORE-TEX Pro shell for lower icefalls and high wind", "qty": "1 set" },
+            { "id": "gear-exp-fleece", "name": "Mid-weight grid fleece + synthetic belay jacket", "desc": "Active moisture-managing mid-layers for steep fixed-line ascents", "qty": "2 pcs" },
+            { "id": "gear-exp-shirts", "name": "Base Camp trekking shirts & trek pants", "desc": "Comfortable approach apparel for Base Camp life and Puja ceremony", "qty": "3 sets" }
           ]
         },
         {
-          "title": "Base Camp to Higher Camps",
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. High-Altitude Boots, Mitts & Eyewear",
           "items": [
-            { "id": "gear-exp-sleepbag", "name": "Expedition Sleeping Bag (-30°C to -40°C)", "desc": "Plus closed-cell foam pad & inflatable mattress", "qty": "1 set" },
-            { "id": "gear-exp-mitts", "name": "Heated / Down Expedition Mitts + Liners", "desc": "Multiple pairs to rotate damp gloves", "qty": "3–4 pairs" },
-            { "id": "gear-exp-eyewear", "name": "Dual Glacier Glasses & Storm Goggles", "desc": "UV400 Cat 4 protection", "qty": "2" }
+            { "id": "gear-exp-boots", "name": "Triple-layer 8,000m mountaineering boots", "desc": "Integrated gaiter and carbon/thermal footbed for extreme sub-zero cold", "qty": "1 pair" },
+            { "id": "gear-exp-approach", "name": "Approach boots + insulated down camp booties", "desc": "For Base Camp trails and warm tent rest between summit rotations", "qty": "2 pairs" },
+            { "id": "gear-exp-socks", "name": "Expedition vapor-barrier & thermal wool socks", "desc": "Dedicated dry summit pairs plus multi-day approach socks", "qty": "6 pairs" },
+            { "id": "gear-exp-mitts", "name": "Down expedition mitts + heated/liner gloves", "desc": "Multiple dry pairs to swap out damp gloves on multi-day pushes", "qty": "4 pairs" },
+            { "id": "gear-exp-headwear", "name": "Neoprene face mask, balaclava & wool beanie", "desc": "Full facial protection against frostbite in jet-stream winds", "qty": "1 set" },
+            { "id": "gear-exp-eyewear", "name": "Dual Cat 4 glacier glasses + storm goggles", "desc": "Backup eyewear prevents snow blindness if primary pair fogs or breaks", "qty": "2 sets" }
           ]
         },
         {
-          "title": "Medical & Permit Documentation",
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Expedition Hardware, Packs & Sleep",
           "items": [
-            { "id": "gear-exp-med", "name": "Expedition Personal Med Kit & Pulse Oximeter", "desc": "High-altitude evacuation insurance covering 8,000m+", "qty": "1" },
-            { "id": "gear-exp-duffels", "name": "2 x 100L Waterproof Expedition Duffels", "desc": "Organize Base Camp vs high-camp loads", "qty": "2" }
+            { "id": "gear-exp-hardware", "name": "12-pt crampons, technical ice axe & Jumar", "desc": "UIAA alpine climbing kit: harness, ascender, ATC/8, 4+ carabiners", "qty": "1 full kit" },
+            { "id": "gear-exp-helmet", "name": "Climbing helmet + collapsible trekking poles", "desc": "Head protection from icefall/rockfall plus approach poles", "qty": "1 set" },
+            { "id": "gear-exp-duffels", "name": "2× 100L waterproof expedition duffels", "desc": "Complimentary duffel support to organize Base Camp vs high-camp gear", "qty": "2 × 100L", "loan": true },
+            { "id": "gear-exp-sleepbag", "name": "Expedition sleeping bag (-35°C to -40°C)", "desc": "Pair with insulated inflatable mattress + closed-cell foam pad", "qty": "1 set", "loan": true },
+            { "id": "gear-exp-pack", "name": "45–55L high-altitude climbing backpack", "desc": "Ice-axe loops, crampon patch, and weatherproof roll-top or lid", "qty": "1 pack" },
+            { "id": "gear-exp-thermos", "name": "1L insulated thermos + pee bottle (1L labeled)", "desc": "Critical hydration and night-tent convenience above 6,500 m", "qty": "3 pcs" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Expedition Medical, Power & Docs",
+          "items": [
+            { "id": "gear-exp-headlamp", "name": "Dual high-lumen headlamps + lithium batteries", "desc": "Primary + backup headlamp for overnight summit pushes", "qty": "2 sets" },
+            { "id": "gear-exp-power", "name": "20,000+ mAh cold-rated power bank & cables", "desc": "Charge satellite communicators, cameras, and heated gloves", "qty": "1 set" },
+            { "id": "gear-exp-medkit", "name": "Expedition med kit, pulse oximeter & meds", "desc": "Include Diamox, dexamethasone/antibiotics as physician-prescribed", "qty": "1 kit" },
+            { "id": "gear-exp-warmers", "name": "Chemical hand/toe warmers & blister tape", "desc": "Extra frostbite prevention inside mitts and boots on summit morning", "qty": "12+ packs" },
+            { "id": "gear-exp-sunblock", "name": "SPF 50+ high-altitude sunblock & zinc balm", "desc": "Reapply aggressively across snow basins and glacial cols", "qty": "2 sets" },
+            { "id": "gear-exp-docs", "name": "Passport, expedition permits & 8,000m insurance", "desc": "High-altitude helicopter rescue & medical coverage mandatory", "qty": "1 folder" }
+          ]
+        }
+      ]
+    },
+    "tour-cultural": {
+      "rentalNote": "Every city hotel, private tourist vehicle, and domestic flight is pre-arranged for comfort. Pack light, versatile layers and keep a small day bag for heritage squares and sunrise viewpoints.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Main Suitcase / Soft Duffel",
+          "pill": "15–20 kg limit",
+          "desc": "Domestic flights in Nepal allow 15–20 kg checked luggage plus 5 kg cabin bag. Soft bags fit effortlessly into private tour vehicles."
+        },
+        {
+          "type": "daypack",
+          "title": "Daily Sightseeing Daypack (15–22L)",
+          "pill": "2–4 kg light",
+          "desc": "Carried during heritage walks and scenic drives: water bottle, light scarf/shawl for temples, sunglasses, sunscreen, camera, and passport copy."
+        }
+      ],
+      "categories": [
+        {
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Versatile Travel & Temple Attire",
+          "items": [
+            { "id": "gear-tops", "name": "Breathable cotton or linen tops & shirts", "desc": "Comfortable modest wear covering shoulders for temples and stupas", "qty": "4–5 pcs" },
+            { "id": "gear-fleece", "name": "Light fleece, cardigan, or packable down vest", "desc": "Essential warmth for crisp Kathmandu mornings and Himalayan sunrises", "qty": "1–2 pcs" },
+            { "id": "gear-rainjacket", "name": "Lightweight packable wind & rain jacket", "desc": "Compact outer layer for breezy hillside overlooks like Nagarkot/Sarangkot", "qty": "1 pc" },
+            { "id": "gear-trousers", "name": "Comfortable travel trousers or maxi skirts", "desc": "Knee-covering, relaxed fit for ancient courtyards and scenic drives", "qty": "3 pairs" },
+            { "id": "gear-shawl", "name": "Lightweight shawl, scarf, or pashmina wrap", "desc": "Handy for sacred monastery visits and cool evening lakefront strolls", "qty": "1 pc" },
+            { "id": "gear-sleepwear", "name": "Warm sleepwear & smart-casual dinner outfit", "desc": "Comfortable layers for hotel evenings and farewell cultural dinners", "qty": "1–2 sets" }
+          ]
+        },
+        {
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Walking Shoes, Socks & Sunwear",
+          "items": [
+            { "id": "gear-walkshoes", "name": "Cushioned slip-on walking shoes or sneakers", "desc": "Easy to remove at temple entrances while supportive on cobblestone squares", "qty": "1 pair" },
+            { "id": "gear-sandals", "name": "Comfortable sandals or hotel slippers", "desc": "Ideal for relaxing at Lakeside Pokhara or warm afternoon courtyard walks", "qty": "1 pair" },
+            { "id": "gear-socks", "name": "Breathable crew socks (dedicated temple pair)", "desc": "Keep an extra clean pair in your daypack for barefoot temple courtyards", "qty": "4–5 pairs" },
+            { "id": "gear-sunhat", "name": "Sun hat or cap + UV400 sunglasses", "desc": "Bright midday sun protection across open Durbar Squares and Lumbini", "qty": "1 set" },
+            { "id": "gear-beanie", "name": "Light beanie & gloves (Nov–Feb mornings)", "desc": "Keeps you cozy at 6:00 AM sunrise viewpoints in Nagarkot or Sarangkot", "qty": "1 set" },
+            { "id": "gear-mask", "name": "Light scarf or reusable face mask", "desc": "Helpful on lively Kathmandu heritage streets and dusty countryside roads", "qty": "1–2 pcs" }
+          ]
+        },
+        {
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Luggage, Day Bag & Travel Essentials",
+          "items": [
+            { "id": "gear-suitcase", "name": "Medium suitcase or soft wheeled duffel", "desc": "Check domestic flight limits (15–20 kg) if flying Kathmandu–Pokhara/Lumbini", "qty": "1 bag" },
+            { "id": "gear-daybag", "name": "15–22L daypack or cross-body travel bag", "desc": "Secure zippered compartments for phone, wallet, camera, and water", "qty": "1 bag" },
+            { "id": "gear-bottle", "name": "Reusable insulated water bottle (1L)", "desc": "Refill with filtered hotel water while reducing single-use plastic", "qty": "1 bottle" },
+            { "id": "gear-adapter", "name": "Universal travel power adapter (Type C/D/M)", "desc": "Nepal uses 230V / 50Hz sockets; Type C & D plugs fit most hotels", "qty": "1 unit" },
+            { "id": "gear-umbrella", "name": "Compact travel umbrella (May–Sep)", "desc": "Dual protection from midday sun glare and sudden monsoon showers", "qty": "1 pc" },
+            { "id": "gear-camera", "name": "Camera, spare memory card & power bank", "desc": "10,000 mAh backup keeps phones and cameras ready all sightseeing day", "qty": "1 set" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Health, Hygiene & Travel Documents",
+          "items": [
+            { "id": "gear-sunscreen", "name": "SPF 30–50 sunscreen & lip balm", "desc": "Protect skin during open-air UNESCO courtyard and lakeside excursions", "qty": "1 set" },
+            { "id": "gear-sanitizer", "name": "Hand sanitizer, tissues & pocket wet wipes", "desc": "Essential when visiting rural markets, monasteries, and roadside stops", "qty": "1 set" },
+            { "id": "gear-meds", "name": "Personal prescriptions & travel stomach kit", "desc": "Include motion-sickness tablets for winding mountain highway drives", "qty": "1 kit" },
+            { "id": "gear-repellent", "name": "Mosquito repellent (DEET or Picaridin)", "desc": "Useful in warmer Terai plains like Lumbini or evening garden dining", "qty": "1 bottle" },
+            { "id": "gear-docs", "name": "Passport, Nepal visa & 2 passport photos", "desc": "Carry physical passport for domestic airport check-in and hotel registration", "qty": "1 folder" },
+            { "id": "gear-cash", "name": "Small NPR notes + USD/EUR for visa & tips", "desc": "Convenient for local handicrafts, temple offerings, and cafe stops", "qty": "Personal" }
+          ]
+        }
+      ]
+    },
+    "tour-wildlife": {
+      "rentalNote": "Canoes, 4x4 safari jeeps, and licensed jungle naturalists are included. Pack muted earth-tone clothing—avoid bright white, neon, or red colors during wildlife walks and jeep safaris.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Jungle Lodge Luggage",
+          "pill": "15 kg flight limit",
+          "desc": "Soft duffel or medium suitcase fits effortlessly on domestic Bharatpur/Nepalgunj flights and resort transfers."
+        },
+        {
+          "type": "daypack",
+          "title": "Safari Daypack (15–20L)",
+          "pill": "2–3 kg light",
+          "desc": "Carried on jeep drives and canoe rides: binoculars, telephoto camera, insect repellent, sun hat, water bottle, and windbreaker."
+        }
+      ],
+      "categories": [
+        {
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Neutral-Tone Safari Clothing",
+          "items": [
+            { "id": "gear-safari-shirts", "name": "Neutral khaki, olive, or beige long-sleeve shirts", "desc": "Muted earth tones blend into tall elephant grass and block biting insects", "qty": "3–4 pcs" },
+            { "id": "gear-safari-tshirts", "name": "Lightweight breathable cotton/linen tees", "desc": "Ideal under-layer for warm midday Terai jungle temperatures", "qty": "3 pcs" },
+            { "id": "gear-safari-pants", "name": "Lightweight long safari trousers", "desc": "Covers ankles against tall grass, ticks, and undergrowth on foot walks", "qty": "2–3 pairs" },
+            { "id": "gear-safari-fleece", "name": "Light fleece or windbreaker (Nov–Feb)", "desc": "Morning river fog and open jeep drives feel chilly from December to February", "qty": "1 pc" },
+            { "id": "gear-safari-rain", "name": "Compact earth-tone rain poncho or shell", "desc": "Quiet, non-rustling rain protection for warm subtropical showers", "qty": "1 pc" },
+            { "id": "gear-safari-evening", "name": "Relaxed lodge dinner & sleepwear", "desc": "Long sleeves and light pants for pleasant outdoor Tharu cultural evenings", "qty": "2 sets" }
+          ]
+        },
+        {
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Closed Walking Shoes, Socks & Sunwear",
+          "items": [
+            { "id": "gear-safari-shoes", "name": "Closed-toe hiking shoes or trail sneakers", "desc": "Mandatory for guided jungle walks — avoid open sandals in tall grass", "qty": "1 pair" },
+            { "id": "gear-safari-sandals", "name": "Resort sandals or flip-flops", "desc": "For relaxing around your jungle lodge veranda and poolside", "qty": "1 pair" },
+            { "id": "gear-safari-socks", "name": "High crew socks (tuck over pant cuffs)", "desc": "Extra protection against leeches and ticks during guided bush walks", "qty": "4–5 pairs" },
+            { "id": "gear-safari-hat", "name": "Wide-brim khaki sun hat with chin cord", "desc": "Stays secure in open safari jeeps and shades your neck on canoe trips", "qty": "1 pc" },
+            { "id": "gear-safari-sunglasses", "name": "Polarized UV400 sunglasses", "desc": "Cuts river-surface glare while spotting gharials and kingfishers", "qty": "1 pair" },
+            { "id": "gear-safari-buff", "name": "Lightweight neck scarf or cotton bandana", "desc": "Shields dust on dry dirt forest tracks during open-air jeep drives", "qty": "1 pc" }
+          ]
+        },
+        {
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Optics, Safari Pack & Electronics",
+          "items": [
+            { "id": "gear-safari-binoculars", "name": "8×42 or 10×42 wildlife binoculars", "desc": "Essential for spotting one-horned rhinos, Bengal tigers, and 500+ birds", "qty": "1 pair" },
+            { "id": "gear-safari-daypack", "name": "Muted 15–20L daypack + dry pouch", "desc": "Protects camera and binoculars from morning river mist and jeep dust", "qty": "1 pack" },
+            { "id": "gear-safari-camera", "name": "Zoom lens camera + extra SD cards", "desc": "200–400 mm focal reach shines for distant riverbank wildlife sightings", "qty": "1 set" },
+            { "id": "gear-safari-flashlight", "name": "Compact LED flashlight or headlamp", "desc": "Helpful walking along garden lodge pathways after sunset", "qty": "1 unit" },
+            { "id": "gear-safari-bottle", "name": "1L insulated reusable water bottle", "desc": "Refill at lodge hydration stations before morning canoe & jeep safaris", "qty": "1 bottle" },
+            { "id": "gear-safari-adapter", "name": "Travel power adapter + 10,000 mAh bank", "desc": "Type C/D/M plug for lodge cabins plus field battery backup", "qty": "1 set" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Insect Care, Health & Permits",
+          "items": [
+            { "id": "gear-safari-repellent", "name": "DEET or Picaridin insect repellent", "desc": "Apply at dawn and dusk along riverbanks and forest edges", "qty": "1–2 bottles" },
+            { "id": "gear-safari-sunscreen", "name": "SPF 50+ sunscreen & soothing aloe/cream", "desc": "Strong subtropical sunshine on open canoe floats and grassland towers", "qty": "1 set" },
+            { "id": "gear-safari-firstaid", "name": "Blister plasters, antihistamine & ORS", "desc": "Includes hydrocortisone bite cream, rehydration salts, and personal meds", "qty": "1 kit" },
+            { "id": "gear-safari-wipes", "name": "Biodegradable wet wipes & hand sanitizer", "desc": "Freshen up quickly after dusty afternoon 4x4 safari excursions", "qty": "1 pack" },
+            { "id": "gear-safari-docs", "name": "Original passport & National Park permit copy", "desc": "Required at park entry gates and domestic airport security", "qty": "1 folder" },
+            { "id": "gear-safari-cash", "name": "Small NPR notes for tips & resort extras", "desc": "Convenient for boatmen, jeep drivers, naturalists, and park cafes", "qty": "Personal" }
+          ]
+        }
+      ]
+    },
+    "tour-helicopter": {
+      "rentalNote": "Helicopter flights have strict weight-and-balance limits and brief high-altitude landings above 4,000 m–5,500 m. Leave large suitcases at your Kathmandu hotel and bring only warm layers & essentials.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Hotel Storage Luggage",
+          "pill": "Stay in Kathmandu",
+          "desc": "Leave main suitcases safely stored at your Kathmandu hotel; helicopters carry only compact cabin daypacks for weight balance."
+        },
+        {
+          "type": "daypack",
+          "title": "Compact Cabin Daypack (15–20L)",
+          "pill": "5 kg strict max",
+          "desc": "Carried beside you in the cabin: warm down jacket, gloves, beanie, Category 3/4 sunglasses, camera, phone, water, and passport."
+        }
+      ],
+      "categories": [
+        {
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. High-Altitude Cabin & Landing Layers",
+          "items": [
+            { "id": "gear-heli-down", "name": "Warm windproof down jacket (-10°C to -15°C)", "desc": "Critical warmth during frosty 10–15 min Kalapatthar or Base Camp stops", "qty": "1 pc" },
+            { "id": "gear-heli-fleece", "name": "Mid-weight fleece jacket or pullover", "desc": "Wear inside the heated cabin and layer under your down jacket outside", "qty": "1 pc" },
+            { "id": "gear-heli-thermal", "name": "Long-sleeve merino or thermal base top", "desc": "Lightweight warmth without bulk—ideal for transitioning valley to snow", "qty": "1 pc" },
+            { "id": "gear-heli-windshell", "name": "Windproof outer shell (optional in wind)", "desc": "Blocks sharp rotor wash and gusty high-ridge alpine wind", "qty": "1 pc" },
+            { "id": "gear-heli-pants", "name": "Warm lined or wind-resistant travel pants", "desc": "Pair with light thermal leggings underneath in winter months (Dec–Feb)", "qty": "1 pair" },
+            { "id": "gear-heli-buff", "name": "Warm merino neck gaiter or scarf", "desc": "Shields neck and chin immediately when stepping out onto snowy helipads", "qty": "1 pc" }
+          ]
+        },
+        {
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Footwear, Gloves & Alpine Eyewear",
+          "items": [
+            { "id": "gear-heli-boots", "name": "Sturdy closed hiking shoes or warm boots", "desc": "Grippy rubber soles for brief walks on rocky moraine or dusted snow", "qty": "1 pair" },
+            { "id": "gear-heli-socks", "name": "Warm merino wool socks", "desc": "Keeps toes warm at 4,000 m+ breakfast terraces and snowy helipads", "qty": "1–2 pairs" },
+            { "id": "gear-heli-gloves", "name": "Insulated windproof gloves", "desc": "Touchscreen-compatible liners or gloves let you shoot photos comfortably", "qty": "1 pair" },
+            { "id": "gear-heli-beanie", "name": "Warm fleece-lined wool beanie", "desc": "Tuck securely before approaching the helicopter—avoid loose caps near rotors", "qty": "1 pc" },
+            { "id": "gear-heli-glasses", "name": "UV400 Polarized Category 3–4 sunglasses", "desc": "Mandatory against blinding high-altitude snow & glacier window glare", "qty": "1 pair" },
+            { "id": "gear-heli-visor", "name": "Strap or retainer cord for glasses", "desc": "Keeps eyewear secure around helicopter rotor wash during boarding", "qty": "1 pc" }
+          ]
+        },
+        {
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Cabin Bag, Camera & Flight Comfort",
+          "items": [
+            { "id": "gear-heli-pack", "name": "Soft compact daypack (15–20L max)", "desc": "Hard-sided carry-ons cannot fit — soft packs stow smoothly in the cabin", "qty": "1 pack" },
+            { "id": "gear-heli-camera", "name": "Camera / smartphone with wrist strap", "desc": "Fast shutter speeds capture crisp aerial peaks through curved windows", "qty": "1 set" },
+            { "id": "gear-heli-powerbank", "name": "10,000 mAh power bank + charging cable", "desc": "Sub-zero air drains phone batteries quickly during high-altitude stops", "qty": "1 unit" },
+            { "id": "gear-heli-bottle", "name": "500ml–1L reusable water bottle", "desc": "Stay well hydrated before and during altitude jumps above 4,000 m", "qty": "1 bottle" },
+            { "id": "gear-heli-sunglare", "name": "Lens cloth & dark-matte clothing note", "desc": "Dark non-reflective shirts reduce window reflection when photographing", "qty": "1 pc" },
+            { "id": "gear-heli-snacks", "name": "Light energy bar or glucose lozenges", "desc": "Quick blood-sugar boost before your scenic mountain breakfast stop", "qty": "1–2 pcs" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Altitude Comfort & Flight Documents",
+          "items": [
+            { "id": "gear-heli-sunscreen", "name": "SPF 50+ sunscreen & UV lip balm", "desc": "High-altitude UV reflection is intense even during short landings", "qty": "1 set" },
+            { "id": "gear-heli-motion", "name": "Motion-sickness tablets & personal meds", "desc": "Helpful for sensitive flyers in mountain valley thermal currents", "qty": "1 kit" },
+            { "id": "gear-heli-wipes", "name": "Pocket tissues & hand sanitizer", "desc": "Handy at remote mountain breakfast lodges and domestic heliport", "qty": "1 pack" },
+            { "id": "gear-heli-passport", "name": "Original passport (mandatory flight check)", "desc": "Required at Kathmandu domestic helipad security & national park gates", "qty": "1 pc" },
+            { "id": "gear-heli-insurance", "name": "Travel insurance card (5,500m cover)", "desc": "Keep a digital/paper copy covering high-altitude sightseeing", "qty": "1 copy" },
+            { "id": "gear-heli-cash", "name": "NPR/USD cash for park fees & breakfast extras", "desc": "In case optional items or tips aren't included at mountain lodges", "qty": "Personal" }
+          ]
+        }
+      ]
+    },
+    "tour-overland-jeep": {
+      "rentalNote": "Your 4WD Land Cruiser/Scorpio carries luggage on covered roof racks and crosses high-altitude Himalayan valleys up to 3,840 m+. Use soft, dust-resistant bags and keep warm layers accessible inside the cabin.",
+      "baggageCards": [
+        {
+          "type": "duffel",
+          "title": "Soft Waterproof Duffel (Roof/Boot)",
+          "pill": "15 kg recommended",
+          "desc": "Soft duffels pack tightly inside the 4WD luggage compartment without damaging fragile frames on rough mountain roads."
+        },
+        {
+          "type": "daypack",
+          "title": "Cabin Daypack (20–30L)",
+          "pill": "4–5 kg inside cabin",
+          "desc": "Keep within reach beside your seat: windbreaker, fleece, dust buff, UV sunglasses, water bottle, camera, snacks, and restricted permit/passport."
+        }
+      ],
+      "categories": [
+        {
+          "key": "clothing",
+          "icon": "clothing",
+          "title": "1. Trans-Himalayan Road & Evening Layers",
+          "items": [
+            { "id": "gear-jeep-shirts", "name": "Breathable long-sleeve shirts & tees", "desc": "Easy layering as you climb from warm Pokhara valleys to high Mustang", "qty": "3–4 pcs" },
+            { "id": "gear-jeep-thermals", "name": "Merino thermal top & bottom set", "desc": "Essential warmth for windy Lo Manthang nights above 3,800 m", "qty": "1–2 sets" },
+            { "id": "gear-jeep-fleece", "name": "Mid-weight fleece or windproof softshell", "desc": "Everyday comfort during monastery stops and brisk canyon viewpoints", "qty": "1 pc" },
+            { "id": "gear-jeep-down", "name": "Warm packable down jacket (-10°C rated)", "desc": "Indispensable once the famous afternoon Kali Gandaki winds pick up", "qty": "1 pc" },
+            { "id": "gear-jeep-shell", "name": "Windproof & waterproof outer shell", "desc": "Protects against dusty jeep stops, wind chill, and occasional squalls", "qty": "1 pc" },
+            { "id": "gear-jeep-pants", "name": "Comfortable stretch trekking/travel pants", "desc": "Relaxed knee movement for multi-hour 4WD drives and village walks", "qty": "2–3 pairs" }
+          ]
+        },
+        {
+          "key": "footwear",
+          "icon": "footwear",
+          "title": "2. Footwear, Dust Buff & Wind Protection",
+          "items": [
+            { "id": "gear-jeep-boots", "name": "Sturdy hiking shoes or mid-ankle boots", "desc": "Grippy tread for dusty monastery steps, caves, and cliffside trails", "qty": "1 pair" },
+            { "id": "gear-jeep-sandals", "name": "Comfortable lodge shoes or slip-ons", "desc": "Rest your feet comfortably at heritage guesthouses in Lo Manthang", "qty": "1 pair" },
+            { "id": "gear-jeep-socks", "name": "Cushioned merino wool socks", "desc": "Keep feet warm on cool flagstone monastery floors and crisp mornings", "qty": "4 pairs" },
+            { "id": "gear-jeep-gloves", "name": "Windproof fleece gloves", "desc": "Warm fingers for early sunrise walks in high trans-Himalayan valleys", "qty": "1 pair" },
+            { "id": "gear-jeep-hat", "name": "Sun cap/hat + warm wool beanie", "desc": "Intense high-desert UV by midday and cold gusts before sunset", "qty": "1 + 1 pc" },
+            { "id": "gear-jeep-buff", "name": "Dust-blocking neck gaiter / buff (2 pcs)", "desc": "Crucial for dusty gravel sections along the Kali Gandaki corridor", "qty": "2 pcs" }
+          ]
+        },
+        {
+          "key": "packs",
+          "icon": "packs",
+          "title": "3. Dust-Proof Bags, Optics & Cabin Gear",
+          "items": [
+            { "id": "gear-jeep-duffel", "name": "Waterproof & dust-proof duffel bag (70–80L)", "desc": "Protects clothing from fine Himalayan canyon dust during jeep transit", "qty": "1 duffel" },
+            { "id": "gear-jeep-daypack", "name": "20–30L cabin daypack + dust cover", "desc": "Keeps camera, layers, water, and snacks clean right beside your seat", "qty": "1 pack" },
+            { "id": "gear-jeep-sunglasses", "name": "Wrap-around UV400 polarized sunglasses", "desc": "Blocks both blinding desert sunlight and blowing canyon sand", "qty": "1 pair" },
+            { "id": "gear-jeep-bottles", "name": "Insulated water bottles (2 × 1L)", "desc": "Dry mountain air dehydrates fast even when riding inside a 4WD", "qty": "2 × 1L" },
+            { "id": "gear-jeep-pillow", "name": "Inflatable neck pillow & car USB charger", "desc": "Extra comfort on rugged Himalayan passes + backup 12V charging", "qty": "1 set" },
+            { "id": "gear-jeep-powerbank", "name": "20,000 mAh power bank + dry camera pouch", "desc": "Ziplock or dry sleeve shields lenses from fine red Mustang dust", "qty": "1 set" }
+          ]
+        },
+        {
+          "key": "medical",
+          "icon": "medical",
+          "title": "4. Altitude, Road Health & Restricted Permits",
+          "items": [
+            { "id": "gear-jeep-headlamp", "name": "Compact LED headlamp + spare batteries", "desc": "Useful for dim ancient cave monasteries and rural guesthouse corridors", "qty": "1 set" },
+            { "id": "gear-jeep-sunscreen", "name": "SPF 50+ sunblock, lip balm & moisturizer", "desc": "Prevents severe windburn and cracked lips in arid trans-Himalayan air", "qty": "1 set" },
+            { "id": "gear-jeep-saline", "name": "Saline nasal spray, eye drops & wet wipes", "desc": "Soothes dry nostrils and dusty eyes after long canyon driving days", "qty": "1 kit" },
+            { "id": "gear-jeep-motion", "name": "Motion-sickness tablets, ORS & Diamox", "desc": "Useful for winding cliff roads and rapid vehicle ascent above 3,500 m", "qty": "1 kit" },
+            { "id": "gear-jeep-water", "name": "Water purification tablets (Aquatabs)", "desc": "Reliable backup for village refills along remote overland stretches", "qty": "1 pack" },
+            { "id": "gear-jeep-passport", "name": "Original passport + Restricted Area Permit", "desc": "Inspected at Kagbeni and Lo Manthang army/police checkpoints", "qty": "1 folder" }
           ]
         }
       ]

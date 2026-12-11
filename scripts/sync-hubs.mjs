@@ -139,7 +139,6 @@ const KNOWN_REVIEWS = {
   'langtang-gosaikunda-trek': 52,
   'mardi-himal-trek': 48,
   'mera-peak-climbing': 48,
-  'pikey-peak-trek': 41,
   'lobuche-peak-climbing': 39,
   'dhaulagiri-circuit-trek': 34,
   'pisang-peak-climbing': 31,
@@ -636,37 +635,7 @@ walkFixHtml(REPO_ROOT);
 console.log(`SYNCED header/mega-menu links across ${menuFixCount} non-batch HTML/template files`);
 
 // =========================================================================
-// 7. Fix legacy mega-menu links in bespoke trek/pikey-peak-trek/index.html
-// =========================================================================
-{
-  const pikeyPath = path.join(REPO_ROOT, 'trek', 'pikey-peak-trek', 'index.html');
-  if (fs.existsSync(pikeyPath)) {
-    let html = fs.readFileSync(pikeyPath, 'utf8');
-    const pikeyRemap = {
-      '../../trek/tent-peak-climbing/': '../../peak-climbing-nepal/',
-      '../../trek/everest-cho-la-pass-trek/': '../../trek/everest-base-camp-with-cho-la-pass-trek/',
-      '../../trek/renjo-la-pass-trek/': '../../trek/gokyo-renjo-la-pass-trek-15-days/',
-      '../../trek/everest-luxury-lodge-trek/': '../../trek/everest-base-camp-luxury-trek/',
-      '../../trek/ebc-heli-trek/': '../../trek/everest-base-camp-trek-with-heli-return/',
-      '../../trek/gokyo-renjo-la-luxury-trek/': '../../trek/gokyo-renjo-la-pass-trek-15-days/',
-      '../../trek/abc-short-trek/': '../../trek/annapurna-base-camp-short-trek/',
-      '../../trek/tilicho-lake-circuit-trek/': '../../trek/annapurna-circuit-trek-with-tilicho-lake/',
-      '../../trek/nar-phu-annapurna-circuit/': '../../trek/nar-phu-valley-kang-la-pass-trek/',
-      '../../trek/sikles-kapuche-lake-trek/': '../../annapurna-region-treks/',
-      '../../trek/tamang-heritage-trail/': '../../trek/tamang-heritage-trail-trek/',
-      '../../trek/helambu-cultural-trek/': '../../trek/helambu-trek/',
-      '../../trek/khaptad-national-park-trek/': '../../trek/rara-lake-trek/'
-    };
-    for (const [oldH, newH] of Object.entries(pikeyRemap)) {
-      html = html.split(oldH).join(newH);
-    }
-    safeWriteFileSync(pikeyPath, html);
-    console.log('SYNCED trek/pikey-peak-trek/index.html legacy menu links');
-  }
-}
-
-// =========================================================================
-// 8. Ensure type="module" on hub scripts & strip dead missing footer tags
+// 7. Ensure type="module" on hub scripts & strip dead missing footer tags
 // =========================================================================
 {
   const hubScriptTargets = [

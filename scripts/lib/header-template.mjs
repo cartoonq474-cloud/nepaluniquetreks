@@ -47,6 +47,13 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
 
       <!-- Mobile Header Quick Actions & Hamburger -->
       <div class="mobile-header-actions">
+        <div class="currency-switcher currency-switcher--mobile" data-currency-switcher>
+          <button type="button" class="currency-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select currency">
+            <span class="currency-switcher-code" data-currency-active-label>USD ($)</span>
+            <svg class="currency-switcher-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
+        </div>
         <button type="button" class="mobile-header-book-btn open-inquiry-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary" aria-label="${ctaLabel}">
           <span>Book</span>
         </button>
@@ -77,8 +84,8 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
                   class="days-badge">14 DAYS</span></a>
               <a href="${p}trek/everest-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Everest Base Camp Luxury
                   Trek</span> <span class="days-badge">12 DAYS</span></a>
-              <a href="${p}trek/annapurna-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Annapurna Base Camp Luxury
-                  Trek</span> <span class="days-badge">15 DAYS</span></a>
+              <a href="${p}trek/luxury-ghorepani-ghandruk-trek/" class="nav-dropdown-link"><span>Luxury Ghorepani Ghandruk
+                  Trek</span> <span class="days-badge">10 DAYS</span></a>
               <a href="${p}trek/everest-base-camp-with-cho-la-pass-trek/" class="nav-dropdown-link"><span>EBC with Cho La
                   Pass Trek</span> <span class="days-badge">18 DAYS</span></a>
               <a href="${p}trek/annapurna-circuit-trek/" class="nav-dropdown-link"><span>Annapurna Circuit Trek</span> <span
@@ -180,10 +187,10 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Classic Treks</div>
-                        <a href="${p}trek/annapurna-base-camp-luxury-trek/" class="mega-trek-link"
-                          style="color: var(--color-copper-orange); font-weight: 700;"><span>Annapurna Base Camp Luxury
+                        <a href="${p}trek/luxury-ghorepani-ghandruk-trek/" class="mega-trek-link"
+                          style="color: var(--color-copper-orange); font-weight: 700;"><span>Luxury Ghorepani Ghandruk
                             Trek</span> <span class="days-badge"
-                            style="background: var(--color-copper-orange); color: white;">15 DAYS</span></a>
+                            style="background: var(--color-copper-orange); color: white;">10 DAYS</span></a>
                         <a href="${p}trek/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp
                             Trek</span> <span class="days-badge">12 DAYS</span></a>
                         <a href="${p}trek/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit
@@ -197,8 +204,8 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
                             Trek</span> <span class="days-badge">4 DAYS</span></a>
                         <a href="${p}trek/mardi-himal-trek/" class="mega-trek-link"><span>Mardi Himal Ridge Trek</span>
                           <span class="days-badge">6 DAYS</span></a>
-                        <a href="${p}trek/khopra-ridge-trek/" class="mega-trek-link"><span>Khopra Ridge &amp; Mohare
-                            Danda</span> <span class="days-badge">12 DAYS</span></a>
+                        <a href="${p}trek/annapurna-base-camp-short-trek/" class="mega-trek-link"><span>Annapurna Base Camp
+                            Short Trek</span> <span class="days-badge">7 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -225,8 +232,8 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
                             class="days-badge">12 DAYS</span></a>
                         <a href="${p}trek/everest-view-trek/" class="mega-trek-link"><span>Everest View Trek</span> <span
                             class="days-badge">7 DAYS</span></a>
-                        <a href="${p}trek/pikey-peak-trek/" class="mega-trek-link"><span>Pikey Peak Panorama Trek</span>
-                          <span class="days-badge">9 DAYS</span></a>
+                        <a href="${p}trek/everest-sherpa-village-trek/" class="mega-trek-link"><span>Everest Sherpa Village
+                            Trek</span> <span class="days-badge">8 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -256,8 +263,8 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
                         <div class="mega-col-title">Valley &amp; Lakes</div>
                         <a href="${p}trek/langtang-valley-trek/" class="mega-trek-link"><span>Langtang Valley Trek</span>
                           <span class="days-badge">8 DAYS</span></a>
-                        <a href="${p}trek/gosaikunda-lake-trek/" class="mega-trek-link"><span>Sacred Gosaikunda Lake
-                            Trek</span> <span class="days-badge">7 DAYS</span></a>
+                        <a href="${p}trek/langtang-gosaikunda-trek/" class="mega-trek-link"><span>Langtang Gosaikunda Lake
+                            Trek</span> <span class="days-badge">13 DAYS</span></a>
                       </div>
                       <div class="mega-col">
                         <div class="mega-col-title">Heritage &amp; Ridge</div>
@@ -466,6 +473,13 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
       </nav>
 
       <div class="header-desktop-actions">
+        <div class="currency-switcher currency-switcher--desktop" data-currency-switcher>
+          <button type="button" class="currency-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select currency">
+            <span class="currency-switcher-code" data-currency-active-label>USD ($)</span>
+            <svg class="currency-switcher-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
+        </div>
         <button class="btn btn-primary open-inquiry-btn header-book-trek-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
           <span>${ctaLabel}</span>
           <span class="btn-arrow" aria-hidden="true">↗</span>

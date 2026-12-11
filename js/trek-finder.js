@@ -29,22 +29,6 @@ export const sampleTreks = [
     tags: ["EXPEDITION CAMPING", "HIGH PASSES", "REMOTE WILDERNESS", "CHALLENGING"]
   },
   {
-    id: "pikey-peak-trek",
-    slug: "pikey-peak-trek",
-    title: "Pikey Peak Trek",
-    region: "everest",
-    subregion: "Lower Everest / Solukhumbu",
-    durationDays: 9,
-    difficulty: "moderate",
-    maxAltitudeM: 4065,
-    basePriceUSD: 890,
-    reviews: 41,
-    summary: "Overland Himalayan trek via Dhap to Pikey Peak (4,065m) for sunrise views of Everest, Kanchenjunga & Makalu, visiting ancient Sherpa villages & monasteries.",
-    bestSeason: ["spring", "autumn"],
-    image: "images/treks/pikey-peak/pikey-peak-himalayan-sunrise-01.jpg",
-    tags: ["PANORAMA", "SHERPA CULTURE", "OVERLAND", "EASY-MODERATE"]
-  },
-  {
     id: "ebc-trek",
     slug: "everest-base-camp-trek",
     title: "Everest Base Camp Trek",

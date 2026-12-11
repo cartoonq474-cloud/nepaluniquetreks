@@ -135,10 +135,24 @@ function setupAccordions() {
 
   // Global Expand All / Collapse All for Itinerary
   const toggleAllBtn = document.getElementById('toggle-all-itinerary') || document.getElementById('itin-expand-all-btn') || document.getElementById('itineraryExpandAllBtn');
+  const syncToggleAllBtn = () => {
+    if (!toggleAllBtn) return;
+    const allCards = document.querySelectorAll('.itinerary-card, .itinerary-accordion-card');
+    const allActive = allCards.length > 0 && Array.from(allCards).every(c => c.classList.contains('active'));
+    toggleAllBtn.classList.toggle('is-expanded', allActive);
+    toggleAllBtn.setAttribute('aria-expanded', String(allActive));
+    const span = toggleAllBtn.querySelector('span');
+    if (span) {
+      span.textContent = allActive ? 'Collapse All' : 'Expand All';
+    } else {
+      toggleAllBtn.textContent = allActive ? 'Collapse All' : 'Expand All';
+    }
+  };
+
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener('click', () => {
       const allCards = document.querySelectorAll('.itinerary-card, .itinerary-accordion-card');
-      const allActive = Array.from(allCards).every(c => c.classList.contains('active'));
+      const allActive = allCards.length > 0 && Array.from(allCards).every(c => c.classList.contains('active'));
       allCards.forEach(c => {
         const content = c.querySelector('.itinerary-content');
         if (content && content.style.display === 'none') {
@@ -153,23 +167,29 @@ function setupAccordions() {
           if (content) content.style.maxHeight = height + 'px';
         }
       });
-      const span = toggleAllBtn.querySelector('span');
-      if (span) {
-        span.textContent = allActive ? 'Expand All' : 'Collapse All';
-      } else {
-        toggleAllBtn.textContent = allActive ? 'Expand All' : 'Collapse All';
-      }
+      syncToggleAllBtn();
     });
+
+    accordionHeaders.forEach(header => {
+      header.addEventListener('click', () => setTimeout(syncToggleAllBtn, 0));
+    });
+
+    syncToggleAllBtn();
   }
 }
 
 // Setup Interactive Gear Checklist
 function setupGearChecklist(trekKey) {
+  const section = document.getElementById('section-packing');
   const checkboxes = document.querySelectorAll('#section-packing .gear-item-checkbox');
   const countDisplay = document.querySelector('.gear-checked-count');
   const totalDisplay = document.querySelector('.gear-total-count');
 
-  const storageKey = `namaste-gear-${trekKey || 'default'}`;
+  const pathSlug = (window.location.pathname || '').split('/').filter(Boolean).pop();
+  const normalizedKey = (!trekKey || (trekKey === 'ebc' && pathSlug && pathSlug !== 'everest-base-camp-trek'))
+    ? (pathSlug || trekKey || 'default')
+    : trekKey;
+  const storageKey = `namaste-gear-${normalizedKey}`;
   
   // Load saved checklist states
   let savedStates = {};
@@ -200,6 +220,30 @@ function setupGearChecklist(trekKey) {
         });
       });
     });
+  }
+
+  function updateCategoryCounters() {
+    if (!section) return;
+    const catCards = section.querySelectorAll('.abc-pack-cat-card');
+    catCards.forEach(card => {
+      const cat = card.getAttribute('data-pack-category');
+      const catBoxes = Array.from(card.querySelectorAll('.gear-item-checkbox'));
+      const catChecked = catBoxes.filter(cb => cb.checked).length;
+      const badge = card.querySelector(`[data-cat-counter="${cat}"]`);
+      if (badge) {
+        badge.textContent = (catChecked === catBoxes.length && catBoxes.length > 0)
+          ? `${catChecked} / ${catBoxes.length} Done`
+          : `${catChecked} / ${catBoxes.length}`;
+        badge.classList.toggle('is-complete', catChecked === catBoxes.length && catBoxes.length > 0);
+      }
+    });
+  }
+
+  function updatePackedCount() {
+    const packedCount = document.querySelectorAll('#section-packing .gear-item-checkbox:checked').length;
+    if (countDisplay) countDisplay.textContent = packedCount;
+    if (totalDisplay) totalDisplay.textContent = checkboxes.length;
+    updateCategoryCounters();
   }
 
   // Initialize checks
@@ -235,13 +279,27 @@ function setupGearChecklist(trekKey) {
       });
     });
 
-    function updatePackedCount() {
-      const packedCount = document.querySelectorAll('#section-packing .gear-item-checkbox:checked').length;
-      if (countDisplay) countDisplay.textContent = packedCount;
-      if (totalDisplay) totalDisplay.textContent = checkboxes.length;
-    }
-
     updatePackedCount();
+  }
+
+  const printBtn = document.getElementById('abcPackPrintBtn');
+  const isAbcLuxuryInline = document.querySelector('[data-trek-key="abc_luxury"]');
+  if (printBtn && !printBtn.dataset.packPrintBound && !isAbcLuxuryInline) {
+    printBtn.dataset.packPrintBound = 'true';
+    printBtn.addEventListener('click', () => {
+      let cleaned = false;
+      document.body.classList.add('abc-print-packing');
+
+      const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
+        document.body.classList.remove('abc-print-packing');
+      };
+
+      window.addEventListener('afterprint', cleanup, { once: true });
+      window.addEventListener('focus', cleanup, { once: true });
+      window.print();
+    });
   }
 }
 
@@ -338,20 +396,31 @@ function setupBookingCalculator() {
 
     if (totalPriceDisplay) {
       // Calculate total based on the displayed per person price to prevent rounding visual discrepancies
-      const cleanNum = parseInt(perPersonFormatted.replace(/[^0-9]/g, '')) || 0;
-      const finalTotalConverted = cleanNum * groupSize;
+      const cleanNum = parseFloat(perPersonFormatted.replace(/[^0-9.]/g, '')) || 0;
+      const finalTotalConverted = Math.round(cleanNum * groupSize);
 
       const currencySymbols = {
-        USD: "$",
-        EUR: "€",
-        GBP: "£",
-        NPR: "Rs."
+        USD: '$',
+        AUD: 'A$',
+        EUR: '€',
+        CHF: 'CHf ',
+        GBP: '£',
+        CAD: 'CA$',
+        SGD: 'S$',
+        SEK: 'SEK ',
+        DKK: 'DKK ',
+        AED: 'AED ',
+        NPR: 'Rs.'
       };
       const activeCurr = typeof getCurrentCurrency === 'function' ? getCurrentCurrency() : 'USD';
-      const symbol = currencySymbols[activeCurr] || "$";
+      const symbol =
+        (window.NUTCurrency && typeof window.NUTCurrency.getSymbol === 'function'
+          ? window.NUTCurrency.getSymbol(activeCurr)
+          : currencySymbols[activeCurr]) || '$';
 
+      totalPriceDisplay.setAttribute('data-no-currency', 'true');
       totalPriceDisplay.removeAttribute('data-price-usd');
-      totalPriceDisplay.textContent = `${symbol}${finalTotalConverted.toLocaleString()}`;
+      totalPriceDisplay.textContent = `${symbol}${finalTotalConverted.toLocaleString('en-US')}`;
     }
   }
 
@@ -376,7 +445,12 @@ function setupReadTracker(trekKey) {
   
   if (!cards.length) return;
 
-  const storageKey = `namaste-read-${trekKey || 'default'}`;
+  const pathSlug = (window.location.pathname || '').split('/').filter(Boolean).pop();
+  const normalizedKey = (!trekKey || (trekKey === 'ebc' && pathSlug && pathSlug !== 'everest-base-camp-trek'))
+    ? (pathSlug || trekKey || 'default')
+    : trekKey;
+  const storageKey = `namaste-read-${normalizedKey}`;
+  const isTourPage = (window.location.pathname || '').includes('/tour/');
   
   // Load read states
   let readStates = {};
@@ -413,7 +487,9 @@ function setupReadTracker(trekKey) {
       } else if (readCount < totalCount) {
         statusText.textContent = 'Almost there — well prepared!';
       } else {
-        statusText.textContent = 'All read — you are ready to trek!';
+        statusText.textContent = isTourPage
+          ? 'All read — you are ready for your tour!'
+          : 'All read — you are ready to trek!';
       }
     }
 

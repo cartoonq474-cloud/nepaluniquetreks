@@ -12,7 +12,8 @@ The Government of Nepal has official">
   <link rel="apple-touch-icon" href="../../images/logo.png">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="../../index.css?v=181">
+  <link rel="stylesheet" href="../../index.css?v=184">
+  <link rel="stylesheet" href="../../css/chatbot.css">
 </head>
 <body>
 
@@ -32,6 +33,13 @@ The Government of Nepal has official">
 
       <!-- Mobile Header Quick Actions & Hamburger -->
       <div class="mobile-header-actions">
+        <div class="currency-switcher currency-switcher--mobile" data-currency-switcher>
+          <button type="button" class="currency-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select currency">
+            <span class="currency-switcher-code" data-currency-active-label>USD ($)</span>
+            <svg class="currency-switcher-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
+        </div>
         <button type="button" class="mobile-header-book-btn open-inquiry-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary" aria-label="Book Your Trek">
           <span>Book</span>
         </button>
@@ -62,8 +70,8 @@ The Government of Nepal has official">
                   class="days-badge">14 DAYS</span></a>
               <a href="../../trek/everest-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Everest Base Camp Luxury
                   Trek</span> <span class="days-badge">12 DAYS</span></a>
-              <a href="../../trek/annapurna-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Annapurna Base Camp Luxury
-                  Trek</span> <span class="days-badge">15 DAYS</span></a>
+              <a href="../../trek/luxury-ghorepani-ghandruk-trek/" class="nav-dropdown-link"><span>Luxury Ghorepani Ghandruk
+                  Trek</span> <span class="days-badge">10 DAYS</span></a>
               <a href="../../trek/everest-base-camp-with-cho-la-pass-trek/" class="nav-dropdown-link"><span>EBC with Cho La
                   Pass Trek</span> <span class="days-badge">18 DAYS</span></a>
               <a href="../../trek/annapurna-circuit-trek/" class="nav-dropdown-link"><span>Annapurna Circuit Trek</span> <span
@@ -165,10 +173,10 @@ The Government of Nepal has official">
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Classic Treks</div>
-                        <a href="../../trek/annapurna-base-camp-luxury-trek/" class="mega-trek-link"
-                          style="color: var(--color-copper-orange); font-weight: 700;"><span>Annapurna Base Camp Luxury
+                        <a href="../../trek/luxury-ghorepani-ghandruk-trek/" class="mega-trek-link"
+                          style="color: var(--color-copper-orange); font-weight: 700;"><span>Luxury Ghorepani Ghandruk
                             Trek</span> <span class="days-badge"
-                            style="background: var(--color-copper-orange); color: white;">15 DAYS</span></a>
+                            style="background: var(--color-copper-orange); color: white;">10 DAYS</span></a>
                         <a href="../../trek/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp
                             Trek</span> <span class="days-badge">12 DAYS</span></a>
                         <a href="../../trek/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit
@@ -182,8 +190,8 @@ The Government of Nepal has official">
                             Trek</span> <span class="days-badge">4 DAYS</span></a>
                         <a href="../../trek/mardi-himal-trek/" class="mega-trek-link"><span>Mardi Himal Ridge Trek</span>
                           <span class="days-badge">6 DAYS</span></a>
-                        <a href="../../trek/khopra-ridge-trek/" class="mega-trek-link"><span>Khopra Ridge &amp; Mohare
-                            Danda</span> <span class="days-badge">12 DAYS</span></a>
+                        <a href="../../trek/annapurna-base-camp-short-trek/" class="mega-trek-link"><span>Annapurna Base Camp
+                            Short Trek</span> <span class="days-badge">7 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -210,8 +218,8 @@ The Government of Nepal has official">
                             class="days-badge">12 DAYS</span></a>
                         <a href="../../trek/everest-view-trek/" class="mega-trek-link"><span>Everest View Trek</span> <span
                             class="days-badge">7 DAYS</span></a>
-                        <a href="../../trek/pikey-peak-trek/" class="mega-trek-link"><span>Pikey Peak Panorama Trek</span>
-                          <span class="days-badge">9 DAYS</span></a>
+                        <a href="../../trek/everest-sherpa-village-trek/" class="mega-trek-link"><span>Everest Sherpa Village
+                            Trek</span> <span class="days-badge">8 DAYS</span></a>
                       </div>
                     </div>
                   </div>
@@ -241,8 +249,8 @@ The Government of Nepal has official">
                         <div class="mega-col-title">Valley &amp; Lakes</div>
                         <a href="../../trek/langtang-valley-trek/" class="mega-trek-link"><span>Langtang Valley Trek</span>
                           <span class="days-badge">8 DAYS</span></a>
-                        <a href="../../trek/gosaikunda-lake-trek/" class="mega-trek-link"><span>Sacred Gosaikunda Lake
-                            Trek</span> <span class="days-badge">7 DAYS</span></a>
+                        <a href="../../trek/langtang-gosaikunda-trek/" class="mega-trek-link"><span>Langtang Gosaikunda Lake
+                            Trek</span> <span class="days-badge">13 DAYS</span></a>
                       </div>
                       <div class="mega-col">
                         <div class="mega-col-title">Heritage &amp; Ridge</div>
@@ -451,6 +459,13 @@ The Government of Nepal has official">
       </nav>
 
       <div class="header-desktop-actions">
+        <div class="currency-switcher currency-switcher--desktop" data-currency-switcher>
+          <button type="button" class="currency-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select currency">
+            <span class="currency-switcher-code" data-currency-active-label>USD ($)</span>
+            <svg class="currency-switcher-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
+        </div>
         <button class="btn btn-primary open-inquiry-btn header-book-trek-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
           <span>Book Your Trek</span>
           <span class="btn-arrow" aria-hidden="true">↗</span>
@@ -594,6 +609,63 @@ The Government of Nepal has official">
                 </div>
               </div>
             </div>
+            <section class="blog-share-card" aria-label="Share this guide">
+              <div class="blog-share-header">
+                <svg class="blog-share-header-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"/>
+                  <circle cx="6" cy="12" r="3"/>
+                  <circle cx="18" cy="19" r="3"/>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+                <h2 class="blog-share-title">Share This Guide</h2>
+              </div>
+              <div class="blog-share-actions">
+                <button type="button" class="blog-share-btn" data-share="native" aria-label="Share this guide">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"/>
+                    <circle cx="6" cy="12" r="3"/>
+                    <circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  </svg>
+                  <span>Share</span>
+                </button>
+                <button type="button" class="blog-share-btn" data-share="copy" aria-label="Copy link to this guide">
+                  <svg class="blog-share-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span class="blog-share-copy-label">Copy Link</span>
+                </button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="blog-share-btn" data-share="facebook" aria-label="Share on Facebook">
+                  <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+                    <path fill="#FFFFFF" d="M13.3 19.5v-6.8h2.2l.33-2.6h-2.53V8.44c0-.75.21-1.26 1.29-1.26h1.38V4.86c-.24-.03-1.06-.1-2.01-.1-1.99 0-3.35 1.21-3.35 3.44v1.9H8.38v2.6h2.23v6.8h2.69z"/>
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="blog-share-btn" data-share="twitter" aria-label="Share on X / Twitter">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#0F172A" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                  <span>X / Twitter</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="blog-share-btn" data-share="linkedin" aria-label="Share on LinkedIn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#0A66C2"/>
+                    <path fill="#FFFFFF" d="M8.1 17.5H5.5V9.7h2.6v7.8zM6.8 8.6c-.85 0-1.5-.68-1.5-1.52 0-.84.65-1.52 1.5-1.52s1.5.68 1.5 1.52c0 .84-.65 1.52-1.5 1.52zm11.7 8.9h-2.6v-4.1c0-.98-.02-2.24-1.36-2.24-1.37 0-1.58 1.07-1.58 2.17v4.17H10.4V9.7h2.5v1.06h.03c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4v4.1z"/>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="blog-share-btn" data-share="whatsapp" aria-label="Share on WhatsApp">
+                  <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#25D366" d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.97 9.97 0 0 0 4.95 1.31h.01c5.53 0 10.02-4.49 10.02-10.02C22.07 6.49 17.57 2 12.04 2zm0 18.29h-.01a8.29 8.29 0 0 1-4.23-1.16l-.3-.18-3.02.79.81-2.94-.2-.31a8.26 8.26 0 0 1-1.27-4.47c0-4.57 3.72-8.29 8.3-8.29 2.21 0 4.29.86 5.86 2.43a8.23 8.23 0 0 1 2.43 5.86c0 4.57-3.72 8.27-8.37 8.27zm4.55-6.21c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.89 2.41 1.02 2.58c.12.17 1.76 2.69 4.26 3.77.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/>
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </section>
           </aside>
 
         </div>
@@ -999,6 +1071,18 @@ The Government of Nepal has official">
         </div>
       </div>
     </div>
+    <a
+      class="floating-whatsapp-btn"
+      href="https://wa.me/9779851023285?text=Hello%20Nepal%20Unique%20Treks%2C%20I%20would%20like%20to%20inquire%20about%20a%20trek."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Nepal Unique Treks on WhatsApp"
+      title="Chat on WhatsApp"
+    >
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5L2 22l5.141-1.344c1.469.797 3.125 1.219 4.89 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.203-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375.188 0 .391.016.563.016.172 0 .422-.063.656.5.25.594.844 2.047.922 2.203.078.156.125.328.031.531-.094.203-.156.328-.297.5-.156.172-.313.391-.453.516-.141.156-.297.313-.125.609.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.281.094 1.734.813 2.031.969.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/>
+      </svg>
+    </a>
   </footer>
 
   <!-- Scripts -->
@@ -1007,5 +1091,153 @@ The Government of Nepal has official">
   <script type="module" src="../../js/mega-menu.js"></script>
   <script type="module" src="../../js/blog-toc-spy.js"></script>
   <script type="module" src="../../js/blog-hero-lead.js"></script>
+  <script type="module" src="../../js/blog-share.js"></script>
+  <!-- Website Assistant Chatbot Widget -->
+<aside id="nut-chatbot-root" class="nut-chatbot" data-root-prefix="../../" aria-label="Website Assistant Chatbot">
+  <button
+    type="button"
+    id="nut-chatbot-launcher"
+    class="nut-chatbot-launcher"
+    aria-label="Open Website Assistant chat"
+    aria-expanded="false"
+    aria-controls="nut-chatbot-window"
+    title="Chat with Website Assistant"
+  >
+    <span class="nut-chatbot-pulse" aria-hidden="true"></span>
+    <svg class="nut-chatbot-launcher-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <path d="M8 10h.01"/>
+      <path d="M12 10h.01"/>
+      <path d="M16 10h.01"/>
+    </svg>
+    <span class="nut-chatbot-launcher-dot" aria-hidden="true"></span>
+  </button>
+
+  <section
+    id="nut-chatbot-window"
+    class="nut-chatbot-window"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="nut-chatbot-title"
+    hidden
+  >
+    <header class="nut-chatbot-header">
+      <div class="nut-chatbot-identity">
+        <div class="nut-chatbot-avatar-wrap">
+          <img
+            id="nut-chatbot-avatar"
+            class="nut-chatbot-avatar"
+            src="../../images/logo.png"
+            alt="Website Assistant avatar"
+            width="38"
+            height="38"
+          >
+          <span class="nut-chatbot-avatar-badge" aria-hidden="true"></span>
+        </div>
+        <div class="nut-chatbot-heading">
+          <h2 id="nut-chatbot-title" class="nut-chatbot-title">Website Assistant</h2>
+          <p class="nut-chatbot-status">
+            <span class="nut-chatbot-status-dot" aria-hidden="true"></span>
+            <span id="nut-chatbot-status-text">Online</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="nut-chatbot-header-actions">
+        <button
+          type="button"
+          id="nut-chatbot-clear"
+          class="nut-chatbot-icon-btn"
+          aria-label="Clear conversation"
+          title="Clear conversation"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"/>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="nut-chatbot-minimize"
+          class="nut-chatbot-icon-btn"
+          aria-label="Minimize chat"
+          title="Minimize"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="nut-chatbot-close"
+          class="nut-chatbot-icon-btn"
+          aria-label="Close chat"
+          title="Close"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div
+      id="nut-chatbot-messages"
+      class="nut-chatbot-messages"
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions"
+      tabindex="0"
+    ></div>
+
+    <div
+      id="nut-chatbot-quick-replies"
+      class="nut-chatbot-quick-replies"
+      aria-label="Quick reply options"
+    ></div>
+
+    <form id="nut-chatbot-form" class="nut-chatbot-form" novalidate>
+      <button
+        type="button"
+        id="nut-chatbot-menu-btn"
+        class="nut-chatbot-menu-btn"
+        aria-label="Show main menu"
+        title="Main Menu"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </button>
+      <label for="nut-chatbot-input" class="nut-chatbot-sr-only">Type your message</label>
+      <input
+        type="text"
+        id="nut-chatbot-input"
+        class="nut-chatbot-input"
+        placeholder="Ask a question..."
+        autocomplete="off"
+        maxlength="400"
+      >
+      <button
+        type="submit"
+        id="nut-chatbot-send"
+        class="nut-chatbot-send"
+        aria-label="Send message"
+        title="Send"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </form>
+  </section>
+</aside>
+  <script type="module" src="../../js/chatbot.js"></script>
+  <script type="module" src="../../js/currency-converter.js"></script>
 </body>
 </html>
