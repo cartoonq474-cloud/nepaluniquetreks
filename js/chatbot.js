@@ -251,6 +251,16 @@ function initChatbot() {
 
   function scrollToBottom() {
     messagesEl.scrollTop = messagesEl.scrollHeight;
+    window.requestAnimationFrame(() => {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    });
+  }
+
+  function syncMobileBodyLock(locked) {
+    const isMobileSheet = window.matchMedia('(max-width: 480px)').matches;
+    const shouldLock = Boolean(locked && isMobileSheet);
+    document.documentElement.classList.toggle('nut-chatbot-mobile-lock', shouldLock);
+    document.body.classList.toggle('nut-chatbot-mobile-lock', shouldLock);
   }
 
   function renderBotBubbleContent(bubble, payload) {
@@ -428,17 +438,52 @@ function initChatbot() {
       return;
     }
     messagesEl.textContent = '';
+    const lastBot = [...state.messages].reverse().find((m) => m.sender === 'bot');
+    renderQuickReplies(lastBot?.quickReplies || getMainMenuLabels());
     for (const msg of state.messages) {
       appendMessageToDOM(msg);
     }
-    const lastBot = [...state.messages].reverse().find((m) => m.sender === 'bot');
-    renderQuickReplies(lastBot?.quickReplies || getMainMenuLabels());
+    scrollToBottom();
+  }
+
+  function syncFloatingButtonClearance() {
+    launcher.style.bottom = '';
+    const launcherRect = launcher.getBoundingClientRect();
+    if (launcherRect.width === 0 || launcherRect.height === 0) return;
+
+    const obstacles = document.querySelectorAll(
+      '.floating-whatsapp-btn, .mobile-book-cta, .mobile-sticky-bottom-bar'
+    );
+    let minAllowedBottomEdge = Infinity;
+
+    for (const el of obstacles) {
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+
+      // Only guard against elements that horizontally overlap the launcher's column
+      const horizontallyOverlaps =
+        rect.left < launcherRect.right && rect.right > launcherRect.left;
+      if (!horizontallyOverlaps) continue;
+
+      const targetBottomEdge = rect.top - 10;
+      if (targetBottomEdge < minAllowedBottomEdge) {
+        minAllowedBottomEdge = targetBottomEdge;
+      }
+    }
+
+    if (minAllowedBottomEdge < Infinity && launcherRect.bottom > minAllowedBottomEdge) {
+      const requiredBottomPx = Math.ceil(window.innerHeight - minAllowedBottomEdge);
+      launcher.style.bottom = `${requiredBottomPx}px`;
+    }
   }
 
   function openChat() {
     chatWindow.hidden = false;
     launcher.classList.add('is-hidden');
     launcher.setAttribute('aria-expanded', 'true');
+    syncMobileBodyLock(true);
     state.isOpen = true;
     saveSession();
     scrollToBottom();
@@ -456,6 +501,7 @@ function initChatbot() {
     chatWindow.hidden = true;
     launcher.classList.remove('is-hidden');
     launcher.setAttribute('aria-expanded', 'false');
+    syncMobileBodyLock(false);
     state.isOpen = false;
     saveSession();
     launcher.focus();
@@ -509,8 +555,10 @@ function initChatbot() {
       };
       state.messages.push(botEntry);
       saveSession();
-      appendMessageToDOM(botEntry);
+      // Render quick replies first so messagesEl height updates before scrolling
       renderQuickReplies(botEntry.quickReplies || getMainMenuLabels());
+      appendMessageToDOM(botEntry);
+      scrollToBottom();
     }, delay);
   }
 
@@ -540,12 +588,21 @@ function initChatbot() {
     }
   });
 
+  window.addEventListener('resize', () => {
+    syncMobileBodyLock(!chatWindow.hidden);
+    syncFloatingButtonClearance();
+  });
+  window.addEventListener('load', syncFloatingButtonClearance, { once: true });
+
   // Initialize UI from session
   restoreConversation();
+  syncFloatingButtonClearance();
+  window.requestAnimationFrame(syncFloatingButtonClearance);
   if (state.isOpen) {
     chatWindow.hidden = false;
     launcher.classList.add('is-hidden');
     launcher.setAttribute('aria-expanded', 'true');
+    syncMobileBodyLock(true);
     scrollToBottom();
   }
 }

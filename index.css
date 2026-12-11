@@ -14342,8 +14342,11 @@ body.mobile-nav-lock .main-header.header-scrolled {
   }
 
   .mobile-book-cta {
-    font-size: 0.92rem;
+    font-size: clamp(0.84rem, 3.6vw, 0.92rem);
     padding: 14px 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -37120,21 +37123,54 @@ body.home-page .footer-cta-heading {
 @media (max-width: 580px) {
   .abc-pack-body,
   .abc-pack-footer {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding: 16px 14px;
+  }
+
+  .abc-pack-grid {
+    gap: 14px;
   }
 
   .abc-pack-cat-card {
-    padding: 15px 14px;
+    padding: 14px 13px;
+  }
+
+  .abc-pack-cat-header {
+    padding-bottom: 11px;
+    margin-bottom: 10px;
+  }
+
+  .abc-pack-cat-heading {
+    font-size: 0.95rem;
+  }
+
+  #section-packing .abc-pack-item.gear-item-row {
+    padding: 10px 11px;
+    gap: 10px;
   }
 
   .abc-pack-item-top {
     flex-direction: column;
+    align-items: flex-start;
     gap: 5px;
+  }
+
+  #section-packing .abc-pack-item-title.gear-item-label {
+    flex: none;
+    width: 100%;
   }
 
   .abc-pack-item-tags {
     justify-content: flex-start;
+  }
+
+  .abc-pack-baggage-card {
+    padding: 13px 14px;
+    gap: 11px;
+  }
+
+  .abc-pack-footer-info {
+    min-width: 0;
+    flex: 1 1 100%;
   }
 
   .abc-pack-print-btn {

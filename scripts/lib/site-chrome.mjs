@@ -41,7 +41,7 @@ export function applySiteChrome(html, { relPath = '', rootPrefix = '', renderHea
     const footerHtml = renderFooter(rootPrefix);
     out = out.replace(FOOTER_BLOCK_RE, footerHtml);
 
-    const cssTag = `<link rel="stylesheet" href="${rootPrefix}css/chatbot.css">`;
+    const cssTag = `<link rel="stylesheet" href="${rootPrefix}css/chatbot.css?v=2">`;
     if (CHATBOT_CSS_RE.test(out)) {
       out = out.replace(CHATBOT_CSS_RE, cssTag);
     } else if (/<\/head>/i.test(out)) {
@@ -55,7 +55,7 @@ export function applySiteChrome(html, { relPath = '', rootPrefix = '', renderHea
       out = out.replace(/<\/body>/i, `\n  ${widgetHtml}\n</body>`);
     }
 
-    const scriptTag = `<script type="module" src="${rootPrefix}js/chatbot.js"></script>`;
+    const scriptTag = `<script type="module" src="${rootPrefix}js/chatbot.js?v=2"></script>`;
     if (CHATBOT_JS_RE.test(out)) {
       out = out.replace(CHATBOT_JS_RE, scriptTag);
     } else if (/<\/body>/i.test(out)) {
