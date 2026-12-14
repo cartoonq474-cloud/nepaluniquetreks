@@ -8,6 +8,8 @@
  * - Copy to clipboard quick helpers
  */
 
+import { apiRequest } from './api-client.js';
+
 function initContactPage() {
   initContactChips();
   initContactForm();
@@ -72,7 +74,7 @@ function initContactForm() {
 
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const submitBtn = form.querySelector('.contact-submit-btn');
@@ -88,11 +90,21 @@ function initContactForm() {
     const name = nameInput ? nameInput.value.trim() : 'Adventurer';
     const email = emailInput ? emailInput.value.trim() : '';
     const phone = phoneInput ? phoneInput.value.trim() : '';
+    const destVal = destInput ? destInput.value : '';
     const destText = destInput && destInput.options[destInput.selectedIndex] ? destInput.options[destInput.selectedIndex].text : 'Himalayan Trek';
     const season = seasonInput ? seasonInput.value : 'Upcoming Season';
     const group = groupInput ? groupInput.value : 'Trekker';
     const method = methodInput ? methodInput.value : 'WhatsApp';
     const message = messageInput ? messageInput.value.trim() : '';
+
+    let errorEl = document.getElementById('contact-form-error');
+    if (!errorEl) {
+      errorEl = document.createElement('p');
+      errorEl.id = 'contact-form-error';
+      errorEl.style.cssText = 'display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:10px 14px;border-radius:8px;font-size:0.9rem;margin-bottom:14px;';
+      if (submitBtn) form.insertBefore(errorEl, submitBtn);
+    }
+    errorEl.style.display = 'none';
 
     // Show loading state
     if (submitBtn) {
@@ -104,48 +116,70 @@ function initContactForm() {
       `;
     }
 
-    // Simulate reliable dispatch
-    setTimeout(() => {
-      // Build WhatsApp pre-filled text
-      const waText = encodeURIComponent(
-        `Hi Nepal Unique Treks! I just submitted an inquiry on your website.\n\n` +
-        `*Name:* ${name}\n` +
-        `*Email:* ${email}\n` +
-        `*Phone:* ${phone}\n` +
-        `*Interest:* ${destText}\n` +
-        `*Season / Dates:* ${season}\n` +
-        `*Group Size:* ${group}\n` +
-        `*Preferred Contact:* ${method}\n\n` +
-        (message ? `*Notes:* ${message}` : '')
-      );
+    const fallbackWaText = encodeURIComponent(
+      `Hi Nepal Unique Treks! I just submitted an inquiry on your website.\n\n` +
+      `*Name:* ${name}\n` +
+      `*Email:* ${email}\n` +
+      `*Phone:* ${phone}\n` +
+      `*Interest:* ${destText}\n` +
+      `*Season / Dates:* ${season}\n` +
+      `*Group Size:* ${group}\n` +
+      `*Preferred Contact:* ${method}\n\n` +
+      (message ? `*Notes:* ${message}` : '')
+    );
+    const fallbackWaLink = `https://wa.me/9779851023285?text=${fallbackWaText}`;
 
-      const waLink = `https://wa.me/9779851023285?text=${waText}`;
+    try {
+      const apiRes = await apiRequest('/public/inquiries', {
+        method: 'POST',
+        body: JSON.stringify({
+          name,
+          email,
+          phone: phone || 'Not provided',
+          travelersLabel: group,
+          preferredDate: season,
+          preferredChannel: method,
+          subject: `Contact Inquiry: ${destText}`,
+          packageSlug: destVal && destVal !== 'custom' && destVal !== 'general' ? destVal : undefined,
+          packageTitle: destText,
+          message: message || `Inquiry regarding ${destText} (${season}, ${group})`,
+          source: 'CONTACT_PAGE',
+          sourceUrl: window.location.href,
+          clientEmailFallback: true
+        })
+      });
 
-      // Populate summary in success card
       const summaryName = document.getElementById('success-summary-name');
       const summaryTrek = document.getElementById('success-summary-trek');
       const summaryChannel = document.getElementById('success-summary-channel');
+      const summaryRef = document.getElementById('success-summary-ref');
       const waBtn = document.getElementById('success-wa-link');
 
       if (summaryName) summaryName.textContent = name;
       if (summaryTrek) summaryTrek.textContent = destText;
       if (summaryChannel) summaryChannel.textContent = method;
-      if (waBtn) waBtn.href = waLink;
+      if (summaryRef && apiRes && apiRes.referenceCode) {
+        summaryRef.textContent = apiRes.referenceCode;
+        const refRow = summaryRef.closest('.success-summary-row');
+        if (refRow) refRow.style.display = 'flex';
+      }
+      if (waBtn) waBtn.href = (apiRes && apiRes.whatsappUrl) || fallbackWaLink;
 
-      // Swap view with smooth fade
       if (formCard && successCard) {
         formCard.style.display = 'none';
         successCard.style.display = 'block';
         successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-
-      // Reset button state
+    } catch (err) {
+      errorEl.textContent = err.message || 'Unable to send inquiry right now. Please check your details or message us on WhatsApp.';
+      errorEl.style.display = 'block';
+    } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.classList.remove('loading');
         submitBtn.innerHTML = `<span>Submit Inquiry Now</span> <span class="arrow-circle">↗</span>`;
       }
-    }, 850);
+    }
   });
 
   // Reset / Send another message button

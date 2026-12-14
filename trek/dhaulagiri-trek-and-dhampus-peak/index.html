@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Explore the remote beauty of the Himalayas with Nepal Unique Treks. Experience the challenging Dhaulagiri Trek or climb the scenic Dhampus Peak for br">
   <meta name="twitter:image" content="https://namastehikingtrek.com/images/packages/treks/peak-climbing/dhaulagiri-trek-and-dhampus-peak.jpg">
 
-  <link rel="stylesheet" href="../../index.css?v=162">
+  <link rel="stylesheet" href="../../index.css?v=188">
   <style>
     .trek-sub-nav-btn.active {
       border-bottom-color: var(--color-copper-orange) !important;
@@ -60,7 +60,7 @@
           </button>
           <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
         </div>
-        <button type="button" class="mobile-header-book-btn open-inquiry-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary" aria-label="Book Your Trek">
+        <button type="button" class="mobile-header-book-btn open-inquiry-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary" aria-label="Book Trek">
           <span>Book</span>
         </button>
         <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -73,13 +73,91 @@
       <!-- Navigation Links -->
       <nav>
         <ul class="nav-menu">
-          <!-- Mega Menu Dropdown for All Treks -->
+          <!-- Destinations Dropdown (Nepal, India, Tibet, Bhutan) -->
+          <li class="nav-item-dropdown nav-destinations-item">
+            <div class="nav-link-row">
+              <span class="nav-link">Destinations <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Destinations submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="nav-dropdown-menu nav-destinations-menu">
+              <div class="nav-dest-sidebar" role="tablist" aria-label="Destinations">
+                <button type="button" class="nav-dest-country active" data-dest-target="dest-panel-nepal" role="tab" aria-selected="true" aria-controls="dest-panel-nepal">
+                  <span>Nepal</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-india" role="tab" aria-selected="false" aria-controls="dest-panel-india">
+                  <span>India</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-tibet" role="tab" aria-selected="false" aria-controls="dest-panel-tibet">
+                  <span>Tibet</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-bhutan" role="tab" aria-selected="false" aria-controls="dest-panel-bhutan">
+                  <span>Bhutan</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+
+              <div class="nav-dest-panels">
+                <!-- Nepal -->
+                <div class="nav-dest-panel active" id="dest-panel-nepal" role="tabpanel">
+                  <div class="nav-submenu-heading">Nepal Packages</div>
+                  <a href="../../nepal-trekking-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Nepal Trekking Packages</div>
+                    <div class="nav-dropdown-rich-sub">Himalayan treks across Everest, Annapurna &amp; more</div>
+                  </a>
+                  <a href="../../nepal-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Nepal Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">Cultural heritage, wildlife safari &amp; heli tours</div>
+                  </a>
+                </div>
+
+                <!-- India -->
+                <div class="nav-dest-panel" id="dest-panel-india" role="tabpanel">
+                  <div class="nav-submenu-heading">India Packages</div>
+                  <a href="../../india-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">India Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">Golden Triangle, Varanasi, Buddhist Circuit, Sikkim &amp; Ladakh</div>
+                  </a>
+                </div>
+
+                <!-- Tibet -->
+                <div class="nav-dest-panel" id="dest-panel-tibet" role="tabpanel">
+                  <div class="nav-submenu-heading">Tibet Packages</div>
+                  <a href="../../tour/lhasa-to-kathmandu-tour/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Lhasa to Kathmandu Tour</div>
+                    <div class="nav-dropdown-rich-sub">Potala Palace, Jokhang Temple, Sera &amp; Drepung cultural journey</div>
+                  </a>
+                  <a href="../../tour/tibet-to-nepal-overland-tour/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Tibet to Nepal Overland Tour (9 Days)</div>
+                    <div class="nav-dropdown-rich-sub">Lhasa, Yamdrok Lake, Everest Base Camp North &amp; Kathmandu</div>
+                  </a>
+                </div>
+
+                <!-- Bhutan -->
+                <div class="nav-dest-panel" id="dest-panel-bhutan" role="tabpanel">
+                  <div class="nav-submenu-heading">Bhutan Packages</div>
+                  <a href="../../bhutan-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Bhutan Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">All Bhutan tours, SDF &amp; visa guide, Paro, Thimphu &amp; Punakha</div>
+                  </a>
+                  <a href="../../tour/bhutan-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Bhutan Tour Package (6 Days)</div>
+                    <div class="nav-dropdown-rich-sub">Paro, Tiger's Nest, Thimphu &amp; Punakha cultural journey</div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Mega Menu Dropdown for Nepal Treks -->
           <li class="nav-item-dropdown mega-nav-item">
             <div class="nav-link-row">
-              <a href="../../nepal-trekking-packages/" class="nav-link active">All Treks <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle All Treks submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a href="../../nepal-trekking-packages/" class="nav-link active">Nepal Treks <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Nepal Treks submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
-            <!-- Mobile Accordion Menu for All Treks -->
+            <!-- Mobile Accordion Menu for Nepal Treks -->
             <div class="mobile-accordion-menu">
               <a href="../../nepal-trekking-packages/" class="mobile-accordion-overview-link">Explore All 34+ Trek Packages
                 →</a>
@@ -379,8 +457,8 @@
           <!-- Standard Trekking Regions Dropdown -->
           <li class="nav-item-dropdown">
             <div class="nav-link-row">
-              <a href="../../trekking-regions-nepal/" class="nav-link">Trekking Regions <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Trekking Regions submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a href="../../trekking-regions-nepal/" class="nav-link">Regions <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Regions submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="nav-dropdown-menu dropdown-grid-2col">
               <div>
@@ -453,16 +531,31 @@
                 <div class="nav-dropdown-rich-title">Reviews &amp; Testimonials</div>
                 <div class="nav-dropdown-rich-sub">What our global trekkers say</div>
               </a>
+              <a href="../../contact.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Contact Us</div>
+                <div class="nav-dropdown-rich-sub">Get in touch with our Kathmandu team</div>
+              </a>
+              <a href="../../custom-plan.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Custom Plan</div>
+                <div class="nav-dropdown-rich-sub">Design your tailor-made Himalayan itinerary</div>
+              </a>
+              <a href="../../legal/" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Legal Documents &amp; Licenses</div>
+                <div class="nav-dropdown-rich-sub">Govt. registrations, TAAN &amp; NRB licenses</div>
+              </a>
+              <a href="../../terms-and-conditions.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Terms &amp; Conditions</div>
+                <div class="nav-dropdown-rich-sub">Booking policies, cancellations &amp; guidelines</div>
+              </a>
             </div>
           </li>
 
           <li><a href="../../blog/" class="nav-link">Blog</a></li>
-          <li><a href="../../contact.html" class="nav-link">Contact</a></li>
 
           <!-- Mobile Drawer Action Strip -->
           <li class="mobile-nav-drawer-actions">
             <button class="btn btn-primary open-inquiry-btn mobile-drawer-cta" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
-              <span>Book Your Trek</span> <span>↗</span>
+              <span>Book Trek</span> <span>↗</span>
             </button>
             <a href="https://wa.me/9779851023285" target="_blank" rel="noopener noreferrer" class="mobile-drawer-whatsapp">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -487,7 +580,7 @@
           <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
         </div>
         <button class="btn btn-primary open-inquiry-btn header-book-trek-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
-          <span>Book Your Trek</span>
+          <span>Book Trek</span>
           <span class="btn-arrow" aria-hidden="true">↗</span>
         </button>
       </div>
@@ -3902,6 +3995,7 @@
               <li><a href="../../reviews.html"><span>Guest Reviews</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="../../blogs.html"><span>Travel Blog</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="../../careers.html"><span>Careers</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="../../legal/"><span>Legal Documents &amp; Licenses</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="../../contact.html"><span>Contact Office</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
             </ul>
           </div>
@@ -3933,6 +4027,12 @@
             <a href="https://travelife.info/" target="_blank" rel="noopener noreferrer" title="Travelife Sustainability Partner">
               <img src="../../images/associations/travelife.svg" alt="Travelife Partner" width="74" height="30" loading="lazy">
             </a>
+            <a href="https://www.gteanepal.org/" target="_blank" rel="noopener noreferrer" title="Gurung Tourism Entrepreneurs' Association, Nepal (GTEAN) — Gandaki Province">
+              <img src="../../images/associations/gtean.png" alt="Gurung Tourism Entrepreneurs' Association (GTEAN)" width="32" height="32" loading="lazy">
+            </a>
+            <a href="https://www.vitofnepal.org.np/" target="_blank" rel="noopener noreferrer" title="Village Tourism Promotion Forum Nepal (VITOF-Nepal)">
+              <img src="../../images/associations/vitof-nepal.png" alt="Village Tourism Promotion Forum Nepal (VITOF-Nepal)" width="49" height="32" loading="lazy">
+            </a>
           </div>
         </div>
 
@@ -3963,6 +4063,18 @@
               <span>Tripadvisor Verified</span>
             </div>
           </a>
+          <a href="../../reviews.html" class="footer-rating-chip" aria-label="View Facebook Verified Reviews 5.0 out of 5">
+            <span class="footer-fb-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+                <path fill="#ffffff" d="M16.671 15.469l.532-3.47h-3.328V9.748c0-.949.465-1.874 1.956-1.874h1.514V4.92s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.645H7.078v3.47h3.048v8.385a12.1 12.1 0 0 0 3.749 0v-8.385h2.796z"/>
+              </svg>
+            </span>
+            <div>
+              <strong>5.0 / 5 <span class="footer-chip-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+              <span>Facebook Verified Reviews</span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
@@ -3975,11 +4087,11 @@
         </div>
 
         <nav class="footer-bottom-center" aria-label="Legal and Utility Links">
+          <a href="../../legal/">Legal &amp; Licenses</a>
+          <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="../../privacy-policy.html">Privacy Policy</a>
           <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="../../terms-and-conditions.html">Terms &amp; Conditions</a>
-          <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
-          <a href="../../custom-plan.html">Custom Plan</a>
           <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="../../contact.html">Contact Us</a>
         </nav>
@@ -4033,7 +4145,7 @@
   <!-- Mobile Floating Book CTA — hidden on desktop via CSS -->
   <a href="#booking-inquiry" class="mobile-book-cta open-inquiry-btn" data-trek-title="Dhaulagiri Trek and Dhampus Peak">Book This Trip — From $2,395</a>
 
-  <script type="module" src="../../js/mega-menu.js"></script>
+  <script type="module" src="../../js/mega-menu.js?v=2"></script>
   <!-- Website Assistant Chatbot Widget -->
 <aside id="nut-chatbot-root" class="nut-chatbot" data-root-prefix="../../" aria-label="Website Assistant Chatbot">
   <button

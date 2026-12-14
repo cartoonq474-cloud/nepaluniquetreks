@@ -9,6 +9,7 @@ import {
 } from './lib/trip-utils.mjs';
 import { renderPhotoPackageCard } from '../js/package-card.js';
 
+const REGIONS_ONLY = process.argv.includes('--regions-only');
 const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'content', 'trip-manifest.json'), 'utf8'));
 const activeEntries = manifest.packages.filter(p => !p.deferred);
 const tripsBySlug = new Map();
@@ -205,7 +206,7 @@ function renderTrekCatalogCard(item, idx, prefix) {
 const regionCounts = { all: activeTreks.length, everest: 0, annapurna: 0, langtang: 0, manaslu: 0, mustang: 0, remote: 0 };
 for (const it of activeTreks) regionCounts[mapTrekFilterRegion(it.entry)]++;
 
-for (const [rel, prefix] of [['nepal-trekking-packages/index.html', '../'], ['nepal-trekking-packages.html', '']]) {
+if (!REGIONS_ONLY) for (const [rel, prefix] of [['nepal-trekking-packages/index.html', '../'], ['nepal-trekking-packages.html', '']]) {
   const full = path.join(REPO_ROOT, rel);
   if (!fs.existsSync(full)) continue;
   let html = fs.readFileSync(full, 'utf8');
@@ -306,7 +307,7 @@ function renderTourCard(item, idx, prefix) {
   });
 }
 
-for (const [rel, prefix] of [['nepal-tour-packages/index.html', '../'], ['nepal-tour-packages.html', '']]) {
+if (!REGIONS_ONLY) for (const [rel, prefix] of [['nepal-tour-packages/index.html', '../'], ['nepal-tour-packages.html', '']]) {
   const full = path.join(REPO_ROOT, rel);
   if (!fs.existsSync(full)) continue;
   let html = fs.readFileSync(full, 'utf8');
@@ -331,21 +332,21 @@ for (const [rel, prefix] of [['nepal-tour-packages/index.html', '../'], ['nepal-
 function renderHubExoticCard(item) {
   const { entry, data } = item;
   const days = data.durationDays || 1;
-  const priceStr = formatPriceText(data);
+  const priceUsd = data.pricing?.primaryPriceUsd || 0;
   const href = `../${entry.targetDir}/`;
   const imgUrl = getHeroImg(data, '../');
   const title = entry.serviceName;
-  const desc = getShortDesc(data, 125);
-  return `          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="${escapeHtmlAttr(imgUrl)}" alt="${escapeHtmlAttr(title)}" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">${days} ${days === 1 ? 'DAY' : 'DAYS'}</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">${escapeHtmlText(title)}</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">${escapeHtmlText(desc)}</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">${data.pricing?.primaryPriceUsd ? 'From' : 'Quote'}</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">${escapeHtmlText(priceStr)}</strong></div>
-                <a href="${escapeHtmlAttr(href)}" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
-              </div>
-            </div>
-          </div>`;
+  return renderPhotoPackageCard({
+    cardClasses: 'trek-catalog-card pkg-photo-card',
+    image: imgUrl,
+    alt: `${title} — Nepal Unique Treks`,
+    duration: days,
+    title,
+    href,
+    reviews: KNOWN_REVIEWS[entry.sourceSlug] || 0,
+    price: priceUsd > 0 ? priceUsd : null,
+    indent: '          '
+  });
 }
 
 const HUB_SLUGS = {
@@ -390,15 +391,22 @@ for (const [rel, slugList] of Object.entries(HUB_SLUGS)) {
   const full = path.join(REPO_ROOT, rel);
   if (!fs.existsSync(full)) continue;
   let html = fs.readFileSync(full, 'utf8');
-  const exIdx = html.indexOf('<div class="exotic-trek-card"');
-  if (exIdx === -1) continue;
-  const gridStart = html.lastIndexOf('<div', exIdx - 1);
+  const secIdx = html.indexOf('id="best-treks"');
+  const searchFrom = secIdx !== -1 ? secIdx : 0;
+  let gridStart = html.indexOf('<div class="packages-catalog-grid"', searchFrom);
+  if (gridStart === -1) {
+    const cardIdx = html.indexOf('<div class="exotic-trek-card"', searchFrom);
+    const articleIdx = html.indexOf('<article class="trek-catalog-card pkg-photo-card"', searchFrom);
+    const firstCardIdx = cardIdx !== -1 ? cardIdx : articleIdx;
+    if (firstCardIdx === -1) continue;
+    gridStart = html.lastIndexOf('<div', firstCardIdx - 1);
+  }
   const gridEnd = findBalancedEnd(html, gridStart, 'div');
-  const openTagEnd = html.indexOf('>', gridStart) + 1;
+  if (gridStart === -1 || gridEnd === -1) continue;
 
   const uniqueSlugs = [...new Set(slugList)].filter(s => tripsBySlug.has(s));
-  const cardsHtml = uniqueSlugs.map(s => renderHubExoticCard(tripsBySlug.get(s))).join('\n');
-  html = html.slice(0, openTagEnd) + `\n${cardsHtml}\n        </div>` + html.slice(gridEnd);
+  const cardsHtml = uniqueSlugs.map(s => renderHubExoticCard(tripsBySlug.get(s))).join('\n\n');
+  html = html.slice(0, gridStart) + `<div class="packages-catalog-grid">\n${cardsHtml}\n        </div>` + html.slice(gridEnd);
 
   // Fix stale links inside langtang-region-treks
   html = html
@@ -408,6 +416,8 @@ for (const [rel, slugList] of Object.entries(HUB_SLUGS)) {
   fs.writeFileSync(full, html, 'utf8');
   console.log(`SYNCED ${rel} (${uniqueSlugs.length} cards)`);
 }
+
+if (REGIONS_ONLY) process.exit(0);
 
 // =========================================================================
 // 4. Sync index.html Carousels & Popular Treks Static Fallback Cards

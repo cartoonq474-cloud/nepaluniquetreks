@@ -12,10 +12,10 @@ export function injectStructuredData() {
     "@graph": [
       {
         "@type": "TravelAgency",
-        "@id": "https://namastehikingtrek.com/#agency",
+        "@id": "https://www.nepaluniquetreks.com/#agency",
         "name": "Nepal Unique Treks",
-        "url": "https://namastehikingtrek.com",
-        "logo": "https://namastehikingtrek.com/images/logo.png",
+        "url": "https://www.nepaluniquetreks.com",
+        "logo": "https://www.nepaluniquetreks.com/images/logo.png",
         "description": "Nepal Unique Treks offers trekking, tours, and peak climbing in Nepal.",
         "telephone": "+977 9851023285",
         "address": {
@@ -34,7 +34,7 @@ export function injectStructuredData() {
       },
       {
         "@type": "TouristTrip",
-        "@id": "https://namastehikingtrek.com/trek/everest-base-camp-trek/#trip",
+        "@id": "https://www.nepaluniquetreks.com/trek/everest-base-camp-trek/#trip",
         "name": "Everest Base Camp Trek",
         "description": "14-day iconic teahouse trek through Sagarmatha National Park to Everest Base Camp (5,364m) and Kala Patthar (5,545m).",
         "touristType": ["Hikers", "Trekking Enthusiasts"],
@@ -56,7 +56,7 @@ export function injectStructuredData() {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://namastehikingtrek.com/#faq",
+        "@id": "https://www.nepaluniquetreks.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",

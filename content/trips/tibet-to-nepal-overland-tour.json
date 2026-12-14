@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "order": 80,
+  "batch": 8,
+  "sourceSlug": "tibet-to-nepal-overland-tour",
+  "sourceUrl": "https://www.nepaluniquetreks.com/trip/tibet-to-nepal-overland-tour",
+  "targetDir": "tour/tibet-to-nepal-overland-tour",
+  "templateType": "tour",
+  "includeWeather": true,
+  "showAltitudeProfile": true,
+  "regionLabel": "Tibet",
+  "sourceCategory": "Tibet",
+  "title": "Tibet to Nepal Overland Tour",
+  "seoTitle": "Tibet to Nepal Overland Tour",
+  "metaDescription": "Experience the Tibet to Nepal Overland Tour from Lhasa to Kathmandu, exploring Potala Palace, Everest Base Camp, and stunning Himalayan landscapes with Nepal Unique Treks.",
+  "heroLead": "The Tibet to Nepal Overland Tour is one of the most spectacular trans-Himalayan journeys, combining breathtaking scenery, deep spiritual heritage, and unique cultural encounters as you travel from the mystical city of Lhasa to the vibrant capital of Kathmandu. Starting in Lhasa, the spiritual and political heart of Tibet, you will explore iconic landmarks such as the majestic Potala Palace, the sacred Jokhang Temple, and the ancient monastic complexes of Sera Monastery and Drepung Monastery, each offering a glimpse into the centuries-old traditions of Tibetan Buddhism.",
+  "heroMore": "The Tibet to Nepal Overland Tour follows the legendary Friendship Highway, one of the highest and most scenic roads in the world, passing vast plateaus, turquoise lakes, snow-capped mountains, and remote Tibetan villages. Along the way, you’ll stop at historic towns like Gyantse and Shigatse, home to remarkable monasteries and vibrant markets, before heading towards one of the most awe-inspiring highlights of the journey—Everest Base Camp (North Face).",
+  "durationDays": 9,
+  "durationDisplay": "9 Days",
+  "maxElevationM": 5200,
+  "facts": {
+    "duration": "9 Days",
+    "max elevation": "5,200 m",
+    "accommodation": "3-Star Hotels & Guesthouses",
+    "grade": "Moderate",
+    "activity": "Trans-Himalayan Overland & Cultural Tour",
+    "transportation": "Private Overland Vehicle (Friendship Highway)",
+    "treks type": "Overland Cultural Tour",
+    "best season": "Spring (April–May) & Autumn (September–November)"
+  },
+  "pricing": {
+    "primaryPriceUsd": null,
+    "priceOnRequest": true,
+    "priceSource": "price-on-request",
+    "luxuryPriceUsd": null,
+    "packages": [],
+    "groupTiers": []
+  },
+  "galleryUrls": [
+    "https://www.nepaluniquetreks.com/public/uploads/Tibet to Nepal Overland Tour.jpg"
+  ],
+  "highlights": [
+    "Lhasa Spiritual Heritage: Explore the majestic Potala Palace, sacred Jokhang Temple, Barkhor Street kora, and Drepung & Sera Monasteries.",
+    "Friendship Highway Overland Drive: Cross the Tibetan Plateau via dazzling turquoise Yamdrok Lake and Karo La Pass (5,045 m) with roadside glaciers.",
+    "Historic Gyantse & Shigatse: Visit Gyantse's Kumbum Stupa at Pelkor Monastery and Tashilhunpo Monastery, traditional seat of the Panchen Lama.",
+    "High Himalayan Passes: Traverse Gyatso La Pass (5,248 m) and Pang La Pass (5,150 m) with sweeping views of Everest, Lhotse, and Makalu.",
+    "Everest Base Camp (North Face) & Rongbuk: Stand before the 8,848 m North Face of Mount Everest and visit Rongbuk, the world's highest monastery.",
+    "Gyirong–Rasuwa Border to Kathmandu: Descend from the arid Tibetan Plateau into lush Himalayan valleys and finish in vibrant Kathmandu."
+  ],
+  "overviewHtml": "<div> <p><p>The Tibet to Nepal Overland Tour is one of the most spectacular trans-Himalayan journeys, combining breathtaking scenery, deep spiritual heritage, and unique cultural encounters as you travel from the mystical city of Lhasa to the vibrant capital of Kathmandu. Starting in Lhasa, the spiritual and political heart of Tibet, you will explore iconic landmarks such as the majestic Potala Palace, the sacred Jokhang Temple, and the ancient monastic complexes of Sera Monastery and Drepung Monastery, each offering a glimpse into the centuries-old traditions of Tibetan Buddhism. </p><p>The Tibet to Nepal Overland Tour follows the legendary Friendship Highway, one of the highest and most scenic roads in the world, passing vast plateaus, turquoise lakes, snow-capped mountains, and remote Tibetan villages. Along the way, you&rsquo;ll stop at historic towns like Gyantse and Shigatse, home to remarkable monasteries and vibrant markets, before heading towards one of the most awe-inspiring highlights of the journey&mdash;Everest Base Camp (North Face). </p><p>From this vantage point, travelers are treated to breathtaking views of Mount Everest, the world&#39;s highest mountain, standing proudly at 8,848 meters. Continuing along the route, the Tibet to Nepal Overland Tour takes you through dramatic mountain passes such as Gyatso La and Lalung La, offering panoramic views of the Himalayan range before gradually descending from the high-altitude Tibetan Plateau into the lush, green valleys of Nepal. </p><p>As you cross the border into Nepal, the landscape transforms into terraced farmlands, charming hillside villages, and subtropical forests, eventually leading you to the cultural hub of Kathmandu, where you can explore UNESCO World Heritage Sites, including the Pashupatinath Temple, Swayambhunath Stupa, and Kathmandu Durbar Square. </p><p>The best seasons for the Tibet to Nepal Overland Tour are spring (April&ndash;May) and autumn (September&ndash;November) when clear skies reveal stunning mountain panoramas. For this epic overland adventure, travelers require a Tibet Travel Permit, arranged by an authorized agency, along with a valid Chinese Visa or Nepal Visa, depending on the travel direction.</p><p>With expert planning, comfortable transportation, and professional guides provided by Nepal Unique Treks, you can enjoy a seamless and safe journey while immersing yourself in the history, landscapes, and traditions of two of the world&rsquo;s most fascinating destinations. Whether you are an adventure seeker, culture enthusiast, or photography lover, the Tibet to Nepal Overland Tour offers an unparalleled travel experience that blends the sacred spirit of Tibet with the warm hospitality of Nepal, making it truly one of the world&rsquo;s greatest road trips.</p></p></div>",
+  "overviewPlainWordCount": 403,
+  "itinerarySource": "live-itinerary",
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Arrival in Lhasa (3,650 m)",
+      "altitudeM": 3650,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "Arrive in Lhasa, the capital of Tibet, and transfer to your hotel. Spend the rest of the day resting and acclimatizing to the high altitude. You can take a gentle walk around the city to soak in the local atmosphere and observe traditional Tibetan life. Enjoy views of the Potala Palace from the outside as the sun sets. Lhasa’s high elevation requires a slow pace, so avoid strenuous activity. Overnight in Lhasa, preparing for the cultural and scenic wonders ahead on your Tibet to Nepal Overland Tour."
+    },
+    {
+      "day": 2,
+      "title": "Lhasa Sightseeing – Potala Palace, Jokhang Temple, Barkhor Street",
+      "altitudeM": 3650,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "After breakfast, begin your exploration of Lhasa’s most famous landmarks. Visit the majestic Potala Palace, the former residence of the Dalai Lama, with its stunning chapels, murals, and panoramic views. Continue to the sacred Jokhang Temple, the spiritual heart of Tibetan Buddhism, housing the revered Jowo Shakyamuni statue. Later, stroll through Barkhor Street, a bustling kora (pilgrimage circuit) lined with traditional shops, prayer wheels, and incense. This day offers a deep immersion into Tibetan history, religion, and daily life, setting the tone for the rest of the Tibet to Nepal Overland Tour."
+    },
+    {
+      "day": 3,
+      "title": "Lhasa Sightseeing – Drepung & Sera Monasteries",
+      "altitudeM": 3650,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "Today’s focus is on two of Tibet’s largest monastic institutions. Visit Drepung Monastery, once the largest monastery in the world, with a history dating back to the 15th century. Explore its vast assembly halls, colleges, and chapels adorned with intricate art. In the afternoon, head to Sera Monastery, famous for its lively monk debating sessions held in the courtyard, a unique way of learning Buddhist philosophy. These visits give insight into the educational and spiritual life of Tibetan monks. Overnight in Lhasa, making the most of your final evening in Tibet’s spiritual capital."
+    },
+    {
+      "day": 4,
+      "title": "Lhasa – Gyantse (3,950 m) via Yamdrok Lake & Karo La Pass",
+      "altitudeM": 3950,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "Depart Lhasa along the Friendship Highway, stopping at the dazzling turquoise Yamdrok Lake, one of Tibet’s three holy lakes, with a backdrop of snow-capped peaks. Cross Karo La Pass (5,045 m) to witness the stunning glaciers cascading down to the roadside. Continue to Gyantse, a charming town famous for the Kumbum Stupa at Pelkor Monastery, which features numerous chapels filled with Buddhist murals. Enjoy walking around Gyantse’s quiet streets, where the atmosphere of old Tibet still lingers. Overnight in Gyantse, surrounded by scenic mountain landscapes and rich history."
+    },
+    {
+      "day": 5,
+      "title": "Gyantse – Shigatse (3,900 m)",
+      "altitudeM": 3900,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "After breakfast, drive to Shigatse, Tibet’s second-largest city. Upon arrival, visit the Tashilhunpo Monastery, the traditional seat of the Panchen Lama, known for its massive Maitreya Buddha statue and golden-roofed chapels. Take time to explore the monastery’s kora route, offering panoramic views of Shigatse. The city also has vibrant local markets where you can shop for Tibetan handicrafts. Shigatse serves as an important cultural and administrative hub on the Tibet to Nepal Overland Tour, offering a comfortable overnight stay before the journey into more remote areas."
+    },
+    {
+      "day": 6,
+      "title": "Shigatse – Shegar/Tingri (4,350 m)",
+      "altitudeM": 4350,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "Today’s drive takes you deeper into the Himalayan region, passing rugged landscapes and high passes with breathtaking views of the surrounding peaks. Stop at Gyatso La Pass (5,248 m), one of the highest points on the Friendship Highway, offering spectacular Himalayan panoramas. Arrive in Shegar or Old Tingri, small but scenic towns with clear views of Everest and other giants of the Himalayas. This is the gateway to the northern approach to Everest Base Camp, and you can enjoy a peaceful evening preparing for tomorrow’s highlight."
+    },
+    {
+      "day": 7,
+      "title": "Shegar/Tingri – Everest Base Camp (5,200 m) – Rongbuk Monastery",
+      "altitudeM": 5200,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "A highlight of the entire Tibet to Nepal Overland Tour, today you drive towards Everest Base Camp (North Face). En route, cross Pang La Pass (5,150 m) for a sweeping view of five of the world’s highest peaks, including Everest, Lhotse, and Makalu. Arrive at Rongbuk Monastery, the highest monastery in the world, with an unparalleled view of Mount Everest. From here, continue to Base Camp to experience the raw grandeur of the world’s tallest mountain. Overnight near Rongbuk, surrounded by towering Himalayan giants."
+    },
+    {
+      "day": 8,
+      "title": "Rongbuk – Gyirong (2,700 m)",
+      "altitudeM": 2700,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "Today’s journey descends dramatically from the high Tibetan Plateau into the lush valleys near the Nepal border. Pass through remote mountain areas, waterfalls, and forests, with changing scenery at every turn. Arrive in Gyirong, a beautiful border town with a mild climate and green surroundings, a stark contrast to the arid landscapes of central Tibet. The lower altitude offers a comfortable overnight stay before crossing into Nepal. This is the final night in Tibet on your Tibet to Nepal Overland Tour."
+    },
+    {
+      "day": 9,
+      "title": "Gyirong – Kathmandu (1,400 m)",
+      "altitudeM": 1400,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": "Breakfast, Lunch and Dinner",
+      "accommodation": "3 Star Hotel",
+      "description": "After breakfast, complete the border formalities and cross into Nepal at the Gyirong–Rasuwa border. Drive through scenic mountain roads and terraced hillsides towards Kathmandu, Nepal’s vibrant capital. Upon arrival, check into your hotel and enjoy free time to explore the city’s bustling streets or relax after the long journey. The Tibet to Nepal Overland Tour ends here, but you may extend your stay to explore Kathmandu’s UNESCO sites such as Swayambhunath, Pashupatinath, and Boudhanath, or take additional tours in Nepal."
+    }
+  ],
+  "packagesCost": [],
+  "liveAvailability": [],
+  "usefulInfoHtml": "",
+  "liveMapImageUrl": "",
+  "liveFaqs": [],
+  "chartSeries": {
+    "name": "Tibet to Nepal Overland Tour (9 Days)",
+    "weatherTitle": "Tibet to Nepal Overland Tour Seasonal Averages",
+    "monthData": [
+      { "name": "January", "min": -12, "max": 7 },
+      { "name": "February", "min": -10, "max": 9 },
+      { "name": "March", "min": -6, "max": 12 },
+      { "name": "April", "min": -2, "max": 15 },
+      { "name": "May", "min": 2, "max": 18 },
+      { "name": "June", "min": 6, "max": 20 },
+      { "name": "July", "min": 7, "max": 20 },
+      { "name": "August", "min": 7, "max": 19 },
+      { "name": "September", "min": 4, "max": 18 },
+      { "name": "October", "min": -2, "max": 14 },
+      { "name": "November", "min": -7, "max": 10 },
+      { "name": "December", "min": -11, "max": 8 }
+    ],
+    "points": [
+      {
+        "day": "Day 1",
+        "spot": "Lhasa (Arrival)",
+        "altitudeM": 3650,
+        "altitudeFt": 11975
+      },
+      {
+        "day": "Day 2",
+        "spot": "Lhasa (Potala)",
+        "altitudeM": 3650,
+        "altitudeFt": 11975
+      },
+      {
+        "day": "Day 3",
+        "spot": "Lhasa (Sera)",
+        "altitudeM": 3650,
+        "altitudeFt": 11975
+      },
+      {
+        "day": "Day 4",
+        "spot": "Gyantse",
+        "altitudeM": 3950,
+        "altitudeFt": 12959
+      },
+      {
+        "day": "Day 5",
+        "spot": "Shigatse",
+        "altitudeM": 3900,
+        "altitudeFt": 12795
+      },
+      {
+        "day": "Day 6",
+        "spot": "Shegar / Tingri",
+        "altitudeM": 4350,
+        "altitudeFt": 14272
+      },
+      {
+        "day": "Day 7",
+        "spot": "EBC North Face",
+        "altitudeM": 5200,
+        "altitudeFt": 17060
+      },
+      {
+        "day": "Day 8",
+        "spot": "Gyirong",
+        "altitudeM": 2700,
+        "altitudeFt": 8858
+      },
+      {
+        "day": "Day 9",
+        "spot": "Kathmandu",
+        "altitudeM": 1400,
+        "altitudeFt": 4593
+      }
+    ],
+    "weatherPoints": [
+      {
+        "label": "Day 1 (3650 m)",
+        "min": -10,
+        "max": 6
+      },
+      {
+        "label": "Day 2 (3650 m)",
+        "min": -10,
+        "max": 6
+      },
+      {
+        "label": "Day 3 (3650 m)",
+        "min": -10,
+        "max": 6
+      },
+      {
+        "label": "Day 4 (3950 m)",
+        "min": -12,
+        "max": 4
+      },
+      {
+        "label": "Day 5 (3900 m)",
+        "min": -11,
+        "max": 4
+      },
+      {
+        "label": "Day 6 (4350 m)",
+        "min": -14,
+        "max": 1
+      },
+      {
+        "label": "Day 7 (5200 m)",
+        "min": -20,
+        "max": -4
+      },
+      {
+        "label": "Day 8 (2700 m)",
+        "min": -3,
+        "max": 11
+      },
+      {
+        "label": "Day 9 (1400 m)",
+        "min": 7,
+        "max": 21
+      }
+    ]
+  },
+  "galleryImages": [
+    "uploads/Tibet to Nepal Overland Tour.jpg",
+    "uploads/tibet.jpg",
+    "uploads/Everest Base Camp Trek.jpg",
+    "uploads/bouddhanath-stupa.jpg",
+    "uploads/kathmandu-durbar-squire.jpg"
+  ],
+  "mapImage": "images/packages/maps/tibet-to-nepal-overland-tour-route-map.jpg",
+  "fetchedAt": "2026-12-13T09:29:26.669Z"
+}

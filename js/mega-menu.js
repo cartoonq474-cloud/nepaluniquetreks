@@ -84,9 +84,83 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMegaMenu);
-  } else {
+  function initDestinationsMenu() {
+    const destItem = document.querySelector('.nav-destinations-item');
+    if (!destItem) return;
+
+    const countryBtns = destItem.querySelectorAll('.nav-dest-country');
+    const panels = destItem.querySelectorAll('.nav-dest-panel');
+    if (!countryBtns.length || !panels.length) return;
+
+    const defaultPanelId = 'dest-panel-nepal';
+
+    function switchDest(targetId) {
+      if (!targetId) return;
+      countryBtns.forEach(btn => {
+        const isMatch = btn.getAttribute('data-dest-target') === targetId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === targetId);
+      });
+    }
+
+    countryBtns.forEach((btn, index) => {
+      const targetId = btn.getAttribute('data-dest-target');
+
+      btn.addEventListener('mouseenter', () => {
+        if (window.innerWidth > 1024) switchDest(targetId);
+      });
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        switchDest(targetId);
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        let nextIndex = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextIndex = (index + 1) % countryBtns.length;
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          nextIndex = (index - 1 + countryBtns.length) % countryBtns.length;
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          switchDest(targetId);
+        }
+        if (nextIndex !== null) {
+          countryBtns[nextIndex].focus();
+          switchDest(countryBtns[nextIndex].getAttribute('data-dest-target'));
+        }
+      });
+    });
+
+    let resetTimer = null;
+    destItem.addEventListener('mouseleave', () => {
+      if (window.innerWidth <= 1024) return;
+      resetTimer = setTimeout(() => {
+        switchDest(defaultPanelId);
+      }, 300);
+    });
+
+    destItem.addEventListener('mouseenter', () => {
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+    });
+  }
+
+  function initAll() {
     initMegaMenu();
+    initDestinationsMenu();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 })();

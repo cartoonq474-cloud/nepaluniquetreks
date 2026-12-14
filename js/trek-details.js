@@ -695,6 +695,7 @@ function setupDiscountAccordion() {
     toggleBtn.addEventListener('click', () => {
       const isOpen = content.classList.toggle('open');
       chevron.classList.toggle('open', isOpen);
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   }
 }
@@ -727,16 +728,20 @@ function setupDatesAndAvailability() {
   // 2. Group Joining Month Tabs Filter
   const monthTabs = document.querySelectorAll('.dates-month-tab');
   const departureRows = document.querySelectorAll('.departure-item-row');
+  const loadMoreBtn = document.getElementById('btn-load-more-dates');
+  let expanded = false;
 
   monthTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       monthTabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
+      expanded = false;
+      if (loadMoreBtn) loadMoreBtn.textContent = 'Load more dates';
 
-      const targetMonth = tab.getAttribute('data-month');
+      const targetMonth = (tab.getAttribute('data-month') || '').toUpperCase();
       departureRows.forEach(row => {
-        const rowMonth = row.getAttribute('data-month');
-        if (rowMonth === targetMonth) {
+        const rowMonth = (row.getAttribute('data-month') || '').toUpperCase();
+        if (targetMonth === 'ALL' || rowMonth === targetMonth) {
           if (row.classList.contains('extra-date')) {
             row.style.display = 'none'; // Keep extra dates hidden until load more is clicked
           } else {
@@ -750,15 +755,15 @@ function setupDatesAndAvailability() {
   });
 
   // 3. Load More Dates Expander
-  const loadMoreBtn = document.getElementById('btn-load-more-dates');
   if (loadMoreBtn) {
-    let expanded = false;
     loadMoreBtn.addEventListener('click', () => {
       expanded = !expanded;
       const activeMonthTab = document.querySelector('.dates-month-tab.active');
-      const activeMonth = activeMonthTab ? activeMonthTab.getAttribute('data-month') : 'AUG';
+      const activeMonth = activeMonthTab ? (activeMonthTab.getAttribute('data-month') || '').toUpperCase() : 'ALL';
 
-      const extraRows = document.querySelectorAll(`.departure-item-row.extra-date[data-month="${activeMonth}"]`);
+      const extraRows = activeMonth === 'ALL'
+        ? document.querySelectorAll('.departure-item-row.extra-date')
+        : document.querySelectorAll(`.departure-item-row.extra-date[data-month="${activeMonth}"]`);
       extraRows.forEach(row => {
         row.style.display = expanded ? 'flex' : 'none';
       });
@@ -911,7 +916,8 @@ function setupDatesAndAvailability() {
         const rangeString = `${startTxt} – ${endTxt}`;
 
         if (selectedText) {
-          selectedText.innerHTML = `<strong>Selected Date:</strong> ${rangeString} (${durationDays} Days)`;
+          const dayLabel = durationDays === 1 ? 'Day' : 'Days';
+          selectedText.innerHTML = `<strong>Selected Date:</strong> ${rangeString} (${durationDays} ${dayLabel})`;
         }
 
         if (selectBtn) {

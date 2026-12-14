@@ -467,9 +467,21 @@ function getTourExtraFacts(trip, f) {
     else tourRegion = 'Nepal Heritage Circuit';
   }
 
+  let destination = 'Nepal';
+  let destinationSub = 'Curated cultural & nature route';
+  let startEnd = 'Kathmandu';
+  let startEndSub = 'Airport pick-up & drop';
   let permitsVal = 'Monument & Park Access';
   let permitsSub = 'Coordinated site entry';
-  if (hay.includes('mustang')) {
+  if (hay.includes('tibet') || hay.includes('lhasa')) {
+    destination = 'Tibet & Nepal';
+    destinationSub = 'Trans-Himalayan cultural corridor';
+    startEnd = 'Lhasa / Kathmandu';
+    startEndSub = 'Airport & border transfers';
+    tourRegion = 'Tibet & Nepal';
+    permitsVal = 'Tibet Travel Permit';
+    permitsSub = 'Permit & China group visa support';
+  } else if (hay.includes('mustang')) {
     permitsVal = 'RAP & ACAP Permits';
     permitsSub = 'Restricted area permits handled';
   } else if (hay.includes('everest') && hay.includes('heli')) {
@@ -483,7 +495,7 @@ function getTourExtraFacts(trip, f) {
     permitsSub = 'Conservation & village entry';
   }
 
-  return { tourStyle, tourRegion, permitsVal, permitsSub };
+  return { tourStyle, tourRegion, destination, destinationSub, startEnd, startEndSub, permitsVal, permitsSub };
 }
 
 function getDifficultySub(diff, isTour) {
@@ -545,7 +557,7 @@ function buildFactsGrid(trip) {
 
   const specItems = isTour
     ? [
-        specTile('Destination', 'Nepal', 'Curated cultural & nature route', FACTS_ICONS.pin),
+        specTile('Destination', tourExtra.destination, tourExtra.destinationSub, FACTS_ICONS.pin),
         specTile('Activity', f.activity || 'Sightseeing & Tour', 'Guided experiences', FACTS_ICONS.compass),
         specTile('Tour Style', tourExtra.tourStyle, 'Private & customizable pace', FACTS_ICONS.home),
         specTile('Tour Region', tourExtra.tourRegion, 'Curated regional itinerary', FACTS_ICONS.globe),
@@ -554,7 +566,7 @@ function buildFactsGrid(trip) {
         specTile('Meals', 'Breakfast & Package Meals', 'Selected local dining', FACTS_ICONS.utensils),
         specTile('Group Size', '1–12 Travelers', 'Private departures available', FACTS_ICONS.users),
         specTile('Guide Support', 'Licensed Local Guide', 'English-speaking specialist', FACTS_ICONS.guide),
-        specTile('Start / End Point', 'Kathmandu', 'Airport pick-up & drop', FACTS_ICONS.route),
+        specTile('Start / End Point', tourExtra.startEnd, tourExtra.startEndSub, FACTS_ICONS.route),
         specTile('Departure Style', 'Private & Small Group', 'Daily flexible start dates', FACTS_ICONS.calendar),
         specTile('Permits & Entry', tourExtra.permitsVal, tourExtra.permitsSub, FACTS_ICONS.permit)
       ]
@@ -959,7 +971,7 @@ function buildDatesHtml(trip) {
     ? `$${trip.pricing.primaryPriceUsd.toLocaleString()} pp`
     : 'Price on Request';
 
-  if (trip.templateType === 'tour') {
+  if (trip.templateType === 'tour' && trip.sourceSlug !== 'bhutan-tour-packages' && trip.slug !== 'bhutan-tour-packages') {
     const depRows = trip.liveAvailability?.length
       ? trip.liveAvailability.slice(0, 5)
       : [
@@ -1660,7 +1672,6 @@ function buildYmlHtml(trip, manifest) {
   return `<section class="you-might-like-section">
       <div class="container">
         <div class="yml-header">
-          <span class="yml-pill-tag">MORE ADVENTURES</span>
           <div class="yml-title-row">
             <span class="yml-accent-bar"></span>
             <h2 class="yml-title">You might also like</h2>
@@ -2313,7 +2324,10 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
     name: trip.chartSeries.name,
     weatherTitle: trip.chartSeries.weatherTitle,
     points: trip.chartSeries.points,
-    weatherPoints: trip.chartSeries.weatherPoints
+    weatherPoints: trip.chartSeries.weatherPoints,
+    ...(Array.isArray(trip.chartSeries.monthData) && trip.chartSeries.monthData.length === 12
+      ? { monthData: trip.chartSeries.monthData }
+      : {})
   });
 
   const mobileFloatCta = trip.pricing?.primaryPriceUsd
@@ -2334,6 +2348,49 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
       </div>
     </div>`;
 
+  const includeAltitude = entry.templateType !== 'tour' || Boolean(trip.showAltitudeProfile);
+  const safeChartJson = chartJson.replace(/</g, '\\u003c');
+  const altitudeNavItemHtml = includeAltitude
+    ? `            <button class="trek-sub-nav-btn" data-tab="altitude">
+              <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Altitude Profile
+            </button>\n`
+    : '';
+  const altitudeSectionHtml = includeAltitude
+    ? `<section id="section-altitude-profile" class="trek-detail-section">
+            <div class="details-title-wrapper" style="margin-bottom: 24px;">
+              <h2 class="details-main-title">Altitude Profile of ${escapeHtmlText(trip.title)}</h2>
+              <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+            </div>
+            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
+              <div id="altitude-chart-wrapper" data-trek-key="${escapeHtmlAttr(trip.sourceSlug)}"></div>
+            </div>
+          </section>`
+    : '';
+  const altitudeScriptsHtml = includeAltitude
+    ? `  <script id="trip-chart-data" type="application/json">${safeChartJson}</script>\n  <script type="module" src="../../js/altitude-visualizer.js"></script>\n`
+    : '';
+
+  const showWeather = trip.templateType !== 'tour' || Boolean(trip.includeWeather);
+  const weatherSectionHtml = showWeather
+    ? `<section id="section-weather" class="trek-detail-section">
+            <div class="details-title-wrapper" style="margin-bottom: 24px;">
+              <h2 class="details-main-title">Weather on ${escapeHtmlText(trip.title)}</h2>
+              <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+            </div>
+            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
+              <div id="weather-chart-wrapper" data-trek-key="${escapeHtmlAttr(trip.sourceSlug)}"></div>
+            </div>
+          </section>`
+    : '';
+  const weatherNavBtnHtml = showWeather
+    ? `            <button class="trek-sub-nav-btn" data-tab="weather">
+              <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>Weather
+            </button>\n`
+    : '';
+  const weatherScriptsHtml = showWeather
+    ? `${includeAltitude ? '' : `  <script id="trip-chart-data" type="application/json">${safeChartJson}</script>\n`}  <script type="module" src="../../js/weather-visualizer.js"></script>\n`
+    : '';
+
   const replacements = {
     '{{SEO_TITLE}}': escapeHtmlText(trip.seoTitle),
     '{{META_DESCRIPTION}}': escapeHtmlAttr(trip.metaDescription),
@@ -2348,24 +2405,12 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
     '{{DATES_SECTION}}': buildDatesHtml(trip),
     '{{PACKING_SECTION}}': buildPackingHtml(trip, gearProfiles),
     '{{DETAILS_SECTION}}': buildDetailsHtml(trip, manifest),
-    '{{ALTITUDE_SECTION}}': `<section id="section-altitude-profile" class="trek-detail-section">
-            <div class="details-title-wrapper" style="margin-bottom: 24px;">
-              <h2 class="details-main-title">Altitude Profile of ${escapeHtmlText(trip.title)}</h2>
-              <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
-            </div>
-            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
-              <div id="altitude-chart-wrapper" data-trek-key="${escapeHtmlAttr(trip.sourceSlug)}"></div>
-            </div>
-          </section>`,
-    '{{WEATHER_SECTION}}': `<section id="section-weather" class="trek-detail-section">
-            <div class="details-title-wrapper" style="margin-bottom: 24px;">
-              <h2 class="details-main-title">Weather on ${escapeHtmlText(trip.title)}</h2>
-              <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
-            </div>
-            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
-              <div id="weather-chart-wrapper" data-trek-key="${escapeHtmlAttr(trip.sourceSlug)}"></div>
-            </div>
-          </section>`,
+    '{{ALTITUDE_NAV_ITEM}}': altitudeNavItemHtml,
+    '{{ALTITUDE_SECTION}}': altitudeSectionHtml,
+    '{{ALTITUDE_SCRIPTS}}': altitudeScriptsHtml,
+    '{{WEATHER_NAV_BTN}}': weatherNavBtnHtml,
+    '{{WEATHER_SECTION}}': weatherSectionHtml,
+    '{{WEATHER_SCRIPTS}}': weatherScriptsHtml,
     '{{MAP_SECTION}}': buildMapHtml(trip),
     '{{BOOKING_SECTION}}': buildBookingCtaHtml(trip),
     '{{REVIEWS_SECTION}}': buildReviewsSectionHtml(trip, manifest),
@@ -2374,7 +2419,7 @@ function buildPage(entry, trip, templateHtml, gearProfiles, manifest) {
     '{{MEDIA_MODAL}}': buildMediaModalHtml(trip),
     '{{INQUIRY_MODAL}}': inquiryModalHtml,
     '{{YML_SECTION}}': buildYmlHtml(trip, manifest),
-    '{{TRIP_CHART_JSON}}': chartJson.replace(/</g, '\\u003c'),
+    '{{TRIP_CHART_JSON}}': safeChartJson,
     '{{MOBILE_FLOAT_CTA}}': mobileFloatCta
   };
 

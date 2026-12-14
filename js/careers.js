@@ -2,6 +2,7 @@
  * Careers Page Interactive Application & Filtering Handler
  * Nepal Unique Treks — Expedition Careers Portal
  */
+import { apiRequest, escapeHtml } from './api-client.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Elements
@@ -145,13 +146,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Form Submission Handler
   if (appForm) {
-    appForm.addEventListener('submit', (e) => {
+    appForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const submitBtn = appForm.querySelector('button[type="submit"]');
-      const candidateName = document.getElementById('app-name')?.value || 'Applicant';
-      const candidatePosition = document.getElementById('app-position')?.value || 'the selected position';
+      const candidateName = document.getElementById('app-name')?.value.trim() || '';
+      const candidateEmail = document.getElementById('app-email')?.value.trim() || '';
+      const candidatePhone = document.getElementById('app-phone')?.value.trim() || '';
+      const candidatePosition = document.getElementById('app-position')?.value.trim() || 'General Application';
+      const candidateExp = document.getElementById('app-exp')?.value.trim() || '';
+      const candidateCv = document.getElementById('app-cv')?.value.trim() || '';
+      const candidateNotes = document.getElementById('app-notes')?.value.trim() || '';
 
+      let errorEl = document.getElementById('career-form-error');
+      if (!errorEl) {
+        errorEl = document.createElement('p');
+        errorEl.id = 'career-form-error';
+        errorEl.style.cssText = 'display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:10px 14px;border-radius:8px;font-size:0.9rem;margin-bottom:14px;';
+        if (submitBtn) appForm.insertBefore(errorEl, submitBtn);
+      }
+      errorEl.style.display = 'none';
+
+      const origBtnHtml = submitBtn ? submitBtn.innerHTML : 'Submit Application';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerHTML = `
@@ -160,15 +176,32 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
       }
 
-      setTimeout(() => {
+      try {
+        const res = await apiRequest('/public/careers', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: candidateName,
+            email: candidateEmail,
+            phone: candidatePhone,
+            position: candidatePosition,
+            experience: candidateExp,
+            cvUrl: candidateCv,
+            notes: candidateNotes,
+            sourceUrl: window.location.href
+          })
+        });
+
+        const refCode = (res && res.referenceCode) || '';
         appForm.innerHTML = `
           <div style="text-align: center; padding: 36px 12px;">
             <div style="width: 68px; height: 68px; background: #EAF4EF; color: #176B4B; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(23, 107, 75, 0.15);">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#176B4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
-            <h3 style="font-size: 1.6rem; color: #10271F; margin-bottom: 10px; font-weight: 800;">Application Received, ${candidateName}!</h3>
+            <h3 style="font-size: 1.6rem; color: #10271F; margin-bottom: 10px; font-weight: 800;">Application Received, ${escapeHtml(candidateName)}!</h3>
             <p style="color: #535655; font-size: 0.98rem; line-height: 1.65; max-width: 480px; margin: 0 auto 24px auto;">
-              Thank you for applying for <strong>${candidatePosition}</strong>. Our expedition HR team will review your qualifications and reach out via email or WhatsApp within 3 to 5 business days.
+              Thank you for applying for <strong>${escapeHtml(candidatePosition)}</strong>.
+              ${refCode ? `<br><span style="display:inline-block;margin:8px 0;padding:4px 12px;background:#f1f5f9;border-radius:999px;font-weight:700;color:#0f172a;font-size:0.85rem;">Ref: ${escapeHtml(refCode)}</span><br>` : ''}
+              Our expedition HR team will review your qualifications and reach out via email or WhatsApp within 3 to 5 business days.
             </p>
             <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
               <button id="close-success-modal-btn" class="btn btn-primary" style="padding: 12px 28px; font-size: 0.95rem;">Done</button>
@@ -180,7 +213,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (closeSuccessBtn) {
           closeSuccessBtn.addEventListener('click', closeModal);
         }
-      }, 1100);
+      } catch (err) {
+        errorEl.textContent = err.message || 'Unable to submit application right now. Please check your details and try again.';
+        errorEl.style.display = 'block';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origBtnHtml;
+        }
+      }
     });
   }
 

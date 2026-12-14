@@ -9,6 +9,11 @@ const HEADER_BLOCK_RE =
 
 const FOOTER_BLOCK_RE = /<footer\b[^>]*class="site-footer"[^>]*>[\s\S]*?<\/footer>/i;
 
+const INDEX_CSS_VERSION = '188';
+const MEGA_MENU_JS_VERSION = '2';
+
+const INDEX_CSS_RE = /(<link\b[^>]*href="[^"]*index\.css)(?:\?[^"]*)?("[^>]*>)/i;
+const MEGA_MENU_JS_RE = /(<script\b[^>]*src="[^"]*js\/mega-menu\.js)(?:\?[^"]*)?("[^>]*><\/script>)/i;
 const CHATBOT_CSS_RE = /<link\b[^>]*href="[^"]*css\/chatbot\.css(?:\?[^"]*)?"[^>]*>/i;
 const CHATBOT_WIDGET_RE =
   /(?:\s*<!--\s*Website Assistant Chatbot Widget\s*-->)?\s*<aside\b[^>]*id="nut-chatbot-root"[\s\S]*?<\/aside>/i;
@@ -25,9 +30,19 @@ export function applySiteChrome(html, { relPath = '', rootPrefix = '', renderHea
     out = out.replace(ASSOC_SECTION_RE, '');
   }
 
+  if (INDEX_CSS_RE.test(out)) {
+    out = out.replace(INDEX_CSS_RE, `$1?v=${INDEX_CSS_VERSION}$2`);
+  }
+
   if (HEADER_BLOCK_RE.test(out)) {
     const headerHtml = renderHeader(rootPrefix, { relPath });
     out = out.replace(HEADER_BLOCK_RE, headerHtml);
+
+    if (MEGA_MENU_JS_RE.test(out)) {
+      out = out.replace(MEGA_MENU_JS_RE, `$1?v=${MEGA_MENU_JS_VERSION}$2`);
+    } else if (/<\/body>/i.test(out)) {
+      out = out.replace(/<\/body>/i, `  <script type="module" src="${rootPrefix}js/mega-menu.js?v=${MEGA_MENU_JS_VERSION}"></script>\n</body>`);
+    }
 
     const currencyScriptTag = `<script type="module" src="${rootPrefix}js/currency-converter.js"></script>`;
     if (CURRENCY_JS_RE.test(out)) {

@@ -193,6 +193,7 @@ export function renderSiteFooter(rootPrefix = '') {
               <li><a href="${p}reviews.html"><span>Guest Reviews</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="${p}blogs.html"><span>Travel Blog</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="${p}careers.html"><span>Careers</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="${p}legal/"><span>Legal Documents &amp; Licenses</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="${p}contact.html"><span>Contact Office</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
             </ul>
           </div>
@@ -224,6 +225,12 @@ export function renderSiteFooter(rootPrefix = '') {
             <a href="https://travelife.info/" target="_blank" rel="noopener noreferrer" title="Travelife Sustainability Partner">
               <img src="${p}images/associations/travelife.svg" alt="Travelife Partner" width="74" height="30" loading="lazy">
             </a>
+            <a href="https://www.gteanepal.org/" target="_blank" rel="noopener noreferrer" title="Gurung Tourism Entrepreneurs' Association, Nepal (GTEAN) — Gandaki Province">
+              <img src="${p}images/associations/gtean.png" alt="Gurung Tourism Entrepreneurs' Association (GTEAN)" width="32" height="32" loading="lazy">
+            </a>
+            <a href="https://www.vitofnepal.org.np/" target="_blank" rel="noopener noreferrer" title="Village Tourism Promotion Forum Nepal (VITOF-Nepal)">
+              <img src="${p}images/associations/vitof-nepal.png" alt="Village Tourism Promotion Forum Nepal (VITOF-Nepal)" width="49" height="32" loading="lazy">
+            </a>
           </div>
         </div>
 
@@ -254,6 +261,18 @@ export function renderSiteFooter(rootPrefix = '') {
               <span>Tripadvisor Verified</span>
             </div>
           </a>
+          <a href="${p}reviews.html" class="footer-rating-chip" aria-label="View Facebook Verified Reviews 5.0 out of 5">
+            <span class="footer-fb-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+                <path fill="#ffffff" d="M16.671 15.469l.532-3.47h-3.328V9.748c0-.949.465-1.874 1.956-1.874h1.514V4.92s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.645H7.078v3.47h3.048v8.385a12.1 12.1 0 0 0 3.749 0v-8.385h2.796z"/>
+              </svg>
+            </span>
+            <div>
+              <strong>5.0 / 5 <span class="footer-chip-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+              <span>Facebook Verified Reviews</span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
@@ -266,11 +285,11 @@ export function renderSiteFooter(rootPrefix = '') {
         </div>
 
         <nav class="footer-bottom-center" aria-label="Legal and Utility Links">
+          <a href="${p}legal/">Legal &amp; Licenses</a>
+          <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="${p}privacy-policy.html">Privacy Policy</a>
           <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="${p}terms-and-conditions.html">Terms &amp; Conditions</a>
-          <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
-          <a href="${p}custom-plan.html">Custom Plan</a>
           <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="${p}contact.html">Contact Us</a>
         </nav>

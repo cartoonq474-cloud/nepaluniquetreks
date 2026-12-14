@@ -13,7 +13,7 @@
   <meta property="og:title" content="Manaslu Region Treks 2026: Packages, Routes & Guide — Nepal Unique Treks">
   <meta property="og:description" content="Explore Manaslu Circuit and Tsum Valley trekking packages with Nepal Unique Treks. Restricted area permits, Larkya La Pass (5,106m), and certified Sherpa guides.">
   <meta property="og:image" content="https://www.nepaluniquetreks.com/images/regions/manaslu-region.jpg">
-  <link rel="stylesheet" href="../index.css?v=121">
+  <link rel="stylesheet" href="../index.css?v=188">
   <style>
     .filter-category-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin-top: 28px; }
     @media (max-width: 1200px) { .filter-category-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -39,8 +39,8 @@
     @media (max-width: 560px) { .experience-grid { grid-template-columns: 1fr; } }
     .experience-card { background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.04); transition: all 0.25s ease; display: flex; flex-direction: column; }
     .experience-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-    .experience-img { height: 160px; width: 100%; object-fit: cover; }
-    .experience-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .experience-img { height: 230px; width: 100%; object-fit: cover; }
+    .experience-body { padding: 24px 22px; min-height: 175px; gap: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
     .season-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
     .badge-excellent { background: #E6F3EA; color: #066A45; }
@@ -82,7 +82,7 @@
           </button>
           <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
         </div>
-        <button type="button" class="mobile-header-book-btn open-inquiry-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary" aria-label="Book Your Trek">
+        <button type="button" class="mobile-header-book-btn open-inquiry-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary" aria-label="Book Trip">
           <span>Book</span>
         </button>
         <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -95,13 +95,91 @@
       <!-- Navigation Links -->
       <nav>
         <ul class="nav-menu">
-          <!-- Mega Menu Dropdown for All Treks -->
+          <!-- Destinations Dropdown (Nepal, India, Tibet, Bhutan) -->
+          <li class="nav-item-dropdown nav-destinations-item">
+            <div class="nav-link-row">
+              <span class="nav-link">Destinations <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Destinations submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="nav-dropdown-menu nav-destinations-menu">
+              <div class="nav-dest-sidebar" role="tablist" aria-label="Destinations">
+                <button type="button" class="nav-dest-country active" data-dest-target="dest-panel-nepal" role="tab" aria-selected="true" aria-controls="dest-panel-nepal">
+                  <span>Nepal</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-india" role="tab" aria-selected="false" aria-controls="dest-panel-india">
+                  <span>India</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-tibet" role="tab" aria-selected="false" aria-controls="dest-panel-tibet">
+                  <span>Tibet</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-bhutan" role="tab" aria-selected="false" aria-controls="dest-panel-bhutan">
+                  <span>Bhutan</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+
+              <div class="nav-dest-panels">
+                <!-- Nepal -->
+                <div class="nav-dest-panel active" id="dest-panel-nepal" role="tabpanel">
+                  <div class="nav-submenu-heading">Nepal Packages</div>
+                  <a href="../nepal-trekking-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Nepal Trekking Packages</div>
+                    <div class="nav-dropdown-rich-sub">Himalayan treks across Everest, Annapurna &amp; more</div>
+                  </a>
+                  <a href="../nepal-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Nepal Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">Cultural heritage, wildlife safari &amp; heli tours</div>
+                  </a>
+                </div>
+
+                <!-- India -->
+                <div class="nav-dest-panel" id="dest-panel-india" role="tabpanel">
+                  <div class="nav-submenu-heading">India Packages</div>
+                  <a href="../india-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">India Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">Golden Triangle, Varanasi, Buddhist Circuit, Sikkim &amp; Ladakh</div>
+                  </a>
+                </div>
+
+                <!-- Tibet -->
+                <div class="nav-dest-panel" id="dest-panel-tibet" role="tabpanel">
+                  <div class="nav-submenu-heading">Tibet Packages</div>
+                  <a href="../tour/lhasa-to-kathmandu-tour/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Lhasa to Kathmandu Tour</div>
+                    <div class="nav-dropdown-rich-sub">Potala Palace, Jokhang Temple, Sera &amp; Drepung cultural journey</div>
+                  </a>
+                  <a href="../tour/tibet-to-nepal-overland-tour/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Tibet to Nepal Overland Tour (9 Days)</div>
+                    <div class="nav-dropdown-rich-sub">Lhasa, Yamdrok Lake, Everest Base Camp North &amp; Kathmandu</div>
+                  </a>
+                </div>
+
+                <!-- Bhutan -->
+                <div class="nav-dest-panel" id="dest-panel-bhutan" role="tabpanel">
+                  <div class="nav-submenu-heading">Bhutan Packages</div>
+                  <a href="../bhutan-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Bhutan Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">All Bhutan tours, SDF &amp; visa guide, Paro, Thimphu &amp; Punakha</div>
+                  </a>
+                  <a href="../tour/bhutan-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Bhutan Tour Package (6 Days)</div>
+                    <div class="nav-dropdown-rich-sub">Paro, Tiger's Nest, Thimphu &amp; Punakha cultural journey</div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Mega Menu Dropdown for Nepal Treks -->
           <li class="nav-item-dropdown mega-nav-item">
             <div class="nav-link-row">
-              <a href="../nepal-trekking-packages/" class="nav-link">All Treks <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle All Treks submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a href="../nepal-trekking-packages/" class="nav-link">Nepal Treks <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Nepal Treks submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
-            <!-- Mobile Accordion Menu for All Treks -->
+            <!-- Mobile Accordion Menu for Nepal Treks -->
             <div class="mobile-accordion-menu">
               <a href="../nepal-trekking-packages/" class="mobile-accordion-overview-link">Explore All 34+ Trek Packages
                 →</a>
@@ -401,8 +479,8 @@
           <!-- Standard Trekking Regions Dropdown -->
           <li class="nav-item-dropdown">
             <div class="nav-link-row">
-              <a href="../trekking-regions-nepal/" class="nav-link active">Trekking Regions <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Trekking Regions submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a href="../trekking-regions-nepal/" class="nav-link active">Regions <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Regions submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="nav-dropdown-menu dropdown-grid-2col">
               <div>
@@ -475,16 +553,31 @@
                 <div class="nav-dropdown-rich-title">Reviews &amp; Testimonials</div>
                 <div class="nav-dropdown-rich-sub">What our global trekkers say</div>
               </a>
+              <a href="../contact.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Contact Us</div>
+                <div class="nav-dropdown-rich-sub">Get in touch with our Kathmandu team</div>
+              </a>
+              <a href="../custom-plan.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Custom Plan</div>
+                <div class="nav-dropdown-rich-sub">Design your tailor-made Himalayan itinerary</div>
+              </a>
+              <a href="../legal/" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Legal Documents &amp; Licenses</div>
+                <div class="nav-dropdown-rich-sub">Govt. registrations, TAAN &amp; NRB licenses</div>
+              </a>
+              <a href="../terms-and-conditions.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Terms &amp; Conditions</div>
+                <div class="nav-dropdown-rich-sub">Booking policies, cancellations &amp; guidelines</div>
+              </a>
             </div>
           </li>
 
           <li><a href="../blog/" class="nav-link">Blog</a></li>
-          <li><a href="../contact.html" class="nav-link">Contact</a></li>
 
           <!-- Mobile Drawer Action Strip -->
           <li class="mobile-nav-drawer-actions">
             <button class="btn btn-primary open-inquiry-btn mobile-drawer-cta" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
-              <span>Book Your Trek</span> <span>↗</span>
+              <span>Book Trip</span> <span>↗</span>
             </button>
             <a href="https://wa.me/9779851023285" target="_blank" rel="noopener noreferrer" class="mobile-drawer-whatsapp">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -509,7 +602,7 @@
           <div class="currency-switcher-menu" role="listbox" aria-label="Currency options"></div>
         </div>
         <button class="btn btn-primary open-inquiry-btn header-book-trek-btn" data-trek-title="Tailor-Made Custom Himalayan Itinerary">
-          <span>Book Your Trek</span>
+          <span>Book Trip</span>
           <span class="btn-arrow" aria-hidden="true">↗</span>
         </button>
       </div>
@@ -552,87 +645,206 @@
           <h2 class="section-heading-responsive" style="font-size: 2.2rem; color: var(--color-primary-navy); font-weight: 800;">Best Treks in the Manaslu Region</h2>
           <p style="color: var(--color-neutral-600); margin-top: 6px;">Handcrafted itineraries guided by licensed local Sherpa experts.</p>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/manaslu/tsum-valley-trek-04.jpg" alt="Tsum Valley Trek" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">12 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Tsum Valley Trek</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">The Tsum Valley Trek is one of the most fascinating and culturally rich trekking adventures in Nepal. Hidden in the...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$995</strong></div>
-                <a href="../trek/tsum-valley-trek/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+        <div class="packages-catalog-grid">
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/tsum-valley-trek/" class="pkg-photo-media-link" aria-label="View Tsum Valley Trek">
+                <img loading="lazy" src="../images/packages/treks/manaslu/tsum-valley-trek-04.jpg" alt="Tsum Valley Trek — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="12 Days, rated 5.0 out of 5">
+                <span class="pkg-meta-duration">12 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/tsum-valley-trek/" class="pkg-title-link">Tsum Valley Trek</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 995</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/tsum-valley-trek/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/peak-climbing/manaslu-expedition-02.jpg" alt="Manaslu Expedition" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">22 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Manaslu Expedition</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Embark on the ultimate Manaslu Expedition with our complete guide, detailed 40-day itinerary, and updated cost for 2026...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$15,000</strong></div>
-                <a href="../trek/manaslu-expedition/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+          </article>
+
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/manaslu-expedition/" class="pkg-photo-media-link" aria-label="View Manaslu Expedition">
+                <img loading="lazy" src="../images/packages/treks/peak-climbing/manaslu-expedition-02.jpg" alt="Manaslu Expedition — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="22 Days, rated 5.0 out of 5">
+                <span class="pkg-meta-duration">22 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/manaslu-expedition/" class="pkg-title-link">Manaslu Expedition</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 15,000</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/manaslu-expedition/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/manaslu/manaslu-circuit-trek.jpg" alt="Manaslu Circuit Trek" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">15 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Manaslu Circuit Trek</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">The Manaslu Circuit Trek is one of the most spectacular and rewarding trekking adventures in Nepal, offering an authentic...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$1,050</strong></div>
-                <a href="../trek/manaslu-circuit-trek/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+          </article>
+
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/manaslu-circuit-trek/" class="pkg-photo-media-link" aria-label="View Manaslu Circuit Trek">
+                <img loading="lazy" src="../images/packages/treks/manaslu/manaslu-circuit-trek.jpg" alt="Manaslu Circuit Trek — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="15 Days, rated 5.0 out of 5 from 64 reviews">
+                <span class="pkg-meta-duration">15 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span> <span class="pkg-rating-count">(64)</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/manaslu-circuit-trek/" class="pkg-title-link">Manaslu Circuit Trek</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 1,050</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/manaslu-circuit-trek/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/manaslu/short-manaslu-circuit-trek-manaslu-3.jpg" alt="Short Manaslu Circuit Trek" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">10 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Short Manaslu Circuit Trek</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">The Short Manaslu Circuit Trek is a remarkable journey through one of Nepal’s most pristine and less crowded trekking...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$1,295</strong></div>
-                <a href="../trek/short-manaslu-circuit-trek/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+          </article>
+
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/short-manaslu-circuit-trek/" class="pkg-photo-media-link" aria-label="View Short Manaslu Circuit Trek">
+                <img loading="lazy" src="../images/packages/treks/manaslu/short-manaslu-circuit-trek-manaslu-3.jpg" alt="Short Manaslu Circuit Trek — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="10 Days, rated 5.0 out of 5">
+                <span class="pkg-meta-duration">10 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/short-manaslu-circuit-trek/" class="pkg-title-link">Short Manaslu Circuit Trek</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 1,295</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/short-manaslu-circuit-trek/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/langtang-and-ganesh/ganesh-himal-rupina-la-trek-tsum-valley-trek-08.jpg" alt="Ganesh Himal Rupina La Trek" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">18 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Ganesh Himal Rupina La Trek</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Duration: 14–18 days Style: Camping trek (full support crew) Typical route highlights: Scenic drive from Kathmandu to...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$2,695</strong></div>
-                <a href="../trek/ganesh-himal-rupina-la-trek/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+          </article>
+
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/ganesh-himal-rupina-la-trek/" class="pkg-photo-media-link" aria-label="View Ganesh Himal Rupina La Trek">
+                <img loading="lazy" src="../images/packages/treks/langtang-and-ganesh/ganesh-himal-rupina-la-trek-tsum-valley-trek-08.jpg" alt="Ganesh Himal Rupina La Trek — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="18 Days, rated 5.0 out of 5">
+                <span class="pkg-meta-duration">18 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/ganesh-himal-rupina-la-trek/" class="pkg-title-link">Ganesh Himal Rupina La Trek</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 2,695</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/ganesh-himal-rupina-la-trek/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/manaslu/manaslu-circuit-trek-package-tsum-valley-trek-08.jpg" alt="Manaslu Circuit Trek Package" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">13 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Manaslu Circuit Trek Package</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Manaslu Circuit Trek package - 14 Days Itinerary, Cost &amp; Guide for 2027 The Manaslu Circuit Trek is a 14-day Himalayan...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$895</strong></div>
-                <a href="../trek/manaslu-circuit-trek-package/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+          </article>
+
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/manaslu-circuit-trek-package/" class="pkg-photo-media-link" aria-label="View Manaslu Circuit Trek Package">
+                <img loading="lazy" src="../images/packages/treks/manaslu/manaslu-circuit-trek-package-tsum-valley-trek-08.jpg" alt="Manaslu Circuit Trek Package — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="13 Days, rated 5.0 out of 5">
+                <span class="pkg-meta-duration">13 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/manaslu-circuit-trek-package/" class="pkg-title-link">Manaslu Circuit Trek Package</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 895</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/manaslu-circuit-trek-package/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/manaslu/gurung-heritage-trekking-trail.jpg" alt="Gurung Heritage Trekking Trail" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">14 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Gurung Heritage Trekking Trail</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">The Gurung Heritage Trekking Trail is a newly explored and culturally rich trekking route in the heart of the Annapurna...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$1,595</strong></div>
-                <a href="../trek/gurung-heritage-trekking-trail/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+          </article>
+
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/gurung-heritage-trekking-trail/" class="pkg-photo-media-link" aria-label="View Gurung Heritage Trekking Trail">
+                <img loading="lazy" src="../images/packages/treks/manaslu/gurung-heritage-trekking-trail.jpg" alt="Gurung Heritage Trekking Trail — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="14 Days, rated 5.0 out of 5">
+                <span class="pkg-meta-duration">14 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/gurung-heritage-trekking-trail/" class="pkg-title-link">Gurung Heritage Trekking Trail</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 1,595</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/gurung-heritage-trekking-trail/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
-            <div style="position: relative; height: 200px;"><img src="../images/packages/treks/manaslu/manaslu-circuit-trek-with-tsum-valley-manasulutrek.jpg" alt="Manaslu Circuit Trek With Tsum Valley" style="width:100%; height:100%; object-fit:cover;" loading="lazy"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">19 DAYS</span></div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Manaslu Circuit Trek With Tsum Valley</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">The Manaslu Circuit Trek with Tsum Valley, offered by Nepal Unique Treks, is one of the most rewarding and...</p></div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.15rem; color: var(--color-primary-navy);">$2,195</strong></div>
-                <a href="../trek/manaslu-tsum-valley-trek/" style="color: #087F52; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a>
+          </article>
+
+          <article class="trek-catalog-card pkg-photo-card">
+            <div class="pkg-photo-media">
+              <a href="../trek/manaslu-tsum-valley-trek/" class="pkg-photo-media-link" aria-label="View Manaslu Circuit Trek With Tsum Valley">
+                <img loading="lazy" src="../images/packages/treks/manaslu/manaslu-circuit-trek-with-tsum-valley-manasulutrek.jpg" alt="Manaslu Circuit Trek With Tsum Valley — Nepal Unique Treks" class="pkg-photo-img">
+              </a>
+            </div>
+            <div class="pkg-photo-body">
+              <div class="pkg-meta-rating-row" aria-label="19 Days, rated 5.0 out of 5">
+                <span class="pkg-meta-duration">19 Days</span>
+                <span class="pkg-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="pkg-rating-inline"><span class="pkg-star-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="pkg-rating-score">5.0</span></span>
+              </div>
+              <h3 class="pkg-photo-title"><a href="../trek/manaslu-tsum-valley-trek/" class="pkg-title-link">Manaslu Circuit Trek With Tsum Valley</a></h3>
+              <div class="pkg-photo-footer">
+                <div class="pkg-price-wrap">
+                  <span class="pkg-price-label">Starting from</span>
+                  <strong class="pkg-price-value">USD 2,195</strong>
+                </div>
+                <div class="pkg-actions-wrap">
+                  <a href="../trek/manaslu-tsum-valley-trek/" class="pkg-btn-view">VIEW TRIP</a>
+                </div>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1122,6 +1334,7 @@
               <li><a href="../reviews.html"><span>Guest Reviews</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="../blogs.html"><span>Travel Blog</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="../careers.html"><span>Careers</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
+              <li><a href="../legal/"><span>Legal Documents &amp; Licenses</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
               <li><a href="../contact.html"><span>Contact Office</span><span class="footer-link-arrow" aria-hidden="true">&#8250;</span></a></li>
             </ul>
           </div>
@@ -1153,6 +1366,12 @@
             <a href="https://travelife.info/" target="_blank" rel="noopener noreferrer" title="Travelife Sustainability Partner">
               <img src="../images/associations/travelife.svg" alt="Travelife Partner" width="74" height="30" loading="lazy">
             </a>
+            <a href="https://www.gteanepal.org/" target="_blank" rel="noopener noreferrer" title="Gurung Tourism Entrepreneurs' Association, Nepal (GTEAN) — Gandaki Province">
+              <img src="../images/associations/gtean.png" alt="Gurung Tourism Entrepreneurs' Association (GTEAN)" width="32" height="32" loading="lazy">
+            </a>
+            <a href="https://www.vitofnepal.org.np/" target="_blank" rel="noopener noreferrer" title="Village Tourism Promotion Forum Nepal (VITOF-Nepal)">
+              <img src="../images/associations/vitof-nepal.png" alt="Village Tourism Promotion Forum Nepal (VITOF-Nepal)" width="49" height="32" loading="lazy">
+            </a>
           </div>
         </div>
 
@@ -1183,6 +1402,18 @@
               <span>Tripadvisor Verified</span>
             </div>
           </a>
+          <a href="../reviews.html" class="footer-rating-chip" aria-label="View Facebook Verified Reviews 5.0 out of 5">
+            <span class="footer-fb-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+                <path fill="#ffffff" d="M16.671 15.469l.532-3.47h-3.328V9.748c0-.949.465-1.874 1.956-1.874h1.514V4.92s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.645H7.078v3.47h3.048v8.385a12.1 12.1 0 0 0 3.749 0v-8.385h2.796z"/>
+              </svg>
+            </span>
+            <div>
+              <strong>5.0 / 5 <span class="footer-chip-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+              <span>Facebook Verified Reviews</span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
@@ -1195,11 +1426,11 @@
         </div>
 
         <nav class="footer-bottom-center" aria-label="Legal and Utility Links">
+          <a href="../legal/">Legal &amp; Licenses</a>
+          <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="../privacy-policy.html">Privacy Policy</a>
           <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="../terms-and-conditions.html">Terms &amp; Conditions</a>
-          <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
-          <a href="../custom-plan.html">Custom Plan</a>
           <span class="footer-bottom-sep" aria-hidden="true">&middot;</span>
           <a href="../contact.html">Contact Us</a>
         </nav>
@@ -1246,7 +1477,7 @@
   <script type="module" src="../js/inquiry-modal.js"></script>
   <script type="module" src="../js/header-scroll.js"></script>
   <script type="module" src="../js/schema-generator.js"></script>
-  <script type="module" src="../js/mega-menu.js"></script>
+  <script type="module" src="../js/mega-menu.js?v=2"></script>
   <script type="module" src="../js/home-faq.js"></script>
   <!-- Website Assistant Chatbot Widget -->
 <aside id="nut-chatbot-root" class="nut-chatbot" data-root-prefix="../" aria-label="Website Assistant Chatbot">

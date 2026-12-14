@@ -22,7 +22,9 @@ function getHtmlEntries(dir = __dirname, entryMap = {}) {
       file === '.cursor' ||
       file === 'content' ||
       file === 'templates' ||
-      file === 'site-media-archive'
+      file === 'site-media-archive' ||
+      file === 'backend' ||
+      file === 'admin'
     ) {
       continue;
     }
@@ -91,7 +93,31 @@ export default defineConfig({
   publicDir: 'public',
   server: {
     host: '127.0.0.1',
-    port: 5173
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:4000',
+        changeOrigin: true
+      },
+      '/admin': {
+        target: 'http://127.0.0.1:4000',
+        changeOrigin: true
+      }
+    }
+  },
+  preview: {
+    host: '127.0.0.1',
+    port: 4173,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:4000',
+        changeOrigin: true
+      },
+      '/admin': {
+        target: 'http://127.0.0.1:4000',
+        changeOrigin: true
+      }
+    }
   },
   build: {
     rollupOptions: {

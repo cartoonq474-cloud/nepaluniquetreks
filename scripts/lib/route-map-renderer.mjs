@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import {
+  BHUTAN_OUTLINE_COORDS,
   CONTEXT_PEAKS,
   CUSTOM_TRIP_ROUTES,
   NEPAL_OUTLINE_COORDS,
@@ -834,6 +835,26 @@ function renderIconsAndBadgesSvg(plan, layout) {
 }
 
 function renderNepalInsetSvg(plan, pos) {
+  if (plan.contextRegion === 'bhutan') {
+    const minLon = 88.68, maxLon = 92.20, minLat = 26.68, maxLat = 28.30;
+    const w = 290, h = 152;
+    const mapX = lon => ((lon - minLon) / (maxLon - minLon)) * w;
+    const mapY = lat => h - ((lat - minLat) / (maxLat - minLat)) * h;
+    const pts = BHUTAN_OUTLINE_COORDS.map(([lon, lat]) => `${mapX(lon).toFixed(1)},${mapY(lat).toFixed(1)}`).join(' ');
+
+    const [hlon, hlat] = plan.highlightCoord || [89.62, 27.50];
+    const hx = mapX(hlon);
+    const hy = mapY(hlat);
+    const textX = hx < 150 ? 185 : 108;
+    const textY = 92;
+
+    return `<g transform="translate(${pos.x}, ${pos.y})">
+      <polygon points="${pts}" fill="#FFFFFF" stroke="#0E5A9E" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="22" ry="14" fill="#0E5A9E" opacity="0.92"/>
+      <text x="${textX}" y="${textY}" text-anchor="middle" font-size="20" font-weight="800" fill="#0E5A9E" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke" letter-spacing="1.5">BHUTAN</text>
+    </g>`;
+  }
+
   const minLon = 80.05, maxLon = 88.20, minLat = 26.35, maxLat = 30.45;
   const w = 290, h = 152;
   const mapX = lon => ((lon - minLon) / (maxLon - minLon)) * w;

@@ -1,7 +1,10 @@
 export function inferActiveNavSection(relPath = '') {
   const norm = relPath.split('\\').join('/').replace(/^\/+/, '');
   if (!norm || norm === 'index.html') return null;
+  if (norm.startsWith('india-tour-packages')) return 'destinations';
   if (norm.startsWith('trek/') || norm.startsWith('nepal-trekking-packages')) return 'treks';
+  if (norm.startsWith('tibet-tour-packages')) return 'destinations';
+  if (norm.startsWith('bhutan-tour-packages')) return 'destinations';
   if (norm.startsWith('tour/') || norm.startsWith('nepal-tour-packages')) return 'tours';
   if (
     norm.includes('-region-treks') ||
@@ -24,19 +27,25 @@ export function inferActiveNavSection(relPath = '') {
     norm.startsWith('about.html') ||
     norm.startsWith('team') ||
     norm.startsWith('careers.html') ||
-    norm.startsWith('reviews.html')
+    norm.startsWith('reviews.html') ||
+    norm.startsWith('contact.html') ||
+    norm.startsWith('custom-plan.html') ||
+    norm.startsWith('legal') ||
+    norm.startsWith('terms-and-conditions.html')
   ) {
     return 'company';
   }
   if (norm.startsWith('blog')) return 'blog';
-  if (norm.startsWith('contact.html')) return 'contact';
   return null;
 }
 
 export function renderSiteHeader(rootPrefix = '', options = {}) {
   const p = rootPrefix;
   const active = options.activeSection ?? inferActiveNavSection(options.relPath || '');
-  const ctaLabel = active === 'tours' ? 'Book Custom Tour' : 'Book Your Trek';
+  const ctaLabel =
+    active === 'treks' ? 'Book Trek' :
+    active === 'tours' ? 'Book Tour' :
+    'Book Trip';
   const navCls = (key) => (active === key ? 'nav-link active' : 'nav-link');
 
   return `<header class="main-header">
@@ -67,13 +76,91 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
       <!-- Navigation Links -->
       <nav>
         <ul class="nav-menu">
-          <!-- Mega Menu Dropdown for All Treks -->
+          <!-- Destinations Dropdown (Nepal, India, Tibet, Bhutan) -->
+          <li class="nav-item-dropdown nav-destinations-item">
+            <div class="nav-link-row">
+              <span class="${navCls('destinations')}">Destinations <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Destinations submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="nav-dropdown-menu nav-destinations-menu">
+              <div class="nav-dest-sidebar" role="tablist" aria-label="Destinations">
+                <button type="button" class="nav-dest-country active" data-dest-target="dest-panel-nepal" role="tab" aria-selected="true" aria-controls="dest-panel-nepal">
+                  <span>Nepal</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-india" role="tab" aria-selected="false" aria-controls="dest-panel-india">
+                  <span>India</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-tibet" role="tab" aria-selected="false" aria-controls="dest-panel-tibet">
+                  <span>Tibet</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="nav-dest-country" data-dest-target="dest-panel-bhutan" role="tab" aria-selected="false" aria-controls="dest-panel-bhutan">
+                  <span>Bhutan</span>
+                  <svg class="nav-submenu-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+
+              <div class="nav-dest-panels">
+                <!-- Nepal -->
+                <div class="nav-dest-panel active" id="dest-panel-nepal" role="tabpanel">
+                  <div class="nav-submenu-heading">Nepal Packages</div>
+                  <a href="${p}nepal-trekking-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Nepal Trekking Packages</div>
+                    <div class="nav-dropdown-rich-sub">Himalayan treks across Everest, Annapurna &amp; more</div>
+                  </a>
+                  <a href="${p}nepal-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Nepal Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">Cultural heritage, wildlife safari &amp; heli tours</div>
+                  </a>
+                </div>
+
+                <!-- India -->
+                <div class="nav-dest-panel" id="dest-panel-india" role="tabpanel">
+                  <div class="nav-submenu-heading">India Packages</div>
+                  <a href="${p}india-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">India Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">Golden Triangle, Varanasi, Buddhist Circuit, Sikkim &amp; Ladakh</div>
+                  </a>
+                </div>
+
+                <!-- Tibet -->
+                <div class="nav-dest-panel" id="dest-panel-tibet" role="tabpanel">
+                  <div class="nav-submenu-heading">Tibet Packages</div>
+                  <a href="${p}tour/lhasa-to-kathmandu-tour/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Lhasa to Kathmandu Tour</div>
+                    <div class="nav-dropdown-rich-sub">Potala Palace, Jokhang Temple, Sera &amp; Drepung cultural journey</div>
+                  </a>
+                  <a href="${p}tour/tibet-to-nepal-overland-tour/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Tibet to Nepal Overland Tour (9 Days)</div>
+                    <div class="nav-dropdown-rich-sub">Lhasa, Yamdrok Lake, Everest Base Camp North &amp; Kathmandu</div>
+                  </a>
+                </div>
+
+                <!-- Bhutan -->
+                <div class="nav-dest-panel" id="dest-panel-bhutan" role="tabpanel">
+                  <div class="nav-submenu-heading">Bhutan Packages</div>
+                  <a href="${p}bhutan-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Bhutan Tour Packages</div>
+                    <div class="nav-dropdown-rich-sub">All Bhutan tours, SDF &amp; visa guide, Paro, Thimphu &amp; Punakha</div>
+                  </a>
+                  <a href="${p}tour/bhutan-tour-packages/" class="nav-dropdown-link-rich">
+                    <div class="nav-dropdown-rich-title">Bhutan Tour Package (6 Days)</div>
+                    <div class="nav-dropdown-rich-sub">Paro, Tiger's Nest, Thimphu &amp; Punakha cultural journey</div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Mega Menu Dropdown for Nepal Treks -->
           <li class="nav-item-dropdown mega-nav-item">
             <div class="nav-link-row">
-              <a href="${p}nepal-trekking-packages/" class="${navCls('treks')}">All Treks <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle All Treks submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a href="${p}nepal-trekking-packages/" class="${navCls('treks')}">Nepal Treks <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Nepal Treks submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
-            <!-- Mobile Accordion Menu for All Treks -->
+            <!-- Mobile Accordion Menu for Nepal Treks -->
             <div class="mobile-accordion-menu">
               <a href="${p}nepal-trekking-packages/" class="mobile-accordion-overview-link">Explore All 34+ Trek Packages
                 →</a>
@@ -373,8 +460,8 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
           <!-- Standard Trekking Regions Dropdown -->
           <li class="nav-item-dropdown">
             <div class="nav-link-row">
-              <a href="${p}trekking-regions-nepal/" class="${navCls('regions')}">Trekking Regions <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Trekking Regions submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a href="${p}trekking-regions-nepal/" class="${navCls('regions')}">Regions <span class="nav-link-arrow-desktop"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Regions submenu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="nav-dropdown-menu dropdown-grid-2col">
               <div>
@@ -447,11 +534,26 @@ export function renderSiteHeader(rootPrefix = '', options = {}) {
                 <div class="nav-dropdown-rich-title">Reviews &amp; Testimonials</div>
                 <div class="nav-dropdown-rich-sub">What our global trekkers say</div>
               </a>
+              <a href="${p}contact.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Contact Us</div>
+                <div class="nav-dropdown-rich-sub">Get in touch with our Kathmandu team</div>
+              </a>
+              <a href="${p}custom-plan.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Custom Plan</div>
+                <div class="nav-dropdown-rich-sub">Design your tailor-made Himalayan itinerary</div>
+              </a>
+              <a href="${p}legal/" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Legal Documents &amp; Licenses</div>
+                <div class="nav-dropdown-rich-sub">Govt. registrations, TAAN &amp; NRB licenses</div>
+              </a>
+              <a href="${p}terms-and-conditions.html" class="nav-dropdown-link-rich">
+                <div class="nav-dropdown-rich-title">Terms &amp; Conditions</div>
+                <div class="nav-dropdown-rich-sub">Booking policies, cancellations &amp; guidelines</div>
+              </a>
             </div>
           </li>
 
           <li><a href="${p}blog/" class="${navCls('blog')}">Blog</a></li>
-          <li><a href="${p}contact.html" class="${navCls('contact')}">Contact</a></li>
 
           <!-- Mobile Drawer Action Strip -->
           <li class="mobile-nav-drawer-actions">

@@ -12,6 +12,14 @@ export const NEPAL_OUTLINE_COORDS = [
   [80.06, 28.82]
 ];
 
+export const BHUTAN_OUTLINE_COORDS = [
+  [88.75, 27.15], [88.88, 27.35], [89.02, 27.58], [89.22, 27.82], [89.55, 28.02],
+  [89.88, 28.18], [90.25, 28.12], [90.58, 28.06], [90.92, 28.02], [91.32, 27.94],
+  [91.68, 27.82], [92.04, 27.56], [92.12, 27.25], [92.05, 26.92], [91.65, 26.80],
+  [91.15, 26.80], [90.65, 26.82], [90.20, 26.84], [89.75, 26.78], [89.30, 26.86],
+  [88.95, 26.95], [88.75, 27.15]
+];
+
 // Coordinates [lon, lat], canonical label, default elevation (m), and feature kind
 export const NEPAL_PLACES = {
   // Kathmandu Valley & Central Foothills
@@ -308,6 +316,21 @@ export const NEPAL_PLACES = {
   amjilosa: { lon: 87.845, lat: 27.565, label: 'Amjilosa', alt: 2308, kind: 'village' },
   chirwa: { lon: 87.785, lat: 27.485, label: 'Chirwa', alt: 1270, kind: 'village' },
   phurumbu: { lon: 87.735, lat: 27.415, label: 'Phurumbu', alt: 1549, kind: 'village' },
+  lhasa: { lon: 91.172, lat: 29.650, label: 'Lhasa', alt: 3650, kind: 'hub' },
+  yamdrok: { lon: 90.700, lat: 29.020, label: 'Yamdrok Lake', alt: 4441, kind: 'lake' },
+  karola: { lon: 90.195, lat: 28.905, label: 'Karo La Pass', alt: 5045, kind: 'pass' },
+  gyantse: { lon: 89.605, lat: 28.910, label: 'Gyantse', alt: 3950, kind: 'village' },
+  shigatse: { lon: 88.881, lat: 29.267, label: 'Shigatse', alt: 3900, kind: 'hub' },
+  gyatsola: { lon: 87.480, lat: 28.950, label: 'Gyatso La Pass', alt: 5248, kind: 'pass' },
+  shegar: { lon: 87.125, lat: 28.658, label: 'Shegar / Tingri', alt: 4350, kind: 'village' },
+  rongbuk: { lon: 86.828, lat: 28.195, label: 'Everest B.C (North) & Rongbuk', alt: 5200, kind: 'camp' },
+  gyirong: { lon: 85.298, lat: 28.395, label: 'Gyirong Border', alt: 2700, kind: 'village' },
+  // Bhutan Cultural Circuit
+  paro: { lon: 89.413, lat: 27.429, label: 'Paro', alt: 2200, kind: 'airport' },
+  taktsang: { lon: 89.363, lat: 27.515, label: "Tiger's Nest (Taktsang)", alt: 3120, kind: 'temple' },
+  thimphu: { lon: 89.639, lat: 27.472, label: 'Thimphu', alt: 2334, kind: 'stupa' },
+  dochula: { lon: 89.750, lat: 27.492, label: 'Dochula Pass', alt: 3100, kind: 'pass' },
+  punakha: { lon: 89.863, lat: 27.591, label: 'Punakha', alt: 1242, kind: 'temple' },
 };
 
 // Context Himalayan peaks & regional landmarks shown around the route for EBC-style richness
@@ -394,6 +417,19 @@ export const CONTEXT_PEAKS = {
     { name: 'Dorje Lakpa', alt: '6966m', lon: 85.778, lat: 28.172 },
     { name: 'Ganesh Himal', alt: '7422m', lon: 85.125, lat: 28.345 },
     { name: 'Gauri Shankar', alt: '7134m', lon: 86.336, lat: 27.953 },
+  ],
+  tibet: [
+    { name: 'Mt. Everest', alt: '8848m', lon: 86.925, lat: 27.988 },
+    { name: 'Lhotse', alt: '8481m', lon: 86.942, lat: 27.950 },
+    { name: 'Mt. Makalu', alt: '8485m', lon: 87.089, lat: 27.889 },
+    { name: 'Cho Oyu', alt: '8188m', lon: 86.661, lat: 28.094 },
+    { name: 'Shishapangma', alt: '8027m', lon: 85.779, lat: 28.352 },
+  ],
+  bhutan: [
+    { name: 'Mt. Jomolhari', alt: '7326m', lon: 89.290, lat: 27.725 },
+    { name: 'Jichu Drake', alt: '6794m', lon: 89.495, lat: 27.745 },
+    { name: 'Tsherim Gang', alt: '6789m', lon: 89.685, lat: 27.735 },
+    { name: 'Masang Kang', alt: '7194m', lon: 89.920, lat: 27.755 },
   ]
 };
 
@@ -888,6 +924,60 @@ export const CUSTOM_TRIP_ROUTES = {
       { day: 2, placeKey: 'nagarkot', label: 'Nagarkot', alt: 2194, mode: 'trek', chartName: 'Nagarkot' },
       { day: null, placeKey: 'changunarayan', label: 'Changunarayan', alt: 1541, mode: 'trek', chartName: 'Changunarayan' },
       { day: 3, placeKey: 'kathmandu', label: 'Kathmandu', alt: 1345, mode: 'drive', chartName: 'Kathmandu' },
+    ]
+  },
+  'tibet-to-nepal-overland-tour': {
+    routeMode: 'tour',
+    contextRegion: 'tibet',
+    highlightCoord: [87.5, 28.6],
+    stops: [
+      { day: 1, placeKey: 'lhasa', label: 'Lhasa', alt: 3650, mode: 'start', chartName: 'Lhasa' },
+      { day: 2, placeKey: 'lhasa', label: 'Potala & Jokhang', alt: 3650, mode: 'drive', chartName: 'Lhasa' },
+      { day: 3, placeKey: 'lhasa', label: 'Drepung & Sera', alt: 3650, mode: 'drive', chartName: 'Monasteries' },
+      { day: null, placeKey: 'yamdrok', label: 'Yamdrok Lake', alt: 4441, mode: 'drive', chartName: 'Yamdrok' },
+      { day: null, placeKey: 'karola', label: 'Karo La Pass', alt: 5045, mode: 'drive', chartName: 'Karo La' },
+      { day: 4, placeKey: 'gyantse', label: 'Gyantse', alt: 3950, mode: 'drive', chartName: 'Gyantse' },
+      { day: 5, placeKey: 'shigatse', label: 'Shigatse', alt: 3900, mode: 'drive', chartName: 'Shigatse' },
+      { day: null, placeKey: 'gyatsola', label: 'Gyatso La Pass', alt: 5248, mode: 'drive', chartName: 'Gyatso La' },
+      { day: 6, placeKey: 'shegar', label: 'Shegar / Tingri', alt: 4350, mode: 'drive', chartName: 'Shegar' },
+      { day: 7, placeKey: 'rongbuk', label: 'EBC (North) & Rongbuk', alt: 5200, mode: 'drive', chartName: 'EBC North' },
+      { day: 8, placeKey: 'gyirong', label: 'Gyirong Border', alt: 2700, mode: 'drive', chartName: 'Gyirong' },
+      { day: 9, placeKey: 'kathmandu', label: 'Kathmandu', alt: 1400, mode: 'drive', chartName: 'Kathmandu' },
+    ]
+  },
+  'lhasa-to-kathmandu-tour': {
+    routeMode: 'tour',
+    contextRegion: 'tibet',
+    highlightCoord: [88.2, 28.9],
+    stops: [
+      { day: 1, placeKey: 'lhasa', label: 'Lhasa (Potala & Jokhang)', alt: 3652, mode: 'start', chartName: 'Lhasa' },
+      { day: null, placeKey: 'yamdrok', label: 'Yamdrok Lake', alt: 4441, mode: 'drive', chartName: 'Yamdrok' },
+      { day: null, placeKey: 'gyantse', label: 'Gyantse', alt: 3950, mode: 'drive', chartName: 'Gyantse' },
+      { day: null, placeKey: 'shigatse', label: 'Shigatse', alt: 3900, mode: 'drive', chartName: 'Shigatse' },
+      { day: null, placeKey: 'shegar', label: 'Shegar / Tingri', alt: 4350, mode: 'drive', chartName: 'Shegar' },
+      { day: null, placeKey: 'gyirong', label: 'Gyirong Border', alt: 2700, mode: 'drive', chartName: 'Gyirong' },
+      { day: null, placeKey: 'kathmandu', label: 'Kathmandu', alt: 1400, mode: 'drive', chartName: 'Kathmandu' },
+    ]
+  },
+  'bhutan-tour-packages': {
+    routeMode: 'tour',
+    contextRegion: 'bhutan',
+    highlightCoord: [89.62, 27.50],
+    routeLabel: 'Tour Route:',
+    secondaryLabel: 'Flight / Return:',
+    legendKindLabel: 'Pass / Temple:',
+    legendKindType: 'pass',
+    stops: [
+      { day: null, placeKey: 'kathmandu', label: 'Kathmandu', alt: 1345, mode: 'start', chartName: 'Kathmandu' },
+      { day: 1, placeKey: 'paro', label: 'Paro', alt: 2200, mode: 'flight', chartName: 'Paro' },
+      { day: 2, placeKey: 'taktsang', label: "Tiger's Nest (Taktsang)", alt: 3120, mode: 'trek', chartName: "Tiger's Nest" },
+      { day: null, placeKey: 'paro', label: 'Paro', alt: 2200, mode: 'trek', chartName: 'Paro' },
+      { day: 3, placeKey: 'thimphu', label: 'Thimphu', alt: 2334, mode: 'drive', chartName: 'Thimphu' },
+      { day: null, placeKey: 'dochula', label: 'Dochula Pass', alt: 3100, mode: 'drive', chartName: 'Dochula Pass' },
+      { day: 4, placeKey: 'punakha', label: 'Punakha', alt: 1242, mode: 'drive', chartName: 'Punakha' },
+      { day: null, placeKey: 'dochula', label: 'Dochula Pass', alt: 3100, mode: 'drive', chartName: 'Dochula Pass' },
+      { day: 5, placeKey: 'paro', label: 'Paro', alt: 2200, mode: 'drive', chartName: 'Paro' },
+      { day: 6, placeKey: 'kathmandu', label: 'Kathmandu', alt: 1345, mode: 'flight', chartName: 'Departure' },
     ]
   }
 };

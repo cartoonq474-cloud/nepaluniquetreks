@@ -1,0 +1,39 @@
+{
+  "name": "nepal-unique-treks-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "CMS and Public API backend for Nepal Unique Treks & Expeditions Pvt. Ltd.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "prisma:generate": "npx prisma generate",
+    "db:push": "node scripts/run_with_env.js npx prisma db push",
+    "db:seed": "node scripts/run_with_env.js node prisma/seed.js",
+    "db:import": "node scripts/run_with_env.js node scripts/import_existing_content.js",
+    "admin:reset-password": "node scripts/run_with_env.js node scripts/reset_admin_password.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "bcryptjs": "^2.4.3",
+    "cheerio": "^1.0.0",
+    "cloudinary": "^2.5.1",
+    "compression": "^1.7.5",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "nodemailer": "^6.10.0",
+    "pg": "^8.14.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.6.0",
+    "supertest": "^7.1.0"
+  }
+}

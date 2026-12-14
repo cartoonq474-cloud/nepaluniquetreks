@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "order": 52,
+  "batch": 6,
+  "sourceSlug": "lhasa-to-kathmandu-tour",
+  "sourceUrl": "https://www.nepaluniquetreks.com/trip/lhasa-to-kathmandu-tour",
+  "targetDir": "tour/lhasa-to-kathmandu-tour",
+  "templateType": "tour",
+  "regionLabel": "Tibet",
+  "sourceCategory": "Tibet",
+  "title": "Lhasa to Kathmandu Tour",
+  "seoTitle": "Lhasa to Kathmandu Tour - 10 Days Itinerary & Cost for 2025/26",
+  "metaDescription": "Discover the best of Tibet and Nepal on our Lhasa to Kathmandu Tour. Get the full 10-day itinerary and updated cost details for 2025/26. A cultural journey across the Himalayas you'll never forget.",
+  "heroLead": "Discover the best of Tibet and Nepal on our Lhasa to Kathmandu Tour. Get the full 10-day itinerary and updated cost details for 2025/26.",
+  "heroMore": "A cultural journey across the Himalayas you’ll never forget. Lhasa is the authoritative capital of Tibet, a city of marvels!",
+  "durationDays": 1,
+  "durationDisplay": "1 Day",
+  "maxElevationM": 3652,
+  "facts": {
+    "duration": "1 Day",
+    "max elevation": "3652m",
+    "accommodation": "3-Star Hotel",
+    "grade": "Easy to Moderate",
+    "activity": "Cultural & Sightseeing Tour",
+    "transportation": "Flight & Private Vehicle",
+    "treks type": "Trans-Himalayan Cultural Tour",
+    "best season": "Spring & Autumn"
+  },
+  "pricing": {
+    "primaryPriceUsd": null,
+    "priceOnRequest": true,
+    "priceSource": "price-on-request",
+    "luxuryPriceUsd": null,
+    "packages": [],
+    "groupTiers": []
+  },
+  "galleryUrls": [
+    "https://www.nepaluniquetreks.com/public/uploads/lhsa.jpg"
+  ],
+  "highlights": [
+    "Potala Palace on Red Hill: Explore the monumental Red Palace and White Palace—former residence of the Dalai Lama overlooking Lhasa.",
+    "Jokhang Sanctuary & Barkhor Street: Experience Lhasa's oldest sacred sanctuary encircled by bustling Barkhor Street and living Tibetan culture.",
+    "Drepung & Sera Monasteries: Visit Tibet's largest historic monastery at Drepung and Sera Monastery, famed for preserving Tibetan Buddhist traditions.",
+    "Norbulingka Palace: Discover the aesthetically marvelous former summer palace and gardens of the Dalai Lama.",
+    "Panoramic Himalayan Vistas: Enjoy fabulous perspectives of Xixapangma, Makalu, Cho Oyu, Mount Everest, Lhotse, and Langtang.",
+    "Yarlung Tsangpo & Lhasa Rivers: Take in scenic river valleys, traditional Tibetan villages, and acclimatize comfortably in Lhasa (3,652 m)."
+  ],
+  "overviewHtml": "<div> <div><p>Discover the best of Tibet and Nepal on our Lhasa to Kathmandu Tour. Get the full 10-day itinerary and updated cost details for 2025/26. A cultural journey across the Himalayas you&rsquo;ll never forget. Lhasa is the authoritative capital of Tibet, a city of marvels! Its social lavishness and the total area are past any expressions of depiction. The perspectives of the mountains like Xixapangma, Makalu, Cho-Oyu, Everest, Lhotse, Langtang, and so forth from this spot are fabulous.</p><p>The Lhasa to Kathmandu Tour offers craftsmanship, design, and craft works shown in the cloisters of the city, which returns us to time and gives us a chance to try the harmony that the Buddhist culture lectures for. The strict significance of Lhasa is a spot of Gods. The spot is viewed as heavenly as it has numerous spots of social criticalness, in particular, the Potala royal residence, Jokhang sanctuary, Norbulingka royal residence, Sera religious community, and Drepung cloister. Situated upon the Red Hill, the Potala royal residence is an amazing royal residence that rules the whole of Lhasa city!</p><p>This enormous royal residence is isolated into two sections &mdash; red royal residence and white castle. White Castle which was previously the place of the nearby Tibetan government, is presently a living quarter of Dalai Lama. It was developed in the seventeenth century and highlights the Dalai Lama&#39;s quarters and numerous fundamental houses of prayer.</p><p>Jokhang Sanctuary is the most seasoned sanctuary in Lhasa and is designed with Tibetan highlights. The sanctuary is encompassed by Bakor Street. Visiting the Jokhang sanctuary gives you an interesting taste of Tibetan culture. Drepung religious community is the biggest cloister in Tibet and the Sera religious community has had the option to safeguard the Tibetan culture. Discussing, The Norbulingka royal residence, which is the castle of the Dalai Lama is amazing and aesthetically marvels.</p></div></div>",
+  "overviewPlainWordCount": 307,
+  "itinerarySource": "live-itinerary",
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Arrive in Lhasa, Meeting with Travel Agency and Guide",
+      "altitudeM": 3652,
+      "walkingTime": null,
+      "distanceKm": null,
+      "meals": null,
+      "accommodation": "3 Star Hotel",
+      "description": "You are most Welcome at Lhasa Airport, Our Tibetain Travel Agency and Guide will Greetings you at the Airport or Train station, After that you will transfer to the Lhasa Hotel. Around there you may enjoy spectacular views of the Yarlung Tsangpo River, Lhasa River, and typically Tibetan villages and their people's lifestyle. Arriving at the Hotel, Check in the room and complete the official documents and short briefing about the Lhasa Kathmandu Tour, After that take a rest and Acclimate to the high altitude, Lhasa Hight is 3652 m from sea level. Stay in Lhasa is helpful to take it easy for a few days and stay Hydrated by drinking needed water for your body. Later in the Early afternoon or evening, Our Tibetan guide will provide you with travel guidance for the Tibate Tour, and introduce you to another member"
+    }
+  ],
+  "packagesCost": [],
+  "liveAvailability": [],
+  "usefulInfoHtml": "",
+  "liveMapImageUrl": "",
+  "liveFaqs": [],
+  "chartSeries": {
+    "name": "Lhasa to Kathmandu Tour (1 Days)",
+    "weatherTitle": "Lhasa to Kathmandu Tour Seasonal Averages",
+    "points": [
+      {
+        "day": "Start",
+        "spot": "Lhasa",
+        "altitudeM": 3652,
+        "altitudeFt": 11982
+      },
+      {
+        "day": "Peak",
+        "spot": "Lhasa (3,652 m)",
+        "altitudeM": 3652,
+        "altitudeFt": 11982
+      },
+      {
+        "day": "End",
+        "spot": "Kathmandu",
+        "altitudeM": 1400,
+        "altitudeFt": 4593
+      }
+    ],
+    "weatherPoints": [
+      {
+        "label": "Lhasa (3,652 m)",
+        "min": -4,
+        "max": 14
+      },
+      {
+        "label": "Highland Route (3,652 m)",
+        "min": -6,
+        "max": 12
+      },
+      {
+        "label": "Kathmandu (1,400 m)",
+        "min": 8,
+        "max": 24
+      }
+    ]
+  },
+  "galleryImages": [
+    "uploads/lhsa.jpg",
+    "uploads/Tibet to Nepal Overland Tour.jpg",
+    "uploads/tibet.jpg",
+    "uploads/bouddhanath-stupa.jpg",
+    "uploads/kathmandu-durbar-squire.jpg"
+  ],
+  "mapImage": "images/packages/maps/lhasa-to-kathmandu-tour-route-map.jpg",
+  "fetchedAt": "2026-12-13T09:31:42.445Z"
+}

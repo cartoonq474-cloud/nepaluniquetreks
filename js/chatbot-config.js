@@ -26,7 +26,7 @@ export const CHATBOT_CONFIG = {
     phone: '+977 9851023285',
     email: 'info@nepaluniquetreks.com',
     address: '16 - Sorhakhutte, Thamel, Kathmandu, Nepal',
-    website: 'https://namastehikingtrek.com'
+    website: 'https://www.nepaluniquetreks.com'
   },
 
   // Business Hours
