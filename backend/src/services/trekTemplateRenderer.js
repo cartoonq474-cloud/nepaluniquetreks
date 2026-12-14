@@ -1086,7 +1086,7 @@ function renderCanonicalPackageHtml(pkg, siteSetting) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"></noscript>
   <link rel="preload" as="image" href="${escapeHtml(routeBadgeImg)}" fetchpriority="high">
-  <link rel="stylesheet" href="${prefix}index.css?v=162">
+  <link rel="stylesheet" href="${prefix}index.css?v=189">
   <style>
     .trek-sub-nav-btn.active {
       border-bottom-color: var(--color-copper-orange) !important;
