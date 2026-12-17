@@ -9,7 +9,7 @@ const HEADER_BLOCK_RE =
 
 const FOOTER_BLOCK_RE = /<footer\b[^>]*class="site-footer"[^>]*>[\s\S]*?<\/footer>/i;
 
-const INDEX_CSS_VERSION = '189';
+const INDEX_CSS_VERSION = '190';
 const MEGA_MENU_JS_VERSION = '2';
 
 const INDEX_CSS_RE = /(<link\b[^>]*href="[^"]*index\.css)(?:\?[^"]*)?("[^>]*>)/i;

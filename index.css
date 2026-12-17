@@ -10140,7 +10140,7 @@ body.mobile-nav-lock .main-header.header-scrolled {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 4px;
+  gap: 2px;
   height: 480px;
   margin-bottom: 24px;
 }
